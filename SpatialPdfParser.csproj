@@ -1,24 +1,33 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-	  <PackageId>SpatialPdfParser</PackageId>
-	  <Version>1.0.0</Version>
-	  <Authors>Anthony Peiris</Authors>
-	  <Company>Iris Systems,Canada</Company>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-	  <NoWarn>IDE0130;IDE0028;IDE0290;IDE0300;IDE0305;IDE0306;IDE1006</NoWarn>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<PackageId>SpatialPdfParser</PackageId>
+		<Version>1.0.4</Version>
+		<Authors>Anthony Peiris</Authors>
+		<Company>Iris Systems,Canada</Company>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<NoWarn>IDE0130;IDE0028;IDE0290;IDE0300;IDE0305;IDE0306;IDE1006</NoWarn>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<RepositoryUrl>	https://github.com/apeiris/SpartialPdfParser.git</RepositoryUrl>
+	</PropertyGroup>
 	<ItemGroup>
 		<PackageReference Include="itext7" Version="9.3.0" />
 		<PackageReference Include="itext7.bouncy-castle-fips-adapter" Version="9.3.0" />
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.8.0" />
 		<PackageReference Include="NLog" Version="6.0.4" />
+		<None Include="README.md" Pack="true" PackagePath="\">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
 	</ItemGroup>
 	<ItemGroup>
-	  <None Update="PdfDataMapIrisSystems.xml">
-	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </None>
+		<None Update="PdfDataMapIrisSystems.xml">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="po4.png">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
 	</ItemGroup>
+
 </Project>
 
