@@ -52,7 +52,7 @@ Complex Table Mapping: Iterates through the item table to create <line/> element
  ```
  ### Input PDF Content
 The source document contains structured tables for dates and items, along with blocks for buyer and supplier info.
- ![PO4.pdf](PO4.png)
+ [PO4.pdf](https://github.com/apeiris/SpartialPdfParser/blob/617b9cdce8042cc857530851dd948df15da57a50/po4.png)
 
 ### Generated XML Output
 SpatialPdfParser transforms the raw text into the following structured format:
