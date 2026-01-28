@@ -51,7 +51,7 @@ Complex Table Mapping: Iterates through the item table to create <line/> element
 </pdfMap>
  ```
  ### Input PDF Content
-The source document contains structured tables for dates and items, along with blocks for buyer and supplier info.
+The source document contains structured tables for dates and items, along with blocks for buyer and supplier info., line items, and totals.
  ![PO4.pdf](po4.png)
 
 ### Generated XML Output
