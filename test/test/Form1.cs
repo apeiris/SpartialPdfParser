@@ -1,3 +1,4 @@
+using SpatialPdfParser;
 namespace test {
 	public partial class Form1 : Form {
 		public Form1() {
@@ -25,7 +26,7 @@ namespace test {
 					Properties.Settings.Default.LastSelectedFolder = selectedFolder;
 					Properties.Settings.Default.Save();
 
-					
+
 				}
 			}
 
@@ -34,15 +35,24 @@ namespace test {
 		private void lblXmlTemplate_Click(object sender, EventArgs e) {
 			using (OpenFileDialog dialog = new OpenFileDialog()) {
 				dialog.Title = "Select a file";
-				dialog.InitialDirectory = Properties.Settings.Default.LastSelectedFolder ??		  Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+				dialog.InitialDirectory = Properties.Settings.Default.LastSelectedFolder ?? Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
 				dialog.Filter = "Xml files (*.xml)|*.xml"; // or limit to e.g. "Text files (*.txt)|*.txt"
 
 				if (dialog.ShowDialog() == DialogResult.OK) {
 					lblXmlTemplate.Text = Path.GetFileName(dialog.FileName);
 					Properties.Settings.Default.LastSelectedFile = lblXmlTemplate.Text;
-					Properties.Settings.Default.Save();	
+					Properties.Settings.Default.Save();
 				}
 			}
+		}
+
+		private void button1_Click(object sender, EventArgs e) {
+			XmlMapProcessor xm=new XmlMapProcessor();
+			xm.p
+			SpatialPdfParser.XmlMapProcessor.ProcessXmlTemplate(
+				Properties.Settings.Default.LastSelectedFolder,
+				Properties.Settings.Default.LastSelectedFile
+			);
 		}
 	}
 }

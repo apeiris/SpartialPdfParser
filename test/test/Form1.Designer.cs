@@ -32,9 +32,10 @@
 			splitContainer1 = new SplitContainer();
 			webView22 = new Microsoft.Web.WebView2.WinForms.WebView2();
 			tableLayoutPanel2 = new TableLayoutPanel();
-			lblXmlTemplate = new Label();
-			lblXmlTemplateFolder = new Label();
 			label1 = new Label();
+			lblXmlTemplateFolder = new Label();
+			lblXmlTemplate = new Label();
+			button1 = new Button();
 			((System.ComponentModel.ISupportInitialize)webView21).BeginInit();
 			tableLayoutPanel1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
@@ -106,41 +107,18 @@
 			tableLayoutPanel2.ColumnCount = 3;
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 81.11354F));
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 18.8864632F));
-			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 74F));
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 119F));
 			tableLayoutPanel2.Controls.Add(label1, 0, 1);
 			tableLayoutPanel2.Controls.Add(lblXmlTemplateFolder, 0, 0);
 			tableLayoutPanel2.Controls.Add(lblXmlTemplate, 1, 0);
+			tableLayoutPanel2.Controls.Add(button1, 2, 0);
 			tableLayoutPanel2.Location = new Point(3, 428);
 			tableLayoutPanel2.Name = "tableLayoutPanel2";
 			tableLayoutPanel2.RowCount = 2;
 			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
 			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 39F));
-			tableLayoutPanel2.Size = new Size(1160, 84);
+			tableLayoutPanel2.Size = new Size(1252, 84);
 			tableLayoutPanel2.TabIndex = 2;
-			// 
-			// lblXmlTemplate
-			// 
-			lblXmlTemplate.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-			lblXmlTemplate.AutoSize = true;
-			lblXmlTemplate.Location = new Point(883, 0);
-			lblXmlTemplate.Name = "lblXmlTemplate";
-			lblXmlTemplate.Size = new Size(38, 45);
-			lblXmlTemplate.TabIndex = 2;
-			lblXmlTemplate.Text = "label1";
-			lblXmlTemplate.TextAlign = ContentAlignment.MiddleLeft;
-			lblXmlTemplate.Click += lblXmlTemplate_Click;
-			// 
-			// lblXmlTemplateFolder
-			// 
-			lblXmlTemplateFolder.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-			lblXmlTemplateFolder.AutoSize = true;
-			lblXmlTemplateFolder.Location = new Point(3, 0);
-			lblXmlTemplateFolder.Name = "lblXmlTemplateFolder";
-			lblXmlTemplateFolder.Size = new Size(874, 45);
-			lblXmlTemplateFolder.TabIndex = 3;
-			lblXmlTemplateFolder.Text = "Xml Template folder";
-			lblXmlTemplateFolder.TextAlign = ContentAlignment.MiddleLeft;
-			lblXmlTemplateFolder.Click += lblXmlTemplateFolder_Click;
 			// 
 			// label1
 			// 
@@ -149,10 +127,44 @@
 			tableLayoutPanel2.SetColumnSpan(label1, 2);
 			label1.Location = new Point(3, 45);
 			label1.Name = "label1";
-			label1.Size = new Size(1079, 39);
+			label1.Size = new Size(1126, 39);
 			label1.TabIndex = 4;
 			label1.Text = "Click on the folder or file lable to change";
 			label1.TextAlign = ContentAlignment.MiddleCenter;
+			// 
+			// lblXmlTemplateFolder
+			// 
+			lblXmlTemplateFolder.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+			lblXmlTemplateFolder.AutoSize = true;
+			lblXmlTemplateFolder.Location = new Point(3, 0);
+			lblXmlTemplateFolder.Name = "lblXmlTemplateFolder";
+			lblXmlTemplateFolder.Size = new Size(913, 45);
+			lblXmlTemplateFolder.TabIndex = 3;
+			lblXmlTemplateFolder.Text = "Xml Template folder";
+			lblXmlTemplateFolder.TextAlign = ContentAlignment.MiddleLeft;
+			lblXmlTemplateFolder.Click += lblXmlTemplateFolder_Click;
+			// 
+			// lblXmlTemplate
+			// 
+			lblXmlTemplate.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+			lblXmlTemplate.AutoSize = true;
+			lblXmlTemplate.Location = new Point(922, 0);
+			lblXmlTemplate.Name = "lblXmlTemplate";
+			lblXmlTemplate.Size = new Size(38, 45);
+			lblXmlTemplate.TabIndex = 2;
+			lblXmlTemplate.Text = "label1";
+			lblXmlTemplate.TextAlign = ContentAlignment.MiddleLeft;
+			lblXmlTemplate.Click += lblXmlTemplate_Click;
+			// 
+			// button1
+			// 
+			button1.Location = new Point(1135, 3);
+			button1.Name = "button1";
+			button1.Size = new Size(75, 23);
+			button1.TabIndex = 5;
+			button1.Text = "button1";
+			button1.UseVisualStyleBackColor = true;
+			button1.Click += button1_Click;
 			// 
 			// Form1
 			// 
@@ -184,5 +196,6 @@
 		private Label lblXmlTemplate;
 		private Label lblXmlTemplateFolder;
 		private Label label1;
+		private Button button1;
 	}
 }

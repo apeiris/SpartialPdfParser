@@ -1,11 +1,12 @@
 ﻿#define DEBUG_BREAK
 using System.Xml.Linq;
+using System.Xml.XPath;
 using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas.Parser;
 using Microsoft.CodeAnalysis;
 
-
+namespace SpatialPdfParser;
 public class XmlMapProcessor {
 	public string AssemblyName => this.GetType().Assembly.GetName().Name!;
 	public string Namespace => this.GetType().Namespace!;
@@ -16,7 +17,11 @@ public class XmlMapProcessor {
 	private static readonly NLog.Logger Log = NLog.LogManager.GetCurrentClassLogger();
 	private static bool IsScriptExpression(string value) => value.Contains("<%");
 	private static string ExtractScript(string value) => value.Replace("<%", "").Replace("%>", "").Trim();
-	public async Task<XElement> ProcessPdfAndMapAsync(string pdfPath, string xmlMapPath) {
+	public async Task<XElement> ProcessPdfAndMapAsync(string xmlMapPath) {
+		string pdfPath = "";
+		XDocument xd = XDocument.Load(xmlMapPath);
+		pdfPath = xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value!?? throw new Exception("Missing mandatory pdfMap/@src attribute");
+
 		var scriptGlobals = new Dictionary<string, object>();
 		var extractedAreas = new List<ExtractedArea>();
 		scriptGlobals["__extractedAreas"] = extractedAreas;
