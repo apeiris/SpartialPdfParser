@@ -2,7 +2,7 @@
 	<PropertyGroup>
 		<TargetFramework>net9.0</TargetFramework>
 		<PackageId>SpatialPdfParser</PackageId>
-		<Version>1.0.8</Version>
+		<Version>1.0.9</Version>
 		<Authors>Anthony Peiris</Authors>
 		<Company>Iris Systems,Canada</Company>
 		<Description>A brief description of what this library does.</Description>

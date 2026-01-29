@@ -14,18 +14,21 @@ public class XmlMapProcessor {
 		public string Name { get; set; }
 		public string Value { get; set; }
 	}
+	public string PdfPath { get; }
+	private string _inputPdfPath;
+	public string InputPdfPath => _inputPdfPath;
+
 	private static readonly NLog.Logger Log = NLog.LogManager.GetCurrentClassLogger();
 	private static bool IsScriptExpression(string value) => value.Contains("<%");
 	private static string ExtractScript(string value) => value.Replace("<%", "").Replace("%>", "").Trim();
 	public async Task<XElement> ProcessPdfAndMapAsync(string xmlMapPath) {
-		string pdfPath = "";
 		XDocument xd = XDocument.Load(xmlMapPath);
-		pdfPath = xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value!?? throw new Exception("Missing mandatory pdfMap/@src attribute");
+		_inputPdfPath = xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value!?? throw new Exception("Missing mandatory pdfMap/@src attribute");
 
 		var scriptGlobals = new Dictionary<string, object>();
 		var extractedAreas = new List<ExtractedArea>();
 		scriptGlobals["__extractedAreas"] = extractedAreas;
-		using var reader = new PdfReader(pdfPath);
+		using var reader = new PdfReader(InputPdfPath);
 		using var writer = new PdfWriter("C:\\temp\\pdfOut.pdf");
 		using var pdfDoc = new PdfDocument(reader, writer);
 		var originalDoc = XDocument.Load(xmlMapPath, LoadOptions.SetLineInfo);

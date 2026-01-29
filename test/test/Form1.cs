@@ -1,10 +1,17 @@
+using System.Threading.Tasks;
+using System.Xml.Linq;
+using Microsoft.Web.WebView2.Core;
 using SpatialPdfParser;
 namespace test {
 	public partial class Form1 : Form {
+		XmlMapProcessor xm = null; 
 		public Form1() {
 			InitializeComponent();
 			lblXmlTemplateFolder.Text = Properties.Settings.Default.LastSelectedFolder ?? "No folder selected";
 			lblXmlTemplate.Text = Properties.Settings.Default.LastSelectedFile ?? "No file ????";
+			xm=new XmlMapProcessor();
+			ShowMapInput(File.ReadAllText(Path.Combine(lblXmlTemplateFolder.Text, lblXmlTemplate.Text)));
+			showPdfIn();
 		}
 
 		private void btnXmlTemplateClick(object sender, EventArgs e) {
@@ -46,13 +53,72 @@ namespace test {
 			}
 		}
 
-		private void button1_Click(object sender, EventArgs e) {
-			XmlMapProcessor xm=new XmlMapProcessor();
-			xm.p
-			SpatialPdfParser.XmlMapProcessor.ProcessXmlTemplate(
-				Properties.Settings.Default.LastSelectedFolder,
-				Properties.Settings.Default.LastSelectedFile
-			);
+		private string htmlContent(string title,string preText) {// preText = preformatted Text with <pre> tag
+			return ($@"
+            <html>
+            <head>
+                <style>
+                    body {{ font-family: monospace; background-color: #f5f5f5; padding: 20px; }}
+                    pre {{ padding: 10px; border: 1px solid #ccc; overflow: auto; }}
+                </style>
+            </head>
+            <body>
+                <h2>{title} </h2>
+                <pre>{preText}</pre>
+            </body>
+            </html>");
+		}
+
+		private async void ShowMapInput(string content) {
+				await wvXmlMapIn.EnsureCoreWebView2Async(null);
+				wvXmlMapIn.CoreWebView2.NavigateToString(htmlContent("Spatial Map Xml",System.Web.HttpUtility.HtmlEncode(content)));
+		}
+		private async void showPdfIn() {
+			try {
+				if (wvPdfIn.CoreWebView2 == null) {
+					await wvPdfIn.EnsureCoreWebView2Async(null);
+				}
+				string d = Path.GetDirectoryName(xm.InputPdfPath);
+				wvPdfIn.CoreWebView2!.SetVirtualHostNameToFolderMapping("localContents", d, CoreWebView2HostResourceAccessKind.Allow);
+				string f = Path.GetFileName(xm.InputPdfPath);
+
+				wvPdfIn.CoreWebView2.Navigate($"https://localContents/{f}");
+				
+			} catch (Exception ex) {
+				MessageBox.Show($"Error displaying PDF: {ex.Message}");
+			}
+		}
+		private async void button1_Click(object sender, EventArgs e) {
+	
+			string mapPath = Path.Combine(Properties.Settings.Default.LastSelectedFolder, Properties.Settings.Default.LastSelectedFile);
+
+			string mapContent = File.ReadAllText(mapPath);
+			XElement xe = await xm.ProcessPdfAndMapAsync(mapPath);
+			if (xe == null) {
+				MessageBox.Show("No XML document to display.");
+				return;
+			}
+
+			try {
+				await wvXmlOut.EnsureCoreWebView2Async(null);//show XML output
+				wvXmlOut.CoreWebView2.NavigateToString(htmlContent($"Extracted Purchase Order XML from PDF {xm.InputPdfPath}",System.Web.HttpUtility.HtmlEncode(xe.ToString())));
+				
+				
+
+
+			
+				
+
+				showPdfIn();
+
+			} catch (Exception ex) {
+				MessageBox.Show($"Error displaying XML: {ex.Message}");
+			}
+
+
+			
+
+
 		}
 	}
 }
