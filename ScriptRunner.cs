@@ -3,7 +3,7 @@ using System.Xml.Linq;
 using Microsoft.CodeAnalysis.CSharp.Scripting;
 using Microsoft.CodeAnalysis.Scripting;
 using NLog;
-namespace PDF;
+
 public static class ScriptRunner {
 	private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 

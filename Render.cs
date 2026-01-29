@@ -6,7 +6,7 @@ using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas;
 using NLog;
 using Rectangle = iText.Kernel.Geom.Rectangle;
-namespace PDF;
+
 public enum LabelLocation {
 	TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT,
 	LOWER_LEFT_CORNER, LOWER_RIGHT_CORNER,

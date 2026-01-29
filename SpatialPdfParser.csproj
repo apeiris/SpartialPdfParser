@@ -2,15 +2,22 @@
 	<PropertyGroup>
 		<TargetFramework>net9.0</TargetFramework>
 		<PackageId>SpatialPdfParser</PackageId>
-		<Version>1.0.4</Version>
+		<Version>1.0.5</Version>
 		<Authors>Anthony Peiris</Authors>
 		<Company>Iris Systems,Canada</Company>
-		<ImplicitUsings>enable</ImplicitUsings>
+		<Description>A brief description of what this library does.</Description>
+		<ImplicitUsings>enable</ImplicitUsings> 
 		<Nullable>enable</Nullable>
 		<NoWarn>IDE0130;IDE0028;IDE0290;IDE0300;IDE0305;IDE0306;IDE1006</NoWarn>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
-		<RepositoryUrl>	https://github.com/apeiris/SpartialPdfParser.git</RepositoryUrl>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<RepositoryUrl>	https://github.com/apeiris/SpatialPdfParser.git</RepositoryUrl>
 	</PropertyGroup>
+	<ItemGroup>
+	  <Compile Remove="test\**" />
+	  <EmbeddedResource Remove="test\**" />
+	  <None Remove="test\**" />
+	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="itext7" Version="9.3.0" />
 		<PackageReference Include="itext7.bouncy-castle-fips-adapter" Version="9.3.0" />
@@ -28,6 +35,5 @@
 		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
-
 </Project>
 

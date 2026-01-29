@@ -4,7 +4,7 @@ using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas.Parser;
 using Microsoft.CodeAnalysis;
-namespace PDF;
+
 
 public class XmlMapProcessor {
 	public string AssemblyName => this.GetType().Assembly.GetName().Name!;
@@ -89,7 +89,7 @@ public class XmlMapProcessor {
 					var parser = new PdfCanvasProcessor(strategy);
 					parser.ProcessPageContent(pdfDoc.GetPage(1)); // Safe because no drawing yet
 					value = strategy.GetResultantText();
-					Rectangle bounds = strategy.GetCollectedTextBounds();
+					iText.Kernel.Geom.Rectangle bounds = strategy.GetCollectedTextBounds();
 					collectedAreas.Add(new ExtractedArea(attr.Name.ToString(), value, bounds));
 					Log.Debug($"{attr.Name}={value}");
 					break;

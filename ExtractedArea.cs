@@ -1,4 +1,4 @@
-﻿namespace PDF;
+﻿
 
 public class ExtractedArea {
 	public string Name { get; set; }
