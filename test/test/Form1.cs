@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using System.Xml.Linq;
+using System.Xml.XPath;
 using Microsoft.Web.WebView2.Core;
 using SpatialPdfParser;
 namespace test {
@@ -9,9 +10,11 @@ namespace test {
 			InitializeComponent();
 			lblXmlTemplateFolder.Text = Properties.Settings.Default.LastSelectedFolder ?? "No folder selected";
 			lblXmlTemplate.Text = Properties.Settings.Default.LastSelectedFile ?? "No file ????";
-			xm=new XmlMapProcessor();
-			ShowMapInput(File.ReadAllText(Path.Combine(lblXmlTemplateFolder.Text, lblXmlTemplate.Text)));
-			showPdfIn();
+
+			ShowMapInput(File.ReadAllText(mapPath));
+			
+			string x = pdfPath;
+			showPdfIn(pdfPath);
 		}
 
 		private void btnXmlTemplateClick(object sender, EventArgs e) {
@@ -19,7 +22,6 @@ namespace test {
 
 
 		}
-
 		private void lblXmlTemplateFolder_Click(object sender, EventArgs e) {
 			using (FolderBrowserDialog dialog = new FolderBrowserDialog()) {
 				// Start from the last saved folder, or fall back to MyDocuments
@@ -28,15 +30,11 @@ namespace test {
 
 				if (dialog.ShowDialog() == DialogResult.OK) {
 					string selectedFolder = dialog.SelectedPath;
-
 					// Save the new folder into settings
 					Properties.Settings.Default.LastSelectedFolder = selectedFolder;
 					Properties.Settings.Default.Save();
-
-
 				}
 			}
-
 		}
 
 		private void lblXmlTemplate_Click(object sender, EventArgs e) {
@@ -73,26 +71,49 @@ namespace test {
 				await wvXmlMapIn.EnsureCoreWebView2Async(null);
 				wvXmlMapIn.CoreWebView2.NavigateToString(htmlContent("Spatial Map Xml",System.Web.HttpUtility.HtmlEncode(content)));
 		}
-		private async void showPdfIn() {
+		private async void showPdfIn(string pdfPath) {
+			this.Cursor = Cursors.WaitCursor; // Simplified cursor setting
 			try {
 				if (wvPdfIn.CoreWebView2 == null) {
 					await wvPdfIn.EnsureCoreWebView2Async(null);
 				}
-				string d = Path.GetDirectoryName(xm.InputPdfPath);
-				wvPdfIn.CoreWebView2!.SetVirtualHostNameToFolderMapping("localContents", d, CoreWebView2HostResourceAccessKind.Allow);
-				string f = Path.GetFileName(xm.InputPdfPath);
+				string d = Path.GetDirectoryName(pdfPath);
+				wvPdfIn.CoreWebView2.SetVirtualHostNameToFolderMapping("localContents", d, CoreWebView2HostResourceAccessKind.Allow);
+				string f = pdfPath;
 
-				wvPdfIn.CoreWebView2.Navigate($"https://localContents/{f}");
-				
+				// Create a task that completes when the browser is done loading
+				var tcs = new TaskCompletionSource<bool>();
+				EventHandler<CoreWebView2NavigationCompletedEventArgs> handler = null;
+				handler = (s, e) => {
+					wvPdfIn.NavigationCompleted -= handler;
+					tcs.TrySetResult(e.IsSuccess);
+				};
+				wvPdfIn.NavigationCompleted += handler;
+				wvPdfIn.CoreWebView2.Navigate($"https://localContents/{Path.GetFileName(pdfPath)}");
+				await tcs.Task;
 			} catch (Exception ex) {
 				MessageBox.Show($"Error displaying PDF: {ex.Message}");
 			}
+			finally {
+				this.Cursor = Cursors.Default;
+			}
 		}
-		private async void button1_Click(object sender, EventArgs e) {
-	
-			string mapPath = Path.Combine(Properties.Settings.Default.LastSelectedFolder, Properties.Settings.Default.LastSelectedFile);
 
+		string mapPath { get {
+				return Path.Combine(Properties.Settings.Default.LastSelectedFolder, Properties.Settings.Default.LastSelectedFile);
+			}
+		}
+		string pdfPath { get {
+				XDocument xd = XDocument.Load(mapPath);
+				return xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value ?? throw new Exception($"Could not extract path to Map defintion :({mapPath})");
+
+			}
+		}	
+		private async void button1_Click(object sender, EventArgs e) {
+			this.Invoke((Action)(() => Cursor.Current = Cursors.WaitCursor));
+			
 			string mapContent = File.ReadAllText(mapPath);
+			xm = new XmlMapProcessor();
 			XElement xe = await xm.ProcessPdfAndMapAsync(mapPath);
 			if (xe == null) {
 				MessageBox.Show("No XML document to display.");
@@ -100,7 +121,7 @@ namespace test {
 			}
 
 			try {
-				await wvXmlOut.EnsureCoreWebView2Async(null);//show XML output
+				await wvXmlOut.EnsureCoreWebView2Async(null);
 				wvXmlOut.CoreWebView2.NavigateToString(htmlContent($"Extracted Purchase Order XML from PDF {xm.InputPdfPath}",System.Web.HttpUtility.HtmlEncode(xe.ToString())));
 				
 				
@@ -109,14 +130,14 @@ namespace test {
 			
 				
 
-				showPdfIn();
+				showPdfIn(pdfPath);
 
 			} catch (Exception ex) {
 				MessageBox.Show($"Error displaying XML: {ex.Message}");
 			}
 
+			this.Invoke((Action)(() => Cursor.Current = Cursors.Default));
 
-			
 
 
 		}
