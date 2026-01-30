@@ -2,7 +2,7 @@
 	<PropertyGroup>
 		<TargetFramework>net9.0</TargetFramework>
 		<PackageId>SpatialPdfParser</PackageId>
-		<Version>1.0.9</Version>
+		<Version>1.0.13</Version>
 		<Authors>Anthony Peiris</Authors>
 		<Company>Iris Systems,Canada</Company>
 		<Description>A brief description of what this library does.</Description>
@@ -19,10 +19,10 @@
 	  <None Remove="test\**" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="itext7" Version="9.3.0" />
-		<PackageReference Include="itext7.bouncy-castle-fips-adapter" Version="9.3.0" />
-		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.8.0" />
-		<PackageReference Include="NLog" Version="6.0.4" />
+		<PackageReference Include="itext" Version="9.5.0" />
+		<PackageReference Include="itext.bouncy-castle-adapter" Version="9.5.0" />
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.0.0" />
+		<PackageReference Include="NLog" Version="6.0.7" />
 		<None Include="README.md" Pack="true" PackagePath="\">
 		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>

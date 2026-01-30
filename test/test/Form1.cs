@@ -1,22 +1,20 @@
-using System.Threading.Tasks;
 using System.Xml.Linq;
 using System.Xml.XPath;
 using Microsoft.Web.WebView2.Core;
 using SpatialPdfParser;
 namespace test {
 	public partial class Form1 : Form {
-		XmlMapProcessor xm = null; 
+		XmlMapProcessor xm = null;
 		public Form1() {
 			InitializeComponent();
 			lblXmlTemplateFolder.Text = Properties.Settings.Default.LastSelectedFolder ?? "No folder selected";
 			lblXmlTemplate.Text = Properties.Settings.Default.LastSelectedFile ?? "No file ????";
 
 			ShowMapInput(File.ReadAllText(mapPath));
-			
+
 			string x = pdfPath;
 			showPdfIn(pdfPath);
 		}
-
 		private void btnXmlTemplateClick(object sender, EventArgs e) {
 
 
@@ -51,7 +49,7 @@ namespace test {
 			}
 		}
 
-		private string htmlContent(string title,string preText) {// preText = preformatted Text with <pre> tag
+		private string htmlContent(string title, string preText) {// preText = preformatted Text with <pre> tag
 			return ($@"
             <html>
             <head>
@@ -68,8 +66,8 @@ namespace test {
 		}
 
 		private async void ShowMapInput(string content) {
-				await wvXmlMapIn.EnsureCoreWebView2Async(null);
-				wvXmlMapIn.CoreWebView2.NavigateToString(htmlContent("Spatial Map Xml",System.Web.HttpUtility.HtmlEncode(content)));
+			await wvXmlMapIn.EnsureCoreWebView2Async(null);
+			wvXmlMapIn.CoreWebView2.NavigateToString(htmlContent("Spatial Map Xml", System.Web.HttpUtility.HtmlEncode(content)));
 		}
 		private async void showPdfIn(string pdfPath) {
 			this.Cursor = Cursors.WaitCursor; // Simplified cursor setting
@@ -80,9 +78,7 @@ namespace test {
 				string d = Path.GetDirectoryName(pdfPath);
 				wvPdfIn.CoreWebView2.SetVirtualHostNameToFolderMapping("localContents", d, CoreWebView2HostResourceAccessKind.Allow);
 				string f = pdfPath;
-
-				// Create a task that completes when the browser is done loading
-				var tcs = new TaskCompletionSource<bool>();
+				var tcs = new TaskCompletionSource<bool>();         // Create a task that completes when the browser is done loading
 				EventHandler<CoreWebView2NavigationCompletedEventArgs> handler = null;
 				handler = (s, e) => {
 					wvPdfIn.NavigationCompleted -= handler;
@@ -98,20 +94,10 @@ namespace test {
 				this.Cursor = Cursors.Default;
 			}
 		}
-
-		string mapPath { get {
-				return Path.Combine(Properties.Settings.Default.LastSelectedFolder, Properties.Settings.Default.LastSelectedFile);
-			}
-		}
-		string pdfPath { get {
-				XDocument xd = XDocument.Load(mapPath);
-				return xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value ?? throw new Exception($"Could not extract path to Map defintion :({mapPath})");
-
-			}
-		}	
-		private async void button1_Click(object sender, EventArgs e) {
+		string mapPath { get { return Path.Combine(Properties.Settings.Default.LastSelectedFolder, Properties.Settings.Default.LastSelectedFile); } }
+		string pdfPath { get { XDocument xd = XDocument.Load(mapPath); return xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value ?? throw new Exception($"Could not extract path to Map defintion :({mapPath})"); } }
+		private async void btnParseClick(object sender, EventArgs e) {
 			this.Invoke((Action)(() => Cursor.Current = Cursors.WaitCursor));
-			
 			string mapContent = File.ReadAllText(mapPath);
 			xm = new XmlMapProcessor();
 			XElement xe = await xm.ProcessPdfAndMapAsync(mapPath);
@@ -119,27 +105,14 @@ namespace test {
 				MessageBox.Show("No XML document to display.");
 				return;
 			}
-
 			try {
 				await wvXmlOut.EnsureCoreWebView2Async(null);
-				wvXmlOut.CoreWebView2.NavigateToString(htmlContent($"Extracted Purchase Order XML from PDF {xm.InputPdfPath}",System.Web.HttpUtility.HtmlEncode(xe.ToString())));
-				
-				
-
-
-			
-				
-
-				showPdfIn(pdfPath);
-
+				wvXmlOut.CoreWebView2.NavigateToString(htmlContent($"Extracted Purchase Order XML from PDF {xm.InputPdfPath}", System.Web.HttpUtility.HtmlEncode(xe.ToString())));
+				//showPdfIn(pdfPath); it is already shown
 			} catch (Exception ex) {
 				MessageBox.Show($"Error displaying XML: {ex.Message}");
 			}
-
-			this.Invoke((Action)(() => Cursor.Current = Cursors.Default));
-
-
-
+						this.Invoke((Action)(() => Cursor.Current = Cursors.Default));
 		}
 	}
 }

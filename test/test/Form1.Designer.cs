@@ -209,7 +209,7 @@
 			button1.TabIndex = 5;
 			button1.Text = "Parse";
 			button1.UseVisualStyleBackColor = true;
-			button1.Click += button1_Click;
+			button1.Click += btnParseClick;
 			// 
 			// Form1
 			// 
