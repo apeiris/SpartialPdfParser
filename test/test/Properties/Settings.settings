@@ -6,7 +6,7 @@
       <Value Profile="(Default)">c:\temp</Value>
     </Setting>
     <Setting Name="LastSelectedFile" Type="System.String" Scope="User">
-      <Value Profile="(Default)" />
+      <Value Profile="(Default)">PdfDataMapIrisSystems.xml</Value>
     </Setting>
   </Settings>
 </SettingsFile>

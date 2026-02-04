@@ -37,7 +37,7 @@ namespace test.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        [global::System.Configuration.DefaultSettingValueAttribute("PdfDataMapIrisSystems.xml")]
         public string LastSelectedFile {
             get {
                 return ((string)(this["LastSelectedFile"]));

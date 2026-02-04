@@ -1,0 +1,2 @@
+﻿DocumentMapping,DocumentMapping.Id,DocumentMapping.XmlFileName,DocumentMapping.PdfFileName,DocumentMapping.FolderPath,DocumentMapping.UploadedAtUtc,DocumentMapping.Status
+PdfToXml.Api.Domain.DocumentMapping,9dedb8a5-5605-4529-8693-2682058b32da,PdfDataMapIrisSystems.xml,po4.pdf,D:\REPOS\apeiris\BLAZOR\PdfToXml\PdfToXml.Api\Uploads\28f6a891fe504f498234e5d6941ba50f,"2026-01-31 4:16:38 PM",Uploaded

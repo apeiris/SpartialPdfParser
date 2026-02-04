@@ -2,10 +2,10 @@
 	<PropertyGroup>
 		<TargetFramework>net9.0</TargetFramework>
 		<PackageId>SpatialPdfParser</PackageId>
-		<Version>1.0.13</Version>
+		<Version>1.0.14</Version>
 		<Authors>Anthony Peiris</Authors>
 		<Company>Iris Systems,Canada</Company>
-		<Description>A brief description of what this library does.</Description>
+		<Description>Copy content of PDF per Xml Specified spatial locations</Description>
 		<ImplicitUsings>enable</ImplicitUsings> 
 		<Nullable>enable</Nullable>
 		<NoWarn>IDE0130;IDE0028;IDE0290;IDE0300;IDE0305;IDE0306;IDE1006</NoWarn>

@@ -5,6 +5,8 @@ using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas.Parser;
 using Microsoft.CodeAnalysis;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+using fPath = System.IO.Path;
 
 namespace SpatialPdfParser;
 public class XmlMapProcessor {
@@ -78,6 +80,69 @@ public class XmlMapProcessor {
 		XmlNormalization.Normalize(replicaDoc);
 		return replicaDoc.Root!;
 	}
+
+
+public async Task<XElement> ProcessPdfAndMapAsync(string xmlMapPath, string repositoryFolder) {
+		XDocument xd = XDocument.Load(xmlMapPath);
+		_inputPdfPath = xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value! ?? throw new Exception("Missing mandatory pdfMap/@src attribute");
+		
+		
+
+		var scriptGlobals = new Dictionary<string, object>();
+		var extractedAreas = new List<ExtractedArea>();
+		scriptGlobals["__extractedAreas"] = extractedAreas;
+		using var reader = new PdfReader(InputPdfPath);
+		using var writer = new PdfWriter(fPath.Combine(repositoryFolder, "pdfOut.pdf"));// when Uplaoded to the
+		using var pdfDoc = new PdfDocument(reader, writer);
+		var originalDoc = XDocument.Load(fPath.Combine(repositoryFolder, fPath.GetFileName(xmlMapPath)), LoadOptions.SetLineInfo);
+		XDocument replicaDoc = new XDocument(originalDoc);
+
+		foreach (var element in replicaDoc.Descendants()) {
+			foreach (var attr in element.Attributes().ToList()) {
+				if (!IsScriptExpression(attr.Value)) continue;
+				scriptGlobals["__currentElement"] = element;
+				string script = ExtractScript(attr.Value);
+				Log.Debug($"Executing script at {attr.GetXPath()} => {script}");
+				object? result = await ScriptRunner.RunAsync(
+					script,
+					scriptGlobals,
+					pdfDoc
+				);
+				switch (result) {
+					case XElement xe:
+						if (ReferenceEquals(xe, element)) {
+							attr.Remove(); // mapping consumed
+						} else {
+							attr.Remove();
+							element.ReplaceWith(xe);
+						}
+						break;
+					case ExtractedArea area:
+						attr.Value = area.Value ?? string.Empty;
+						break;
+					case string s:
+						attr.Value = s;
+						break;
+					case null:
+						Log.Warn($"Script returned null: {script}");
+						attr.Value = string.Empty;
+						break;
+					default:
+						attr.Value = result.ToString() ?? string.Empty;
+						break;
+				}
+			}
+		}
+		foreach (ExtractedArea a in (List<ExtractedArea>)scriptGlobals["__extractedAreas"]) {
+			Render.DrawBorder(pdfDoc, a.Bounds);
+			Render.DrawCornerLabel(pdfDoc, a.Bounds, LabelLocation.BOTTOM_LEFT_and_TOP_RIGHT_NODECIMAL);
+		}
+
+		XmlNormalization.Normalize(replicaDoc);
+		return replicaDoc.Root!;
+	}
+
+
 	static XElement ReplicateXElementWithPdf(XElement src, PdfDocument pdfDoc) {
 		var newElement = new XElement(src.Name);
 		string value = "";

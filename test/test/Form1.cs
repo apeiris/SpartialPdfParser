@@ -1,6 +1,7 @@
 using System.Xml.Linq;
 using System.Xml.XPath;
 using Microsoft.Web.WebView2.Core;
+using System.Reflection;
 using SpatialPdfParser;
 namespace test {
 	public partial class Form1 : Form {
@@ -9,11 +10,18 @@ namespace test {
 			InitializeComponent();
 			lblXmlTemplateFolder.Text = Properties.Settings.Default.LastSelectedFolder ?? "No folder selected";
 			lblXmlTemplate.Text = Properties.Settings.Default.LastSelectedFile ?? "No file ????";
-
-			ShowMapInput(File.ReadAllText(mapPath));
+			if (File.Exists(mapPath)) {
+				ShowMapInput(File.ReadAllText(mapPath));
+			} else {
+				MessageBox.Show($"Map file does not exist: {mapPath}");
+				return;
+			}
+			
 
 			string x = pdfPath;
 			showPdfIn(pdfPath);
+			var assembly = Assembly.GetAssembly(typeof(SpatialPdfParser.XmlMapProcessor));
+			this.Text = $"Spatial PDF Parser Test App - v{assembly.FullName}";
 		}
 		private void btnXmlTemplateClick(object sender, EventArgs e) {
 
@@ -34,7 +42,6 @@ namespace test {
 				}
 			}
 		}
-
 		private void lblXmlTemplate_Click(object sender, EventArgs e) {
 			using (OpenFileDialog dialog = new OpenFileDialog()) {
 				dialog.Title = "Select a file";
@@ -48,7 +55,6 @@ namespace test {
 				}
 			}
 		}
-
 		private string htmlContent(string title, string preText) {// preText = preformatted Text with <pre> tag
 			return ($@"
             <html>
@@ -64,7 +70,6 @@ namespace test {
             </body>
             </html>");
 		}
-
 		private async void ShowMapInput(string content) {
 			await wvXmlMapIn.EnsureCoreWebView2Async(null);
 			wvXmlMapIn.CoreWebView2.NavigateToString(htmlContent("Spatial Map Xml", System.Web.HttpUtility.HtmlEncode(content)));
@@ -112,7 +117,7 @@ namespace test {
 			} catch (Exception ex) {
 				MessageBox.Show($"Error displaying XML: {ex.Message}");
 			}
-						this.Invoke((Action)(() => Cursor.Current = Cursors.Default));
+			this.Invoke((Action)(() => Cursor.Current = Cursors.Default));
 		}
 	}
 }
