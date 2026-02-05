@@ -1,7 +1,9 @@
+using System.Linq.Expressions;
+using System.Reflection;
 using System.Xml.Linq;
 using System.Xml.XPath;
+using iText.Kernel.XMP.Impl.XPath;
 using Microsoft.Web.WebView2.Core;
-using System.Reflection;
 using SpatialPdfParser;
 namespace test {
 	public partial class Form1 : Form {
@@ -13,10 +15,10 @@ namespace test {
 			if (File.Exists(mapPath)) {
 				ShowMapInput(File.ReadAllText(mapPath));
 			} else {
-				MessageBox.Show($"Map file does not exist: {mapPath}");
+				MessageBox.Show($"@Form1:*****Map file does not exist: {mapPath}");
 				return;
 			}
-			
+
 
 			string x = pdfPath;
 			showPdfIn(pdfPath);
@@ -74,11 +76,19 @@ namespace test {
 			await wvXmlMapIn.EnsureCoreWebView2Async(null);
 			wvXmlMapIn.CoreWebView2.NavigateToString(htmlContent("Spatial Map Xml", System.Web.HttpUtility.HtmlEncode(content)));
 		}
+		private async void ShowMapOutput(string content) {
+			await wvXmlOut.EnsureCoreWebView2Async(null);
+			wvXmlOut.CoreWebView2.NavigateToString(htmlContent("Processed Spatial Map Xml", System.Web.HttpUtility.HtmlEncode(content)));
+		}
 		private async void showPdfIn(string pdfPath) {
 			this.Cursor = Cursors.WaitCursor; // Simplified cursor setting
 			try {
 				if (wvPdfIn.CoreWebView2 == null) {
 					await wvPdfIn.EnsureCoreWebView2Async(null);
+				}
+				if (!File.Exists(pdfPath)) {
+					MessageBox.Show($"PDF file does not exist: {pdfPath}");
+					return;
 				}
 				string d = Path.GetDirectoryName(pdfPath);
 				wvPdfIn.CoreWebView2.SetVirtualHostNameToFolderMapping("localContents", d, CoreWebView2HostResourceAccessKind.Allow);
@@ -102,22 +112,48 @@ namespace test {
 		string mapPath { get { return Path.Combine(Properties.Settings.Default.LastSelectedFolder, Properties.Settings.Default.LastSelectedFile); } }
 		string pdfPath { get { XDocument xd = XDocument.Load(mapPath); return xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value ?? throw new Exception($"Could not extract path to Map defintion :({mapPath})"); } }
 		private async void btnParseClick(object sender, EventArgs e) {
-			this.Invoke((Action)(() => Cursor.Current = Cursors.WaitCursor));
-			string mapContent = File.ReadAllText(mapPath);
-			xm = new XmlMapProcessor();
-			XElement xe = await xm.ProcessPdfAndMapAsync(mapPath);
-			if (xe == null) {
-				MessageBox.Show("No XML document to display.");
-				return;
-			}
+			Cursor.Current = Cursors.WaitCursor;
+			btnParse.Enabled = false;
 			try {
-				await wvXmlOut.EnsureCoreWebView2Async(null);
-				wvXmlOut.CoreWebView2.NavigateToString(htmlContent($"Extracted Purchase Order XML from PDF {xm.InputPdfPath}", System.Web.HttpUtility.HtmlEncode(xe.ToString())));
-				//showPdfIn(pdfPath); it is already shown
+				statusLabel.Text = "Starting parsing...";
+
+				if (!File.Exists(mapPath)) {
+					MessageBox.Show(
+						$"Map file does not exist: {mapPath}\nFolder={Properties.Settings.Default.LastSelectedFolder}");
+					return;
+				}
+				xm = new XmlMapProcessor();
+				progressBar1.Minimum = 0;
+				progressBar1.Maximum = 100;
+				progressBar1.Value = 0;
+				var progress = new Progress<(int percent, string message)>(p => {
+					progressBar1.Value = Math.Clamp(p.percent, 0, 100);
+					statusLabel.Text = p.message;
+				});
+				XElement xe = await xm.ProcessPdfAndMapAsync(mapPath, Path.GetDirectoryName(mapPath)!, progress);
+				ShowMapOutput(xe.ToString());
 			} catch (Exception ex) {
-				MessageBox.Show($"Error displaying XML: {ex.Message}");
+				MessageBox.Show($"Error during parsing: {ex.Message}");
 			}
-			this.Invoke((Action)(() => Cursor.Current = Cursors.Default));
+			finally {
+				btnParse.Enabled = true;
+				Cursor.Current = Cursors.Default;
+			}
+		}
+		private void Form1_Load(object sender, EventArgs e) {
+			int savedDistance = Properties.Settings.Default.splitContainer1_Y;
+			if (savedDistance > 0 &&
+				savedDistance < splitContainer1.Width) {
+				splitContainer1.SplitterDistance = savedDistance;
+			}
+		}
+		private void splitContainer1_SplitterMoved(object sender, SplitterEventArgs e) {
+			int savedDistance = Properties.Settings.Default.splitContainer1_Y;
+			if (savedDistance > 0 &&
+				savedDistance < splitContainer1.SplitterDistance) {
+				splitContainer1.SplitterDistance = savedDistance;
+			}
+
 		}
 	}
 }

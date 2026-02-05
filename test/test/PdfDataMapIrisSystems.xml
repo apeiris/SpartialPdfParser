@@ -12,6 +12,6 @@
         <contact map ="&lt;% Split(ScrapePDF(x:298,scanBelowY:615,width:50,line2LineGap:10), new string[]{&quot;telephone&quot;,&quot;email&quot;},delimiter:'|') %&gt;" />
       </seller>
     </parties>
-    <po1loop map="&lt;%  SplitLinesToColumns(ScrapePDF(x:39,scanBelowY:502,width:515,line2LineGap:30),new string[]{ &quot;description&quot;,&quot;partnumber&quot;,&quot;qty&quot;,&quot;unitPrice&quot;,&quot;lineTotal&quot;}) %&gt;" />
+    <po1loop map="&lt;%   SplitLinesToColumns(ScrapePDF(x:39,scanBelowY:502,width:515,line2LineGap:30),new string[]{ &quot;description&quot;,&quot;partnumber&quot;,&quot;qty&quot;,&quot;unitPrice&quot;,&quot;lineTotal&quot;}) %&gt;" />
   </po>
-</pdfMap>
+</pdfMap>   

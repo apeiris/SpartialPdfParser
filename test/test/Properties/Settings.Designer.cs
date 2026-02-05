@@ -25,7 +25,7 @@ namespace test.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("c:\\temp")]
+        [global::System.Configuration.DefaultSettingValueAttribute("D:\\REPOS\\apeiris\\SpatialPdfParser\\test\\test")]
         public string LastSelectedFolder {
             get {
                 return ((string)(this["LastSelectedFolder"]));
@@ -44,6 +44,18 @@ namespace test.Properties {
             }
             set {
                 this["LastSelectedFile"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("390")]
+        public int splitContainer1_Y {
+            get {
+                return ((int)(this["splitContainer1_Y"]));
+            }
+            set {
+                this["splitContainer1_Y"] = value;
             }
         }
     }

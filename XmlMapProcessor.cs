@@ -9,6 +9,7 @@ using static System.Runtime.InteropServices.JavaScript.JSType;
 using fPath = System.IO.Path;
 
 namespace SpatialPdfParser;
+
 public class XmlMapProcessor {
 	public string AssemblyName => this.GetType().Assembly.GetName().Name!;
 	public string Namespace => this.GetType().Namespace!;
@@ -25,7 +26,7 @@ public class XmlMapProcessor {
 	private static string ExtractScript(string value) => value.Replace("<%", "").Replace("%>", "").Trim();
 	public async Task<XElement> ProcessPdfAndMapAsync(string xmlMapPath) {
 		XDocument xd = XDocument.Load(xmlMapPath);
-		_inputPdfPath = xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value!?? throw new Exception("Missing mandatory pdfMap/@src attribute");
+		_inputPdfPath = xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value! ?? throw new Exception("Missing mandatory pdfMap/@src attribute");
 
 		var scriptGlobals = new Dictionary<string, object>();
 		var extractedAreas = new List<ExtractedArea>();
@@ -82,11 +83,11 @@ public class XmlMapProcessor {
 	}
 
 
-public async Task<XElement> ProcessPdfAndMapAsync(string xmlMapPath, string repositoryFolder) {
+	public async Task<XElement> ProcessPdfAndMapAsync(string xmlMapPath, string repositoryFolder) {
 		XDocument xd = XDocument.Load(xmlMapPath);
 		_inputPdfPath = xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value! ?? throw new Exception("Missing mandatory pdfMap/@src attribute");
-		
-		
+
+
 
 		var scriptGlobals = new Dictionary<string, object>();
 		var extractedAreas = new List<ExtractedArea>();
@@ -142,6 +143,112 @@ public async Task<XElement> ProcessPdfAndMapAsync(string xmlMapPath, string repo
 		return replicaDoc.Root!;
 	}
 
+	public async Task<XElement> ProcessPdfAndMapAsync(
+						string xmlMapPath,
+						string repositoryFolder,
+						IProgress<(int percent, string message)>? progress = null) {
+		void Report(int percent, string message) =>
+			progress?.Report((percent, message));
+
+		Report(0, "Loading mapping XML");
+
+		XDocument xd = XDocument.Load(xmlMapPath);
+		_inputPdfPath =
+			xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value
+			?? throw new Exception("Missing mandatory pdfMap/@src attribute");
+
+		var scriptGlobals = new Dictionary<string, object>();
+		var extractedAreas = new List<ExtractedArea>();
+		scriptGlobals["__extractedAreas"] = extractedAreas;
+
+		Report(5, "Opening PDF");
+
+		using var reader = new PdfReader(InputPdfPath);
+		using var writer = new PdfWriter(
+			fPath.Combine(repositoryFolder, "pdfOut.pdf"));
+
+		using var pdfDoc = new PdfDocument(reader, writer);
+
+		Report(10, "Loading source XML");
+
+		var originalDoc = XDocument.Load(
+			fPath.Combine(repositoryFolder, fPath.GetFileName(xmlMapPath)),
+			LoadOptions.SetLineInfo);
+
+		XDocument replicaDoc = new XDocument(originalDoc);
+
+		var allElements = replicaDoc.Descendants().ToList();
+		int totalElements = allElements.Count;
+		int processedElements = 0;
+
+		Report(15, $"Processing {totalElements} XML elements");
+
+		foreach (var element in allElements) {
+			foreach (var attr in element.Attributes().ToList()) {
+				if (!IsScriptExpression(attr.Value))
+					continue;
+
+				scriptGlobals["__currentElement"] = element;
+				string script = ExtractScript(attr.Value);
+
+				Log.Debug($"Executing script at {attr.GetXPath()} => {script}");
+
+				object? result = await ScriptRunner.RunAsync(
+					script,
+					scriptGlobals,
+					pdfDoc
+				);
+
+				switch (result) {
+					case XElement xe:
+						attr.Remove();
+						if (!ReferenceEquals(xe, element))
+							element.ReplaceWith(xe);
+						break;
+
+					case ExtractedArea area:
+						attr.Value = area.Value ?? string.Empty;
+						break;
+
+					case string s:
+						attr.Value = s;
+						break;
+
+					case null:
+						Log.Warn($"Script returned null: {script}");
+						attr.Value = string.Empty;
+						break;
+
+					default:
+						attr.Value = result.ToString() ?? string.Empty;
+						break;
+				}
+			}
+
+			processedElements++;
+
+			int percent = 15 + (int)(65.0 * processedElements / totalElements);
+			Report(percent, $"Processed {processedElements}/{totalElements} elements");
+		}
+
+		Report(85, "Rendering extracted areas");
+
+		foreach (ExtractedArea a in extractedAreas) {
+			Render.DrawBorder(pdfDoc, a.Bounds);
+			Render.DrawCornerLabel(
+				pdfDoc,
+				a.Bounds,
+				LabelLocation.BOTTOM_LEFT_and_TOP_RIGHT_NODECIMAL);
+		}
+
+		Report(95, "Normalizing XML");
+
+		XmlNormalization.Normalize(replicaDoc);
+
+		Report(100, "Processing complete");
+
+		return replicaDoc.Root!;
+	}
 
 	static XElement ReplicateXElementWithPdf(XElement src, PdfDocument pdfDoc) {
 		var newElement = new XElement(src.Name);

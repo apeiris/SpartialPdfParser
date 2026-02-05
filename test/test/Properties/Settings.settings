@@ -3,10 +3,13 @@
   <Profiles />
   <Settings>
     <Setting Name="LastSelectedFolder" Type="System.String" Scope="User">
-      <Value Profile="(Default)">c:\temp</Value>
+      <Value Profile="(Default)">D:\REPOS\apeiris\SpatialPdfParser\test\test</Value>
     </Setting>
     <Setting Name="LastSelectedFile" Type="System.String" Scope="User">
       <Value Profile="(Default)">PdfDataMapIrisSystems.xml</Value>
+    </Setting>
+    <Setting Name="splitContainer1_Y" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">390</Value>
     </Setting>
   </Settings>
 </SettingsFile>
