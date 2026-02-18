@@ -38,7 +38,7 @@
 			lblXmlTemplateFolder = new Label();
 			lblXmlTemplate = new Label();
 			label1 = new Label();
-			statusLabel = new Label();
+			statusComboBox = new ComboBox();
 			progressBar1 = new ProgressBar();
 			((System.ComponentModel.ISupportInitialize)wvXmlMapIn).BeginInit();
 			tableLayoutPanel1.SuspendLayout();
@@ -103,7 +103,6 @@
 			splitContainer2.Size = new Size(2338, 853);
 			splitContainer2.SplitterDistance = 757;
 			splitContainer2.TabIndex = 3;
-		
 			// 
 			// wvPdfIn
 			// 
@@ -151,30 +150,31 @@
 			// tableLayoutPanel2
 			// 
 			tableLayoutPanel2.ColumnCount = 5;
-			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 66.3608551F));
-			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.6391449F));
-			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 362F));
-			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 112F));
-			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 561F));
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 71.23034F));
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 28.7696571F));
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 304F));
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 71F));
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 881F));
 			tableLayoutPanel2.Controls.Add(btnParse, 3, 0);
 			tableLayoutPanel2.Controls.Add(lblXmlTemplateFolder, 0, 0);
 			tableLayoutPanel2.Controls.Add(lblXmlTemplate, 1, 0);
 			tableLayoutPanel2.Controls.Add(label1, 2, 0);
-			tableLayoutPanel2.Controls.Add(statusLabel, 4, 0);
+			tableLayoutPanel2.Controls.Add(statusComboBox, 4, 0);
+			tableLayoutPanel2.Dock = DockStyle.Fill;
 			tableLayoutPanel2.Location = new Point(3, 907);
 			tableLayoutPanel2.Name = "tableLayoutPanel2";
 			tableLayoutPanel2.RowCount = 1;
 			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
 			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-			tableLayoutPanel2.Size = new Size(2017, 41);
+			tableLayoutPanel2.Size = new Size(2338, 48);
 			tableLayoutPanel2.TabIndex = 2;
 			// 
 			// btnParse
 			// 
 			btnParse.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-			btnParse.Location = new Point(1346, 3);
+			btnParse.Location = new Point(1388, 3);
 			btnParse.Name = "btnParse";
-			btnParse.Size = new Size(88, 35);
+			btnParse.Size = new Size(64, 35);
 			btnParse.TabIndex = 5;
 			btnParse.Text = "Parse";
 			btnParse.UseVisualStyleBackColor = true;
@@ -188,7 +188,7 @@
 			lblXmlTemplateFolder.ForeColor = Color.FromArgb(192, 64, 0);
 			lblXmlTemplateFolder.Location = new Point(3, 0);
 			lblXmlTemplateFolder.Name = "lblXmlTemplateFolder";
-			lblXmlTemplateFolder.Size = new Size(645, 41);
+			lblXmlTemplateFolder.Size = new Size(764, 48);
 			lblXmlTemplateFolder.TabIndex = 3;
 			lblXmlTemplateFolder.Text = "Xml Template folder";
 			lblXmlTemplateFolder.TextAlign = ContentAlignment.MiddleLeft;
@@ -200,9 +200,9 @@
 			lblXmlTemplate.AutoSize = true;
 			lblXmlTemplate.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
 			lblXmlTemplate.ForeColor = Color.FromArgb(192, 64, 0);
-			lblXmlTemplate.Location = new Point(654, 0);
+			lblXmlTemplate.Location = new Point(773, 0);
 			lblXmlTemplate.Name = "lblXmlTemplate";
-			lblXmlTemplate.Size = new Size(51, 41);
+			lblXmlTemplate.Size = new Size(51, 48);
 			lblXmlTemplate.TabIndex = 2;
 			lblXmlTemplate.Text = "label1";
 			lblXmlTemplate.TextAlign = ContentAlignment.MiddleLeft;
@@ -212,22 +212,22 @@
 			// 
 			label1.Anchor = AnchorStyles.Left;
 			label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-			label1.Location = new Point(984, 9);
+			label1.Location = new Point(1084, 13);
 			label1.Name = "label1";
-			label1.Size = new Size(351, 22);
+			label1.Size = new Size(298, 22);
 			label1.TabIndex = 4;
 			label1.Text = "<- Click on the folder or file lable to change";
 			label1.TextAlign = ContentAlignment.MiddleCenter;
 			// 
-			// statusLabel
+			// statusComboBox
 			// 
-			statusLabel.AutoSize = true;
-			statusLabel.Dock = DockStyle.Fill;
-			statusLabel.Location = new Point(1458, 0);
-			statusLabel.Name = "statusLabel";
-			statusLabel.Size = new Size(556, 41);
-			statusLabel.TabIndex = 6;
-			statusLabel.Text = "label2";
+			statusComboBox.Dock = DockStyle.Fill;
+			statusComboBox.FormattingEnabled = true;
+			statusComboBox.Location = new Point(1459, 3);
+			statusComboBox.Name = "statusComboBox";
+			statusComboBox.Size = new Size(876, 23);
+			statusComboBox.TabIndex = 6;
+			statusComboBox.SelectedIndexChanged += statusComboBox_SelectedIndexChanged;
 			// 
 			// progressBar1
 			// 
@@ -276,7 +276,8 @@
 		private Button btnParse;
 		private SplitContainer splitContainer2;
 		private Microsoft.Web.WebView2.WinForms.WebView2 wvXmlOut;
-		private Label statusLabel;
 		private ProgressBar progressBar1;
+		private ComboBox statusComboBox;
+
 	}
 }

@@ -8,10 +8,31 @@ using SpatialPdfParser;
 namespace test {
 	public partial class Form1 : Form {
 		XmlMapProcessor xm = null;
+		ToolTip toolTip1 = new ToolTip {
+			AutoPopDelay = 10000,
+			InitialDelay = 300,
+			ReshowDelay = 100,
+			ShowAlways = true
+		};
+
+
 		public Form1() {
 			InitializeComponent();
+
+
+			statusComboBox.TextChanged += (s, e) =>
+		toolTip1.SetToolTip(statusComboBox, statusComboBox.Text);
+
+			statusComboBox.SelectedIndexChanged += (s, e) =>
+				toolTip1.SetToolTip(statusComboBox, statusComboBox.Text);
+
+			statusComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+
+
+
 			lblXmlTemplateFolder.Text = Properties.Settings.Default.LastSelectedFolder ?? "No folder selected";
 			lblXmlTemplate.Text = Properties.Settings.Default.LastSelectedFile ?? "No file ????";
+
 			if (File.Exists(mapPath)) {
 				ShowMapInput(File.ReadAllText(mapPath));
 			} else {
@@ -33,7 +54,7 @@ namespace test {
 		private void lblXmlTemplateFolder_Click(object sender, EventArgs e) {
 			using (FolderBrowserDialog dialog = new FolderBrowserDialog()) {
 				// Start from the last saved folder, or fall back to MyDocuments
-				dialog.SelectedPath = Properties.Settings.Default.LastSelectedFolder ??
+				dialog.SelectedPath = "D:\\REPOS\\apeiris\\BLAZOR\\PdfToXml\\PdfToXml.Api\\Uploads\\1ff7f31b61de45658b0eca05b87cefa5" ??
 									  Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
 
 				if (dialog.ShowDialog() == DialogResult.OK) {
@@ -114,23 +135,34 @@ namespace test {
 		private async void btnParseClick(object sender, EventArgs e) {
 			Cursor.Current = Cursors.WaitCursor;
 			btnParse.Enabled = false;
+
 			try {
-				statusLabel.Text = "Starting parsing...";
+				statusComboBox.Items.Add("Starting parsing...");
+				statusComboBox.SelectedIndex = statusComboBox.Items.Count - 1;
 
 				if (!File.Exists(mapPath)) {
 					MessageBox.Show(
 						$"Map file does not exist: {mapPath}\nFolder={Properties.Settings.Default.LastSelectedFolder}");
 					return;
 				}
+
 				xm = new XmlMapProcessor();
+
 				progressBar1.Minimum = 0;
 				progressBar1.Maximum = 100;
 				progressBar1.Value = 0;
-				var progress = new Progress<(int percent, string message)>(p => {
+
+				var progress = new Progress<(int percent, string message,XmlMapProcessor.enmLevelReturns)>(p => {
 					progressBar1.Value = Math.Clamp(p.percent, 0, 100);
-					statusLabel.Text = p.message;
+
+					statusComboBox.Items.Add(p.message);
+					statusComboBox.SelectedIndex = statusComboBox.Items.Count - 1;
 				});
-				XElement xe = await xm.ProcessPdfAndMapAsync(mapPath, Path.GetDirectoryName(mapPath)!, progress);
+
+				XElement xe = await xm.ProcessPdfAndMapAsync(
+					mapPath,
+					Path.GetDirectoryName(mapPath)!,	progress);
+
 				ShowMapOutput(xe.ToString());
 			} catch (Exception ex) {
 				MessageBox.Show($"Error during parsing: {ex.Message}");
@@ -140,6 +172,7 @@ namespace test {
 				Cursor.Current = Cursors.Default;
 			}
 		}
+
 		private void Form1_Load(object sender, EventArgs e) {
 			int savedDistance = Properties.Settings.Default.splitContainer1_Y;
 			if (savedDistance > 0 &&
@@ -155,5 +188,11 @@ namespace test {
 			}
 
 		}
+
+		private void statusComboBox_SelectedIndexChanged(object sender, EventArgs e) {
+			toolTip1.SetToolTip(statusComboBox, statusComboBox.Text);
+		}
+
+	
 	}
 }

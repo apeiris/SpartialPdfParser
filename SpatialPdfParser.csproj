@@ -1,39 +1,57 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+
 	<PropertyGroup>
-		<TargetFramework>net9.0</TargetFramework>
+		<TargetFramework>net8.0</TargetFramework>
+
 		<PackageId>SpatialPdfParser</PackageId>
-		<Version>1.0.14</Version>
+		<Version>1.0.17</Version>
 		<Authors>Anthony Peiris</Authors>
-		<Company>Iris Systems,Canada</Company>
-		<Description>Copy content of PDF per Xml Specified spatial locations</Description>
-		<ImplicitUsings>enable</ImplicitUsings> 
+		<Company>Iris Systems, Canada</Company>
+		<Description>Copy content of PDF per XML-specified spatial locations</Description>
+
+		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
+
 		<NoWarn>IDE0130;IDE0028;IDE0290;IDE0300;IDE0305;IDE0306;IDE1006</NoWarn>
+
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<RepositoryUrl>	https://github.com/apeiris/SpatialPdfParser.git</RepositoryUrl>
+		<RepositoryUrl>https://github.com/apeiris/SpatialPdfParser.git</RepositoryUrl>
+
+		<!-- Recommended for libraries -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	</PropertyGroup>
+
+	<!-- Exclude test files from the package -->
 	<ItemGroup>
-	  <Compile Remove="test\**" />
-	  <EmbeddedResource Remove="test\**" />
-	  <None Remove="test\**" />
+		<Compile Remove="test\**" />
+		<EmbeddedResource Remove="test\**" />
+		<None Remove="test\**" />
 	</ItemGroup>
+
 	<ItemGroup>
 		<PackageReference Include="itext" Version="9.5.0" />
 		<PackageReference Include="itext.bouncy-castle-adapter" Version="9.5.0" />
+
+		<!-- Roslyn scripting is independent of TFM; version is fine -->
 		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="5.0.0" />
+
 		<PackageReference Include="NLog" Version="6.0.7" />
+
+		<!-- README packed into NuGet -->
 		<None Include="README.md" Pack="true" PackagePath="\">
-		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
+
 	<ItemGroup>
 		<None Update="PdfDataMapIrisSystems.xml">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
+
 		<None Update="po4.png">
-		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
-</Project>
 
+</Project>

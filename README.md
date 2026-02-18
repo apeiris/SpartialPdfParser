@@ -33,7 +33,7 @@ Complex Table Mapping: Iterates through the item table to create <line/> element
 
  ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<pdfMap client="IrisSystems" document="PurchaseOrder" rootName="po"    pdfSource="c:\\temp\\PO4.pdf">
+<pdfMap client="IrisSystems" document="PurchaseOrder" rootName="po"    pdfSource="PO4.pdf">
   <po  number="&lt;%ScrapePDF(x:505,scanBelowY:793,width:50,line2LineGap:10) %&gt;" date="&lt;%ScrapePDF(x:168,scanBelowY:753,width:50,line2LineGap:10) %&gt;">
     <parties>
       <buyer  name="&lt;%ScrapePDF(x:46,scanBelowY:652,width:50,line2LineGap:10) %&gt;">

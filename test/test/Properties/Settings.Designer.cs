@@ -25,7 +25,8 @@ namespace test.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("D:\\REPOS\\apeiris\\SpatialPdfParser\\test\\test")]
+        [global::System.Configuration.DefaultSettingValueAttribute("D:\\REPOS\\apeiris\\BLAZOR\\PdfToXml\\PdfToXml.Api\\Uploads\\1ff7f31b61de45658b0eca05b87" +
+            "cefa5")]
         public string LastSelectedFolder {
             get {
                 return ((string)(this["LastSelectedFolder"]));

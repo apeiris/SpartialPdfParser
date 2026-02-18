@@ -3,7 +3,7 @@
   <Profiles />
   <Settings>
     <Setting Name="LastSelectedFolder" Type="System.String" Scope="User">
-      <Value Profile="(Default)">D:\REPOS\apeiris\SpatialPdfParser\test\test</Value>
+      <Value Profile="(Default)">D:\REPOS\apeiris\BLAZOR\PdfToXml\PdfToXml.Api\Uploads\1ff7f31b61de45658b0eca05b87cefa5</Value>
     </Setting>
     <Setting Name="LastSelectedFile" Type="System.String" Scope="User">
       <Value Profile="(Default)">PdfDataMapIrisSystems.xml</Value>
