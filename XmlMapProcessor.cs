@@ -42,7 +42,15 @@ public class XmlMapProcessor {
 		Report(3, $"Loading repos is {vaultPath}",enmLevelReturns.Info);
 
 		XDocument xd = XDocument.Load(fPath.Combine(vaultPath,xmlMapFilename));
-		string inputPdfName = fPath.Combine(vaultPath, fPath.GetFileName(xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value!));
+		string? pdfAttr=xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value?.Trim();
+
+		if(string .IsNullOrEmpty(pdfAttr)) {
+			Report(3, $"Could not extract PDF source from XML map, (missing or envalid pdfSource in //pdfMap element", enmLevelReturns.Error);
+			return null!;
+		}
+
+
+		string inputPdfName = fPath.Combine(vaultPath, fPath.GetFileName(pdfAttr));
 
 
 		if (inputPdfName == null) {
