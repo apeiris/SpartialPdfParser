@@ -1,5 +1,6 @@
 ﻿#define DEBUG_BREAK
 using System.Diagnostics;
+using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using System.Xml.XPath;
@@ -118,9 +119,6 @@ public class XmlMapProcessor {
 		return replicaDoc.Root!;
 	}
 	*/
-
-
-
 	//==================================================
 	public async Task<XElement> ProcessPdfAndMapAsync(
 	string xmlMapFilename,
@@ -193,26 +191,43 @@ public class XmlMapProcessor {
 			// ---------------------------------------------------------
 			// 2. PROCESS TEXT + CDATA NODES
 			// ---------------------------------------------------------
+
+
 			foreach (var node in element.Nodes().ToList()) {
 				switch (node) {
 					case XCData cdata: {
-							string processed = await ProcessMixedContentAsync(
+							var result = await ProcessMixedContentAsyncReturnObject(
 								cdata.Value,
 								scriptGlobals,
 								pdfDoc);
-							cdata.ReplaceWith(new XCData(processed));
+
+							if (result is XElement xe) {
+								cdata.ReplaceWith(xe);      // structural replace
+							} else {
+								cdata.ReplaceWith(new XCData(result?.ToString() ?? string.Empty));
+							}
 							break;
 						}
 					case XText text: {
-							string processed = await ProcessMixedContentAsync(
+							var result = await ProcessMixedContentAsyncReturnObject(
 								text.Value,
 								scriptGlobals,
 								pdfDoc);
-							text.ReplaceWith(new XText(processed));
+
+							if (result is XElement xe) {
+								text.ReplaceWith(xe);       // structural replace
+							} else {
+								text.ReplaceWith(new XText(result?.ToString() ?? string.Empty));
+							}
 							break;
 						}
 				}
 			}
+
+
+
+
+
 			// ---------------------------------------------------------
 			// 3. PROGRESS REPORTING
 			// ---------------------------------------------------------
@@ -239,15 +254,65 @@ public class XmlMapProcessor {
 		Report(100, "Processing complete", enmLevelReturns.Info);
 		return replicaDoc.Root!;
 	}
-	//-------------------
+
+	private async Task<object?> ProcessMixedContentAsyncReturnObject(
+	string input,
+	Dictionary<string, object> globals,
+	PdfDocument pdfDoc) {
+		if (string.IsNullOrEmpty(input))
+			return input;
+
+		// normalize escaped markers
+		input = input.Replace("&lt;%", "<%").Replace("%&gt;", "%>");
+
+		var parts = Regex.Split(
+			input,
+			@"(<%[\s\S]*?%>)",
+			RegexOptions.Singleline);
+
+		var sb = new StringBuilder();
+
+		foreach (var part in parts) {
+			if (string.IsNullOrEmpty(part))
+				continue;
+
+			bool isScript = part.StartsWith("<%") && part.EndsWith("%>");
+
+			if (!isScript) {
+				sb.Append(part);
+				continue;
+			}
+
+			var script = part.Substring(2, part.Length - 4).Trim();
+
+			var result = await ScriptRunner.RunAsync(script, globals, pdfDoc);
+
+			switch (result) {
+				case XElement xe:
+					// IMPORTANT: return the element itself so caller can replace the node
+					return xe;
+
+				case ExtractedArea area:
+					sb.Append(area.Value ?? string.Empty);
+					break;
+
+				default:
+					sb.Append(result?.ToString() ?? string.Empty);
+					break;
+			}
+		}
+
+		return sb.ToString();
+	}
+
+
 	private async Task<string> ProcessMixedContentAsync(
 	string input,
 	Dictionary<string, object> globals,
 	PdfDocument pdfDoc) {
 		if (string.IsNullOrEmpty(input))
 			return input;
-		// Split into literal + <% code %> blocks
-		string[] parts = Regex.Split(
+		string[] parts = Regex.Split(	// Split into literal + <% code %> blocks
 			input,
 			@"((?:<%|&lt;%).*?(?:%>|%&gt;))",
 			RegexOptions.Singleline);
@@ -256,7 +321,6 @@ public class XmlMapProcessor {
 			bool isScript =
 				(part.StartsWith("<%") || part.StartsWith("&lt;%")) &&
 				(part.EndsWith("%>") || part.EndsWith("%&gt;"));
-
 			if (isScript) {
 				// Extract inner script
 				string script = part
@@ -276,17 +340,12 @@ public class XmlMapProcessor {
 					results.Add($"[Error: {ex.Message}]");
 				}
 			} else {
-				// Literal text (no script)
-				results.Add(part);
+				results.Add(part);	// Literal text (no script)
 			}
 		}
-
 		return string.Join("", results);
 	}
-
-
 	//==================================================
-
 	static XElement ReplicateXElementWithPdf(XElement src, PdfDocument pdfDoc) {
 		var newElement = new XElement(src.Name);
 		string value = "";

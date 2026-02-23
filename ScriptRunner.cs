@@ -1,5 +1,8 @@
-﻿using System.Reflection;
+﻿using System.Diagnostics;
+using System.Reflection;
+using System.Security.Cryptography.Xml;
 using System.Xml.Linq;
+using iText.StyledXmlParser.Jsoup.Nodes;
 using Microsoft.CodeAnalysis.CSharp.Scripting;
 using Microsoft.CodeAnalysis.Scripting;
 using NLog;
@@ -66,16 +69,14 @@ public sealed class Globals {
 		_pdfDoc = pdfDoc;
 		Log.Debug($"Roslyn Globals initialized with keys: {string.Join(", ", _globals.Keys)}");
 	}
-	public string[] Help =>// ---------- HELP / DISCOVERY ----------
-		GetType().GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly).Where(m => !m.IsSpecialName)
-			.Select(m => {	var args = string.Join(", ",		m.GetParameters().Select(p => $"{p.ParameterType.Name} {p.Name}"));
+	// ---------- HELP / DISCOVERY ----------
+	public string[] Help => GetType().GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly).Where(m => !m.IsSpecialName)
+			.Select(m => {
+				var args = string.Join(", ", m.GetParameters().Select(p => $"{p.ParameterType.Name} {p.Name}"));
 				return $"{m.ReturnType.Name} {m.Name}({args})";
-			})	.ToArray();
-	public ExtractedArea ScrapePDF(
-	float x,
-	float scanBelowY,
-	float width,
-	float line2LineGap) {
+			}).ToArray();
+	//----------If ommitFencing=true, the labeling of scraped area is ommited  
+	public ExtractedArea ScrapePDF(float x, float scanBelowY, float width, float line2LineGap, bool ommitFencing = false) {
 		var strategy = new StopOnLargeGapStrategy(
 			x,
 			scanBelowY,
@@ -87,17 +88,14 @@ public sealed class Globals {
 		} catch (Exception ex) {
 			Log.Warn($"PDF extraction warning: {ex.Message}");
 		}
-		var area = new ExtractedArea("ScrapePDF",	strategy.GetResultantText(),strategy.GetCollectedTextBounds()	);
-		if (_globals.TryGetValue("__extractedAreas", out var listObj) &&	listObj is List<ExtractedArea> list) { // 🔥 NEW: auto-register extractedAreas	
-			list.Add(area);
+		var area = new ExtractedArea("ScrapePDF", strategy.GetResultantText(), strategy.GetCollectedTextBounds());
+		if (_globals.TryGetValue("__extractedAreas", out var listObj) && listObj is List<ExtractedArea> list) { // 🔥 NEW: auto-register extractedAreas	
+			if (!ommitFencing) list.Add(area);
 		}
 		return area;
 	}
 	//-----------------------------------------------
-	public XElement Split(
-	ExtractedArea area,
-	IEnumerable<string> columns,
-	char delimiter = ',') {
+	public XElement Split(ExtractedArea area, IEnumerable<string> columns, char delimiter = ',') {
 		if (area == null)
 			throw new ArgumentNullException(nameof(area));
 
@@ -124,44 +122,93 @@ public sealed class Globals {
 		return element;
 	}
 
-	public XElement SplitLinesToColumns(
-	ExtractedArea area,
-	IEnumerable<string> columns,
-	char columnDelimiter = '\t') {
+	/// <summary>
+	/// Splits multiline text from an <see cref="ExtractedArea"/> into a structured collection of XML elements based on defined columns.
+	/// </summary>
+	/// <remarks>
+	/// This method relies on the <c>__currentElement</c> being present in the <c>_globals</c> dictionary. 
+	/// It clears all existing children of that element and populates it with new <c>&lt;line&gt;</c> nodes.
+	/// </remarks>
+	/// <param name="area">The source area containing the raw string value to be parsed.</param>
+	/// <param name="columns">An enumerable of column names to be applied as attributes to each generated line.</param>
+	/// <param name="columnDelimiter">The character used to separate columns within a single line. Defaults to a tab (<c>\t</c>).</param>
+	/// <returns>The updated <see cref="XElement"/> containing the newly created line nodes.</returns>
+	/// <exception cref="ArgumentNullException">Thrown when <paramref name="area"/> is null.</exception>
+	/// <exception cref="InvalidOperationException">Thrown when <c>__currentElement</c> is missing from <c>_globals</c> or is not an <see cref="XElement"/>.</exception>
+	public XElement SplitLinesToColumns(ExtractedArea area, IEnumerable<string> columns, char columnDelimiter = '\t') {
+		if (area == null) throw new ArgumentNullException(nameof(area));
+		if (!_globals.TryGetValue("__currentElement", out var elObj) || elObj is not XElement element) throw new InvalidOperationException("SplitLinesToColumns requires __currentElement to be set.");
+		var lines = area.Value?.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries).Select(l => l.Trim()).Where(l => l.Length > 0).ToList() ?? new List<string>();
+		element.RemoveNodes(); // clear existing children
+		foreach (var line in lines) {
+			var parts = line.Split(columnDelimiter, StringSplitOptions.None).Select(p => p.Trim()).ToList();
+			var loop = new XElement("line");
+			foreach (var (column, index) in columns.Select((c, i) => (c, i))) {
+				string value = index < parts.Count ? parts[index] : string.Empty;
+				loop.SetAttributeValue(column, value);
+			}
+			element.Add(loop);
+		}
+		return element;
+	}
+
+
+
+	//public XElement SplitToElements(ExtractedArea area, IEnumerable<string> newSiblings, char valueDelimiter = '\t') {
+	//	if (area == null)
+	//		throw new ArgumentNullException(nameof(area));
+
+	//	if (!_globals.TryGetValue("__currentElement", out var elObj) ||
+	//		elObj is not XElement element)
+	//		throw new InvalidOperationException("SplitToElements requires __currentElement to be set.");
+	//	try {
+	//		var values = area.Value?
+	//			.Split(valueDelimiter, StringSplitOptions.RemoveEmptyEntries)
+	//			.Select(v => v.Trim())
+	//			.ToList()
+	//			?? new List<string>();
+
+	//		element.RemoveNodes();
+
+	//		foreach (var (name, index) in newSiblings.Select((n, i) => (n, i))) {
+	//			string value = index < values.Count ? values[index] : "";
+	//			element.Add(new XElement(name, value));
+	//		}
+
+
+	//	} catch (Exception ex) {
+	//		Console.WriteLine($"Exception:{ex.Message}");
+	//		Debugger.Break();
+	//	}return element;
+	//}	
+
+
+	public XElement SplitToElements(	ExtractedArea area,IEnumerable<string> newSiblings,	char valueDelimiter = '\t') {
 		if (area == null)
 			throw new ArgumentNullException(nameof(area));
 
 		if (!_globals.TryGetValue("__currentElement", out var elObj) ||
 			elObj is not XElement element)
-			throw new InvalidOperationException(
-				"SplitLinesToColumns requires __currentElement to be set.");
+			throw new InvalidOperationException("SplitToElements requires __currentElement to be set.");
 
-		var lines = area.Value?
-			.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries)
-			.Select(l => l.Trim())
-			.Where(l => l.Length > 0)
-			.ToList() ?? new List<string>();
+		var values = area.Value?
+			.Split(valueDelimiter, StringSplitOptions.RemoveEmptyEntries)
+			.Select(v => v.Trim())
+			.ToList()
+			?? new List<string>();
 
-		element.RemoveNodes(); // clear existing children
+		// Build a NEW element to return
+		var container = new XElement(element.Name);
 
-		foreach (var line in lines) {
-			var parts = line
-				.Split(columnDelimiter, StringSplitOptions.None)
-				.Select(p => p.Trim())
-				.ToList();
-
-			var loop = new XElement("line");
-
-			foreach (var (column, index) in columns.Select((c, i) => (c, i))) {
-				string value = index < parts.Count ? parts[index] : string.Empty;
-				loop.SetAttributeValue(column, value);
-			}
-
-			element.Add(loop);
+		foreach (var (name, index) in newSiblings.Select((n, i) => (n, i))) {
+			string value = index < values.Count ? values[index] : "";
+			container.Add(new XElement(name, value));
 		}
 
-		return element;
+		return container;
 	}
+
+
 
 
 	public object? Get(string key) => _globals.TryGetValue(key, out var val) ? val : null;

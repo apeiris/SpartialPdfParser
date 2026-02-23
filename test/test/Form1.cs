@@ -3,7 +3,9 @@ using System.Reflection;
 using System.Xml.Linq;
 using System.Xml.XPath;
 using iText.Kernel.XMP.Impl.XPath;
+using Microsoft.CodeAnalysis;
 using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.WinForms;
 using ScintillaNET;
 using SpatialPdfParser;
 namespace test {
@@ -37,9 +39,10 @@ namespace test {
 				return;
 			}
 			string pdfFullPath = Path.Combine(Path.GetDirectoryName(mapFullPath)!, pdfFileName);
-			showPdfIn(pdfFullPath);
+			showPDF(pdfFullPath,wvPdfIn);
 			var assembly = Assembly.GetAssembly(typeof(SpatialPdfParser.XmlMapProcessor));
 			this.Text = $"Spatial PDF Parser Test App - v{assembly.FullName}";
+			LoadXmlFileWithHighlighting(mapFullPath);
 		}
 
 		private void lblXmlTemplateFolder_Click(object sender, EventArgs e) {
@@ -65,6 +68,7 @@ namespace test {
 					Properties.Settings.Default.LastSelectedFile = lblXmlTemplate.Text;
 					Properties.Settings.Default.Save();
 				}
+				LoadXmlFileWithHighlighting(mapFullPath);
 			}
 		}
 		private string htmlContent(string title, string preText) {// preText = preformatted Text with <pre> tag
@@ -93,27 +97,27 @@ namespace test {
 			await wvXmlOut.EnsureCoreWebView2Async(null);
 			wvXmlOut.CoreWebView2.NavigateToString(htmlContent("Processed Spatial Map Xml", System.Web.HttpUtility.HtmlEncode(content)));
 		}
-		private async void showPdfIn(string pdfPath) {
+		private async void showPDF(string pdfPath,WebView2 wv) {
 			this.Cursor = Cursors.WaitCursor; // Simplified cursor setting
 			try {
-				if (wvPdfIn.CoreWebView2 == null) {
-					await wvPdfIn.EnsureCoreWebView2Async(null);
+				if (wv.CoreWebView2 == null) {
+					await wv.EnsureCoreWebView2Async(null);
 				}
 				if (!File.Exists(pdfPath)) {
 					MessageBox.Show($"PDF file does not exist: {pdfPath}");
 					return;
 				}
 				string d = Path.GetDirectoryName(pdfPath);
-				wvPdfIn.CoreWebView2.SetVirtualHostNameToFolderMapping("localContents", d, CoreWebView2HostResourceAccessKind.Allow);
+				wv.CoreWebView2.SetVirtualHostNameToFolderMapping("localContents", d, CoreWebView2HostResourceAccessKind.Allow);
 				string f = pdfPath;
 				var tcs = new TaskCompletionSource<bool>();         // Create a task that completes when the browser is done loading
 				EventHandler<CoreWebView2NavigationCompletedEventArgs> handler = null;
 				handler = (s, e) => {
-					wvPdfIn.NavigationCompleted -= handler;
+					wv.NavigationCompleted -= handler;
 					tcs.TrySetResult(e.IsSuccess);
 				};
-				wvPdfIn.NavigationCompleted += handler;
-				wvPdfIn.CoreWebView2.Navigate($"https://localContents/{Path.GetFileName(pdfPath)}");
+				wv.NavigationCompleted += handler;
+				wv.CoreWebView2.Navigate($"https://localContents/{Path.GetFileName(pdfPath)}");
 				await tcs.Task;
 			} catch (Exception ex) {
 				MessageBox.Show($"Error displaying PDF: {ex.Message}");
@@ -153,7 +157,12 @@ namespace test {
 			}
 			finally {
 				btnParse.Enabled = true;
+				if(chkShowFencing.Checked) {
+					showPDF(Path.Combine(Path.GetDirectoryName(mapFullPath), "pdfOut.pdf"), wvPdfIn);
+				}
 				Cursor.Current = Cursors.Default;
+		
+			
 			}
 		}
 
@@ -289,31 +298,26 @@ namespace test {
 			var t = (TabControl)sender;
 
 			switch (t.SelectedTab.Name.ToUpper()) {
-				case "EDITMAP":
+			
+				case "MAIN":		
 					LoadXmlFileWithHighlighting(mapFullPath);
-
+					break;
+				case "PDFFENCED":
+					string pdfoutFullPath = Path.Combine(Path.GetDirectoryName(mapFullPath), "pdfOut.pdf");
+					showPDF(pdfoutFullPath, wvPdfOut);
 					break;
 
 			}
 		}
 
-		private void scMapXml_Click(object sender, EventArgs e) {
-
-		}
-
-		private void button1_Click(object sender, EventArgs e) {
-
-		}
-
-		private void SwitchToTab(int index) {
-			tabControl1.SelectedIndex=index;
-		}
 		private void btnSaveXml_Click(object sender, EventArgs e) {
 			System.IO.File.WriteAllText(mapFullPath, scMapXml.Text);
-			SwitchToTab(0);
-		    ShowXml(mapFullPath);
-				//MessageBox.Show("XML map saved successfully.");
-
+		
+			ShowXml(mapFullPath);
+			//MessageBox.Show("XML map saved successfully.");
+			if(chkParseOnSave.Checked ) { btnParseClick(btnParse,null); }; 
 		}
+
+	
 	}
 }

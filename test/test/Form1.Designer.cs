@@ -27,27 +27,32 @@
 		///  the contents of this method with the code editor.
 		/// </summary>
 		private void InitializeComponent() {
-			wvXmlMapIn = new Microsoft.Web.WebView2.WinForms.WebView2();
 			tableLayoutPanel1 = new TableLayoutPanel();
 			splitContainer2 = new SplitContainer();
 			wvPdfIn = new Microsoft.Web.WebView2.WinForms.WebView2();
 			splitContainer1 = new SplitContainer();
+			scMapXml = new ScintillaNET.Scintilla();
+			tableLayoutPanel5 = new TableLayoutPanel();
 			wvXmlOut = new Microsoft.Web.WebView2.WinForms.WebView2();
 			tableLayoutPanel2 = new TableLayoutPanel();
 			lblXmlTemplateFolder = new Label();
 			lblXmlTemplate = new Label();
 			label1 = new Label();
 			statusComboBox = new ComboBox();
-			btnParse = new Button();
+			tableLayoutPanel6 = new TableLayoutPanel();
+			chkShowFencing = new CheckBox();
+			button1 = new Button();
 			progressBar1 = new ProgressBar();
+			btnParse = new Button();
+			chkParseOnSave = new CheckBox();
 			tabControl1 = new TabControl();
-			tabPage1 = new TabPage();
-			EditMap = new TabPage();
+			Main = new TabPage();
+			PdfFenced = new TabPage();
 			tableLayoutPanel3 = new TableLayoutPanel();
-			scMapXml = new ScintillaNET.Scintilla();
+			wvPdfOut = new Microsoft.Web.WebView2.WinForms.WebView2();
 			tableLayoutPanel4 = new TableLayoutPanel();
 			btnSaveXml = new Button();
-			((System.ComponentModel.ISupportInitialize)wvXmlMapIn).BeginInit();
+			wvXmlMapIn = new Microsoft.Web.WebView2.WinForms.WebView2();
 			tableLayoutPanel1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
 			splitContainer2.Panel1.SuspendLayout();
@@ -60,40 +65,32 @@
 			splitContainer1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)wvXmlOut).BeginInit();
 			tableLayoutPanel2.SuspendLayout();
+			tableLayoutPanel6.SuspendLayout();
 			tabControl1.SuspendLayout();
-			tabPage1.SuspendLayout();
-			EditMap.SuspendLayout();
+			Main.SuspendLayout();
+			PdfFenced.SuspendLayout();
 			tableLayoutPanel3.SuspendLayout();
+			((System.ComponentModel.ISupportInitialize)wvPdfOut).BeginInit();
 			tableLayoutPanel4.SuspendLayout();
+			((System.ComponentModel.ISupportInitialize)wvXmlMapIn).BeginInit();
 			SuspendLayout();
-			// 
-			// wvXmlMapIn
-			// 
-			wvXmlMapIn.AllowExternalDrop = true;
-			wvXmlMapIn.CreationProperties = null;
-			wvXmlMapIn.DefaultBackgroundColor = Color.White;
-			wvXmlMapIn.Dock = DockStyle.Fill;
-			wvXmlMapIn.Location = new Point(0, 0);
-			wvXmlMapIn.Name = "wvXmlMapIn";
-			wvXmlMapIn.Size = new Size(1568, 423);
-			wvXmlMapIn.TabIndex = 0;
-			wvXmlMapIn.ZoomFactor = 1D;
 			// 
 			// tableLayoutPanel1
 			// 
-			tableLayoutPanel1.ColumnCount = 1;
+			tableLayoutPanel1.ColumnCount = 2;
 			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60.3211021F));
+			tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 16F));
 			tableLayoutPanel1.Controls.Add(splitContainer2, 0, 0);
 			tableLayoutPanel1.Controls.Add(tableLayoutPanel2, 0, 3);
-			tableLayoutPanel1.Controls.Add(progressBar1, 0, 2);
+			tableLayoutPanel1.Controls.Add(tableLayoutPanel6, 0, 2);
 			tableLayoutPanel1.Dock = DockStyle.Fill;
 			tableLayoutPanel1.Location = new Point(3, 3);
 			tableLayoutPanel1.Name = "tableLayoutPanel1";
 			tableLayoutPanel1.RowCount = 4;
 			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 60.114502F));
 			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 39.885498F));
-			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 45F));
-			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 53F));
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 43F));
 			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
 			tableLayoutPanel1.Size = new Size(2330, 924);
 			tableLayoutPanel1.TabIndex = 1;
@@ -112,8 +109,8 @@
 			// 
 			splitContainer2.Panel2.Controls.Add(splitContainer1);
 			tableLayoutPanel1.SetRowSpan(splitContainer2, 2);
-			splitContainer2.Size = new Size(2324, 819);
-			splitContainer2.SplitterDistance = 752;
+			splitContainer2.Size = new Size(2308, 814);
+			splitContainer2.SplitterDistance = 746;
 			splitContainer2.TabIndex = 3;
 			// 
 			// wvPdfIn
@@ -124,7 +121,7 @@
 			wvPdfIn.Dock = DockStyle.Fill;
 			wvPdfIn.Location = new Point(0, 0);
 			wvPdfIn.Name = "wvPdfIn";
-			wvPdfIn.Size = new Size(752, 819);
+			wvPdfIn.Size = new Size(746, 814);
 			wvPdfIn.TabIndex = 1;
 			wvPdfIn.ZoomFactor = 1D;
 			// 
@@ -137,15 +134,43 @@
 			// 
 			// splitContainer1.Panel1
 			// 
-			splitContainer1.Panel1.Controls.Add(wvXmlMapIn);
+			splitContainer1.Panel1.Controls.Add(scMapXml);
 			// 
 			// splitContainer1.Panel2
 			// 
+			splitContainer1.Panel2.Controls.Add(tableLayoutPanel5);
 			splitContainer1.Panel2.Controls.Add(wvXmlOut);
-			splitContainer1.Size = new Size(1568, 819);
-			splitContainer1.SplitterDistance = 423;
+			splitContainer1.Size = new Size(1558, 814);
+			splitContainer1.SplitterDistance = 419;
 			splitContainer1.TabIndex = 1;
 			splitContainer1.SplitterMoved += splitContainer1_SplitterMoved;
+			// 
+			// scMapXml
+			// 
+			scMapXml.AutocompleteListSelectedBackColor = Color.FromArgb(0, 120, 215);
+			scMapXml.CaretPeriod = 300;
+			scMapXml.Dock = DockStyle.Fill;
+			scMapXml.Font = new Font("Consolas", 14.25F);
+			scMapXml.LexerName = "xml";
+			scMapXml.Location = new Point(0, 0);
+			scMapXml.Name = "scMapXml";
+			scMapXml.ScrollWidth = 100;
+			scMapXml.Size = new Size(1558, 419);
+			scMapXml.TabIndex = 1;
+			scMapXml.Text = "scintilla1";
+			// 
+			// tableLayoutPanel5
+			// 
+			tableLayoutPanel5.ColumnCount = 2;
+			tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+			tableLayoutPanel5.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+			tableLayoutPanel5.Location = new Point(37, 349);
+			tableLayoutPanel5.Name = "tableLayoutPanel5";
+			tableLayoutPanel5.RowCount = 2;
+			tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+			tableLayoutPanel5.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+			tableLayoutPanel5.Size = new Size(8, 8);
+			tableLayoutPanel5.TabIndex = 3;
 			// 
 			// wvXmlOut
 			// 
@@ -155,7 +180,7 @@
 			wvXmlOut.Dock = DockStyle.Fill;
 			wvXmlOut.Location = new Point(0, 0);
 			wvXmlOut.Name = "wvXmlOut";
-			wvXmlOut.Size = new Size(1568, 392);
+			wvXmlOut.Size = new Size(1558, 391);
 			wvXmlOut.TabIndex = 2;
 			wvXmlOut.ZoomFactor = 1D;
 			// 
@@ -165,20 +190,19 @@
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 56.79475F));
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 43.20525F));
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 322F));
-			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 102F));
-			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 1033F));
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 87F));
+			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 1048F));
 			tableLayoutPanel2.Controls.Add(lblXmlTemplateFolder, 0, 0);
 			tableLayoutPanel2.Controls.Add(lblXmlTemplate, 1, 0);
 			tableLayoutPanel2.Controls.Add(label1, 2, 0);
 			tableLayoutPanel2.Controls.Add(statusComboBox, 4, 0);
-			tableLayoutPanel2.Controls.Add(btnParse, 3, 0);
 			tableLayoutPanel2.Dock = DockStyle.Fill;
-			tableLayoutPanel2.Location = new Point(3, 873);
+			tableLayoutPanel2.Location = new Point(3, 883);
 			tableLayoutPanel2.Name = "tableLayoutPanel2";
 			tableLayoutPanel2.RowCount = 1;
 			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
 			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-			tableLayoutPanel2.Size = new Size(2324, 48);
+			tableLayoutPanel2.Size = new Size(2308, 38);
 			tableLayoutPanel2.TabIndex = 2;
 			// 
 			// lblXmlTemplateFolder
@@ -189,7 +213,7 @@
 			lblXmlTemplateFolder.ForeColor = Color.FromArgb(192, 64, 0);
 			lblXmlTemplateFolder.Location = new Point(3, 0);
 			lblXmlTemplateFolder.Name = "lblXmlTemplateFolder";
-			lblXmlTemplateFolder.Size = new Size(486, 48);
+			lblXmlTemplateFolder.Size = new Size(477, 38);
 			lblXmlTemplateFolder.TabIndex = 3;
 			lblXmlTemplateFolder.Text = "Xml Template folder";
 			lblXmlTemplateFolder.TextAlign = ContentAlignment.MiddleLeft;
@@ -201,9 +225,9 @@
 			lblXmlTemplate.AutoSize = true;
 			lblXmlTemplate.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
 			lblXmlTemplate.ForeColor = Color.FromArgb(192, 64, 0);
-			lblXmlTemplate.Location = new Point(495, 0);
+			lblXmlTemplate.Location = new Point(486, 0);
 			lblXmlTemplate.Name = "lblXmlTemplate";
-			lblXmlTemplate.Size = new Size(51, 48);
+			lblXmlTemplate.Size = new Size(51, 38);
 			lblXmlTemplate.TabIndex = 2;
 			lblXmlTemplate.Text = "label1";
 			lblXmlTemplate.TextAlign = ContentAlignment.MiddleLeft;
@@ -213,7 +237,7 @@
 			// 
 			label1.Anchor = AnchorStyles.Left;
 			label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-			label1.Location = new Point(869, 13);
+			label1.Location = new Point(853, 8);
 			label1.Name = "label1";
 			label1.Size = new Size(298, 22);
 			label1.TabIndex = 4;
@@ -224,35 +248,87 @@
 			// 
 			statusComboBox.Dock = DockStyle.Fill;
 			statusComboBox.FormattingEnabled = true;
-			statusComboBox.Location = new Point(1293, 3);
+			statusComboBox.Location = new Point(1262, 3);
 			statusComboBox.Name = "statusComboBox";
-			statusComboBox.Size = new Size(1028, 23);
+			statusComboBox.Size = new Size(1043, 23);
 			statusComboBox.TabIndex = 6;
 			statusComboBox.SelectedIndexChanged += statusComboBox_SelectedIndexChanged;
+			// 
+			// tableLayoutPanel6
+			// 
+			tableLayoutPanel6.ColumnCount = 4;
+			tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 83.05085F));
+			tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.949152F));
+			tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 119F));
+			tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 839F));
+			tableLayoutPanel6.Controls.Add(chkShowFencing, 3, 1);
+			tableLayoutPanel6.Controls.Add(button1, 2, 0);
+			tableLayoutPanel6.Controls.Add(progressBar1, 0, 0);
+			tableLayoutPanel6.Controls.Add(btnParse, 1, 0);
+			tableLayoutPanel6.Controls.Add(chkParseOnSave, 3, 0);
+			tableLayoutPanel6.Location = new Point(3, 823);
+			tableLayoutPanel6.Name = "tableLayoutPanel6";
+			tableLayoutPanel6.RowCount = 2;
+			tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+			tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
+			tableLayoutPanel6.Size = new Size(1883, 54);
+			tableLayoutPanel6.TabIndex = 5;
+			// 
+			// chkShowFencing
+			// 
+			chkShowFencing.AutoSize = true;
+			chkShowFencing.Location = new Point(1046, 31);
+			chkShowFencing.Name = "chkShowFencing";
+			chkShowFencing.Size = new Size(158, 19);
+			chkShowFencing.TabIndex = 8;
+			chkShowFencing.Text = "Show Fencing after Parse";
+			chkShowFencing.UseVisualStyleBackColor = true;
+			// 
+			// button1
+			// 
+			button1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			button1.Location = new Point(927, 3);
+			button1.Name = "button1";
+			tableLayoutPanel6.SetRowSpan(button1, 2);
+			button1.Size = new Size(110, 35);
+			button1.TabIndex = 6;
+			button1.Text = "Save";
+			button1.UseVisualStyleBackColor = true;
+			button1.Click += btnSaveXml_Click;
+			// 
+			// progressBar1
+			// 
+			progressBar1.Location = new Point(3, 3);
+			progressBar1.Name = "progressBar1";
+			progressBar1.Size = new Size(762, 19);
+			progressBar1.TabIndex = 4;
 			// 
 			// btnParse
 			// 
 			btnParse.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-			btnParse.Location = new Point(1191, 3);
+			btnParse.Location = new Point(771, 3);
 			btnParse.Name = "btnParse";
-			btnParse.Size = new Size(64, 35);
+			tableLayoutPanel6.SetRowSpan(btnParse, 2);
+			btnParse.Size = new Size(110, 35);
 			btnParse.TabIndex = 5;
 			btnParse.Text = "Parse";
 			btnParse.UseVisualStyleBackColor = true;
 			btnParse.Click += btnParseClick;
 			// 
-			// progressBar1
+			// chkParseOnSave
 			// 
-			progressBar1.Dock = DockStyle.Fill;
-			progressBar1.Location = new Point(3, 828);
-			progressBar1.Name = "progressBar1";
-			progressBar1.Size = new Size(2324, 39);
-			progressBar1.TabIndex = 4;
+			chkParseOnSave.AutoSize = true;
+			chkParseOnSave.Location = new Point(1046, 3);
+			chkParseOnSave.Name = "chkParseOnSave";
+			chkParseOnSave.Size = new Size(98, 19);
+			chkParseOnSave.TabIndex = 7;
+			chkParseOnSave.Text = "Parse on Save";
+			chkParseOnSave.UseVisualStyleBackColor = true;
 			// 
 			// tabControl1
 			// 
-			tabControl1.Controls.Add(tabPage1);
-			tabControl1.Controls.Add(EditMap);
+			tabControl1.Controls.Add(Main);
+			tabControl1.Controls.Add(PdfFenced);
 			tabControl1.Dock = DockStyle.Fill;
 			tabControl1.Location = new Point(0, 0);
 			tabControl1.Name = "tabControl1";
@@ -261,35 +337,36 @@
 			tabControl1.TabIndex = 2;
 			tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
 			// 
-			// tabPage1
+			// Main
 			// 
-			tabPage1.Controls.Add(tableLayoutPanel1);
-			tabPage1.Location = new Point(4, 24);
-			tabPage1.Name = "tabPage1";
-			tabPage1.Padding = new Padding(3);
-			tabPage1.Size = new Size(2336, 930);
-			tabPage1.TabIndex = 0;
-			tabPage1.Text = "tabPage1";
-			tabPage1.UseVisualStyleBackColor = true;
+			Main.Controls.Add(tableLayoutPanel1);
+			Main.Location = new Point(4, 24);
+			Main.Name = "Main";
+			Main.Padding = new Padding(3);
+			Main.Size = new Size(2336, 930);
+			Main.TabIndex = 0;
+			Main.Text = "Main";
+			Main.UseVisualStyleBackColor = true;
 			// 
-			// EditMap
+			// PdfFenced
 			// 
-			EditMap.Controls.Add(tableLayoutPanel3);
-			EditMap.Location = new Point(4, 24);
-			EditMap.Name = "EditMap";
-			EditMap.Padding = new Padding(3);
-			EditMap.Size = new Size(2336, 930);
-			EditMap.TabIndex = 1;
-			EditMap.Text = "Edit Map";
-			EditMap.UseVisualStyleBackColor = true;
+			PdfFenced.Controls.Add(tableLayoutPanel3);
+			PdfFenced.Location = new Point(4, 24);
+			PdfFenced.Name = "PdfFenced";
+			PdfFenced.Padding = new Padding(3);
+			PdfFenced.Size = new Size(2336, 930);
+			PdfFenced.TabIndex = 1;
+			PdfFenced.Text = "PDF Fenced";
+			PdfFenced.UseVisualStyleBackColor = true;
 			// 
 			// tableLayoutPanel3
 			// 
 			tableLayoutPanel3.ColumnCount = 2;
-			tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 79.74249F));
-			tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20.2575111F));
-			tableLayoutPanel3.Controls.Add(scMapXml, 0, 0);
+			tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 53.6480675F));
+			tableLayoutPanel3.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 46.3519325F));
+			tableLayoutPanel3.Controls.Add(wvPdfOut, 0, 0);
 			tableLayoutPanel3.Controls.Add(tableLayoutPanel4, 0, 1);
+			tableLayoutPanel3.Controls.Add(wvXmlMapIn, 1, 0);
 			tableLayoutPanel3.Dock = DockStyle.Fill;
 			tableLayoutPanel3.Location = new Point(3, 3);
 			tableLayoutPanel3.Name = "tableLayoutPanel3";
@@ -299,20 +376,17 @@
 			tableLayoutPanel3.Size = new Size(2330, 924);
 			tableLayoutPanel3.TabIndex = 1;
 			// 
-			// scMapXml
+			// wvPdfOut
 			// 
-			scMapXml.AutocompleteListSelectedBackColor = Color.FromArgb(0, 120, 215);
-			scMapXml.CaretPeriod = 300;
-			scMapXml.Dock = DockStyle.Fill;
-			scMapXml.Font = new Font("Consolas", 14.25F);
-			scMapXml.LexerName = "xml";
-			scMapXml.Location = new Point(3, 3);
-			scMapXml.Name = "scMapXml";
-			scMapXml.ScrollWidth = 100;
-			scMapXml.Size = new Size(1852, 613);
-			scMapXml.TabIndex = 0;
-			scMapXml.Text = "scintilla1";
-			scMapXml.Click += scMapXml_Click;
+			wvPdfOut.AllowExternalDrop = true;
+			wvPdfOut.CreationProperties = null;
+			wvPdfOut.DefaultBackgroundColor = Color.White;
+			wvPdfOut.Dock = DockStyle.Fill;
+			wvPdfOut.Location = new Point(3, 3);
+			wvPdfOut.Name = "wvPdfOut";
+			wvPdfOut.Size = new Size(1244, 613);
+			wvPdfOut.TabIndex = 3;
+			wvPdfOut.ZoomFactor = 1D;
 			// 
 			// tableLayoutPanel4
 			// 
@@ -326,7 +400,7 @@
 			tableLayoutPanel4.RowCount = 2;
 			tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
 			tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-			tableLayoutPanel4.Size = new Size(1852, 299);
+			tableLayoutPanel4.Size = new Size(1244, 299);
 			tableLayoutPanel4.TabIndex = 1;
 			// 
 			// btnSaveXml
@@ -339,6 +413,17 @@
 			btnSaveXml.UseVisualStyleBackColor = true;
 			btnSaveXml.Click += btnSaveXml_Click;
 			// 
+			// wvXmlMapIn
+			// 
+			wvXmlMapIn.AllowExternalDrop = true;
+			wvXmlMapIn.CreationProperties = null;
+			wvXmlMapIn.DefaultBackgroundColor = Color.White;
+			wvXmlMapIn.Location = new Point(1253, 3);
+			wvXmlMapIn.Name = "wvXmlMapIn";
+			wvXmlMapIn.Size = new Size(627, 613);
+			wvXmlMapIn.TabIndex = 2;
+			wvXmlMapIn.ZoomFactor = 1D;
+			// 
 			// Form1
 			// 
 			AutoScaleDimensions = new SizeF(7F, 15F);
@@ -348,7 +433,6 @@
 			Name = "Form1";
 			Text = "Form1";
 			Load += Form1_Load;
-			((System.ComponentModel.ISupportInitialize)wvXmlMapIn).EndInit();
 			tableLayoutPanel1.ResumeLayout(false);
 			splitContainer2.Panel1.ResumeLayout(false);
 			splitContainer2.Panel2.ResumeLayout(false);
@@ -362,17 +446,19 @@
 			((System.ComponentModel.ISupportInitialize)wvXmlOut).EndInit();
 			tableLayoutPanel2.ResumeLayout(false);
 			tableLayoutPanel2.PerformLayout();
+			tableLayoutPanel6.ResumeLayout(false);
+			tableLayoutPanel6.PerformLayout();
 			tabControl1.ResumeLayout(false);
-			tabPage1.ResumeLayout(false);
-			EditMap.ResumeLayout(false);
+			Main.ResumeLayout(false);
+			PdfFenced.ResumeLayout(false);
 			tableLayoutPanel3.ResumeLayout(false);
+			((System.ComponentModel.ISupportInitialize)wvPdfOut).EndInit();
 			tableLayoutPanel4.ResumeLayout(false);
+			((System.ComponentModel.ISupportInitialize)wvXmlMapIn).EndInit();
 			ResumeLayout(false);
 		}
 
 		#endregion
-
-		private Microsoft.Web.WebView2.WinForms.WebView2 wvXmlMapIn;
 		private TableLayoutPanel tableLayoutPanel1;
 		private SplitContainer splitContainer1;
 		private Microsoft.Web.WebView2.WinForms.WebView2 wvPdfIn;
@@ -383,14 +469,21 @@
 		private Button btnParse;
 		private SplitContainer splitContainer2;
 		private Microsoft.Web.WebView2.WinForms.WebView2 wvXmlOut;
-		private ProgressBar progressBar1;
 		private ComboBox statusComboBox;
 		private TabControl tabControl1;
-		private TabPage tabPage1;
-		private TabPage EditMap;
+		private TabPage Main;
+		private TabPage PdfFenced;
 		private TableLayoutPanel tableLayoutPanel3;
-		private ScintillaNET.Scintilla scMapXml;
 		private TableLayoutPanel tableLayoutPanel4;
 		private Button btnSaveXml;
+		private ScintillaNET.Scintilla scMapXml;
+		private TableLayoutPanel tableLayoutPanel5;
+		private TableLayoutPanel tableLayoutPanel6;
+		private ProgressBar progressBar1;
+		private Button button1;
+		private CheckBox chkParseOnSave;
+		private Microsoft.Web.WebView2.WinForms.WebView2 wvPdfOut;
+		private Microsoft.Web.WebView2.WinForms.WebView2 wvXmlMapIn;
+		private CheckBox chkShowFencing;
 	}
 }
