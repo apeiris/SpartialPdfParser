@@ -42,6 +42,7 @@
 		<None Include="README.md" Pack="true" PackagePath="\">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
+		<PackageReference Include="Scintilla5.NET" Version="6.1.1" />
 	</ItemGroup>
 
 	<ItemGroup>

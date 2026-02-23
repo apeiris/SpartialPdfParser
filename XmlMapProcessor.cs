@@ -1,13 +1,14 @@
 ﻿#define DEBUG_BREAK
+using System.Diagnostics;
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using System.Xml.XPath;
-using iText.Kernel.Geom;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas.Parser;
+using iText.Signatures;
 using Microsoft.CodeAnalysis;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using static SpatialPdfParser.XmlMapProcessor;
 using fPath = System.IO.Path;
-
 namespace SpatialPdfParser;
 
 public class XmlMapProcessor {
@@ -23,117 +24,87 @@ public class XmlMapProcessor {
 		public string Name { get; set; }
 		public string Value { get; set; }
 	}
-
 	private static readonly NLog.Logger Log = NLog.LogManager.GetCurrentClassLogger();
 	private static bool IsScriptExpression(string value) => value.Contains("<%");
 	private static string ExtractScript(string value) => value.Replace("<%", "").Replace("%>", "").Trim();
 
+
+	/*
 	
-
-	public async Task<XElement> ProcessPdfAndMapAsync(
-						string xmlMapFilename,
-						string vaultPath,
-						IProgress<(int percent, string message,enmLevelReturns lr)>? progress = null) {
-		void Report(int percent, string message,enmLevelReturns lr) =>
-			progress?.Report((percent, message,lr));
-
-
-		Report(0, $"Loading mapping XML from {xmlMapFilename}",enmLevelReturns.Info);
-		Report(3, $"Loading repos is {vaultPath}",enmLevelReturns.Info);
-
-		XDocument xd = XDocument.Load(fPath.Combine(vaultPath,xmlMapFilename));
-		string? pdfAttr=xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value?.Trim();
-
-		if(string .IsNullOrEmpty(pdfAttr)) {
+	public async Task<XElement> ProcessPdfAndMapAsync(string xmlMapFilename,string vaultPath,IProgress<(int percent, string message, enmLevelReturns lr)>? progress = null) {
+		void Report(int percent, string message, enmLevelReturns lr) =>progress?.Report((percent, message, lr));
+		Report(0, $"Loading mapping XML from {xmlMapFilename}", enmLevelReturns.Info);
+		Report(3, $"Loading repos is {vaultPath}", enmLevelReturns.Info);
+		XDocument xd = XDocument.Load(fPath.Combine(vaultPath, xmlMapFilename));
+		string? pdfAttr = xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value?.Trim();
+		if (string.IsNullOrEmpty(pdfAttr)) {
 			Report(3, $"Could not extract PDF source from XML map, (missing or envalid pdfSource in //pdfMap element", enmLevelReturns.Error);
 			return null!;
 		}
-
-
 		string inputPdfName = fPath.Combine(vaultPath, fPath.GetFileName(pdfAttr));
-
-
 		if (inputPdfName == null) {
 			Report(3, $"Could not extract PDF source from XML map, (missing or envalid pdfSource in //pdfMap element", enmLevelReturns.Error);
 			return null!;
 		}
-
-
-
-
 		Report(4, $"PDF source is {inputPdfName}", enmLevelReturns.Info);
 		var scriptGlobals = new Dictionary<string, object>();
 		var extractedAreas = new List<ExtractedArea>();
 		scriptGlobals["__extractedAreas"] = extractedAreas;
-
 		Report(5, "Opening PDF", enmLevelReturns.Info);
-
 		using var reader = new PdfReader(inputPdfName);
 		using var writer = new PdfWriter(fPath.Combine(vaultPath, "pdfOut.pdf"));
-
 		using var pdfDoc = new PdfDocument(reader, writer);
-
 		Report(10, "Loading source XML", enmLevelReturns.Info);
-
-		var originalDoc = XDocument.Load(	fPath.Combine(vaultPath, fPath.GetFileName(xmlMapFilename)),LoadOptions.SetLineInfo);
+		var originalDoc = XDocument.Load(fPath.Combine(vaultPath, fPath.GetFileName(xmlMapFilename)), LoadOptions.SetLineInfo);
 		XDocument replicaDoc = new XDocument(originalDoc);
-
 		var allElements = replicaDoc.Descendants().ToList();
 		int totalElements = allElements.Count;
 		int processedElements = 0;
-
 		Report(15, $"Processing {totalElements} XML elements", enmLevelReturns.Info);
-
 		foreach (var element in allElements) {
+
+			
+
+
 			foreach (var attr in element.Attributes().ToList()) {
 				if (!IsScriptExpression(attr.Value))
 					continue;
-
 				scriptGlobals["__currentElement"] = element;
 				string script = ExtractScript(attr.Value);
-
 				Log.Debug($"Executing script at {attr.GetXPath()} => {script}");
-
 				object? result = await ScriptRunner.RunAsync(
 					script,
 					scriptGlobals,
 					pdfDoc
 				);
-
 				switch (result) {
+			
+
 					case XElement xe:
 						attr.Remove();
 						if (!ReferenceEquals(xe, element))
 							element.ReplaceWith(xe);
 						break;
-
 					case ExtractedArea area:
 						attr.Value = area.Value ?? string.Empty;
 						break;
-
 					case string s:
 						attr.Value = s;
 						break;
-
 					case null:
 						Log.Warn($"Script returned null: {script}");
 						attr.Value = string.Empty;
 						break;
-
 					default:
 						attr.Value = result.ToString() ?? string.Empty;
 						break;
 				}
 			}
-
 			processedElements++;
-
 			int percent = 15 + (int)(65.0 * processedElements / totalElements);
 			Report(percent, $"Processed {processedElements}/{totalElements} elements", enmLevelReturns.Info);
 		}
-
 		Report(85, "Rendering extracted areas", enmLevelReturns.Info);
-
 		foreach (ExtractedArea a in extractedAreas) {
 			Render.DrawBorder(pdfDoc, a.Bounds);
 			Render.DrawCornerLabel(
@@ -141,15 +112,180 @@ public class XmlMapProcessor {
 				a.Bounds,
 				LabelLocation.BOTTOM_LEFT_and_TOP_RIGHT_NODECIMAL);
 		}
-
 		Report(95, "Normalizing XML", enmLevelReturns.Info);
-
 		XmlNormalization.Normalize(replicaDoc);
-
 		Report(100, "Processing complete", enmLevelReturns.Info);
-
 		return replicaDoc.Root!;
 	}
+	*/
+
+
+
+	//==================================================
+	public async Task<XElement> ProcessPdfAndMapAsync(
+	string xmlMapFilename,
+	string vaultPath,
+	IProgress<(int percent, string message, enmLevelReturns lr)>? progress = null) {
+		void Report(int percent, string message, enmLevelReturns lr) => progress?.Report((percent, message, lr));
+		Report(0, $"Loading mapping XML from {xmlMapFilename}", enmLevelReturns.Info);
+		Report(3, $"Loading repos is {vaultPath}", enmLevelReturns.Info);
+		XDocument xd = XDocument.Load(fPath.Combine(vaultPath, xmlMapFilename));
+		string? pdfAttr = xd.XPathSelectElement("//pdfMap")?
+			.Attribute("pdfSource")?.Value?.Trim();
+		if (string.IsNullOrEmpty(pdfAttr)) {
+			Report(3, $"Could not extract PDF source from XML map, (missing or invalid pdfSource in //pdfMap element)", enmLevelReturns.Error);
+			return null!;
+		}
+		string inputPdfName = fPath.Combine(vaultPath, fPath.GetFileName(pdfAttr));
+		if (inputPdfName == null) {
+			Report(3, $"Could not extract PDF source from XML map, (missing or invalid pdfSource in //pdfMap element)", enmLevelReturns.Error);
+			return null!;
+		}
+		Report(4, $"PDF source is {inputPdfName}", enmLevelReturns.Info);
+		var scriptGlobals = new Dictionary<string, object>();
+		var extractedAreas = new List<ExtractedArea>();
+		scriptGlobals["__extractedAreas"] = extractedAreas;
+		Report(5, "Opening PDF", enmLevelReturns.Info);
+		using var reader = new PdfReader(inputPdfName);
+		using var writer = new PdfWriter(fPath.Combine(vaultPath, "pdfOut.pdf"));
+		using var pdfDoc = new PdfDocument(reader, writer);
+		Report(10, "Loading source XML", enmLevelReturns.Info);
+		var originalDoc = XDocument.Load(
+			fPath.Combine(vaultPath, fPath.GetFileName(xmlMapFilename)),
+			LoadOptions.SetLineInfo);
+		XDocument replicaDoc = new XDocument(originalDoc);
+		var allElements = replicaDoc.Descendants().ToList();
+		int totalElements = allElements.Count;
+		int processedElements = 0;
+		Report(15, $"Processing {totalElements} XML elements", enmLevelReturns.Info);
+		foreach (var element in allElements) {
+			// ---------------------------------------------------------
+			// 1. PROCESS ATTRIBUTES
+			// ---------------------------------------------------------
+			foreach (var attr in element.Attributes().ToList()) {
+				if (!IsScriptExpression(attr.Value))
+					continue;
+				scriptGlobals["__currentElement"] = element;
+				string script = ExtractScript(attr.Value);
+				Log.Debug($"Executing script at {attr.GetXPath()} => {script}");
+				object? result = await ScriptRunner.RunAsync(script, scriptGlobals, pdfDoc);
+				switch (result) {
+					case XElement xe:
+						attr.Remove();
+						if (!ReferenceEquals(xe, element))
+							element.ReplaceWith(xe);
+						break;
+					case ExtractedArea area:
+						attr.Value = area.Value ?? string.Empty;
+						break;
+					case string s:
+						attr.Value = s;
+						break;
+					case null:
+						Log.Warn($"Script returned null: {script}");
+						attr.Value = string.Empty;
+						break;
+					default:
+						attr.Value = result.ToString() ?? string.Empty;
+						break;
+				}
+			}
+			// ---------------------------------------------------------
+			// 2. PROCESS TEXT + CDATA NODES
+			// ---------------------------------------------------------
+			foreach (var node in element.Nodes().ToList()) {
+				switch (node) {
+					case XCData cdata: {
+							string processed = await ProcessMixedContentAsync(
+								cdata.Value,
+								scriptGlobals,
+								pdfDoc);
+							cdata.ReplaceWith(new XCData(processed));
+							break;
+						}
+					case XText text: {
+							string processed = await ProcessMixedContentAsync(
+								text.Value,
+								scriptGlobals,
+								pdfDoc);
+							text.ReplaceWith(new XText(processed));
+							break;
+						}
+				}
+			}
+			// ---------------------------------------------------------
+			// 3. PROGRESS REPORTING
+			// ---------------------------------------------------------
+			processedElements++;
+			int percent = 15 + (int)(65.0 * processedElements / totalElements);
+			Report(percent, $"Processed {processedElements}/{totalElements} elements", enmLevelReturns.Info);
+		}
+		// ---------------------------------------------------------
+		// 4. RENDER EXTRACTED AREAS
+		// ---------------------------------------------------------
+		Report(85, "Rendering extracted areas", enmLevelReturns.Info);
+		foreach (ExtractedArea a in extractedAreas) {
+			Render.DrawBorder(pdfDoc, a.Bounds);
+			Render.DrawCornerLabel(
+				pdfDoc,
+				a.Bounds,
+				LabelLocation.BOTTOM_LEFT_and_TOP_RIGHT_NODECIMAL);
+		}
+		// ---------------------------------------------------------
+		// 5. NORMALIZE OUTPUT XML
+		// ---------------------------------------------------------
+		Report(95, "Normalizing XML", enmLevelReturns.Info);
+		XmlNormalization.Normalize(replicaDoc);
+		Report(100, "Processing complete", enmLevelReturns.Info);
+		return replicaDoc.Root!;
+	}
+	//-------------------
+	private async Task<string> ProcessMixedContentAsync(
+	string input,
+	Dictionary<string, object> globals,
+	PdfDocument pdfDoc) {
+		if (string.IsNullOrEmpty(input))
+			return input;
+		// Split into literal + <% code %> blocks
+		string[] parts = Regex.Split(
+			input,
+			@"((?:<%|&lt;%).*?(?:%>|%&gt;))",
+			RegexOptions.Singleline);
+		var results = new List<string>();
+		foreach (var part in parts) {
+			bool isScript =
+				(part.StartsWith("<%") || part.StartsWith("&lt;%")) &&
+				(part.EndsWith("%>") || part.EndsWith("%&gt;"));
+
+			if (isScript) {
+				// Extract inner script
+				string script = part
+					.Replace("<%", "")
+					.Replace("%>", "")
+					.Replace("&lt;%", "")
+					.Replace("%&gt;", "")
+					.Trim();
+				try {
+					object? result = await ScriptRunner.RunAsync(script, globals, pdfDoc);
+					results.Add(result switch {
+						ExtractedArea area => area.Value ?? "",
+						null => "",
+						_ => result.ToString() ?? ""
+					});
+				} catch (Exception ex) {
+					results.Add($"[Error: {ex.Message}]");
+				}
+			} else {
+				// Literal text (no script)
+				results.Add(part);
+			}
+		}
+
+		return string.Join("", results);
+	}
+
+
+	//==================================================
 
 	static XElement ReplicateXElementWithPdf(XElement src, PdfDocument pdfDoc) {
 		var newElement = new XElement(src.Name);
@@ -177,7 +313,6 @@ public class XmlMapProcessor {
 				case "constant":
 					value = attr.Value.Split(',', 2)[0];
 					attr.SetValue(value);
-
 					Log.Debug($"{attr.Name}={value}");
 					break;
 			}
@@ -204,6 +339,8 @@ public class XmlMapProcessor {
 		return newElement;
 	}
 }
+
+
 internal static class XmlNormalization {
 	public static void Normalize(XDocument doc) {
 		foreach (var attr in doc.Descendants().Attributes())
@@ -223,7 +360,6 @@ internal static class XmlNormalization {
 	}
 }
 public static class XElementExtensions {
-
 	public static string GetXPath(this XNode node) {
 		if (node == null) return string.Empty;
 		if (node is XElement element) {

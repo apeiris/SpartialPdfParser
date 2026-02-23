@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<pdfMap client="Jones Hospital" document="UB04-CMS-1450" rootName="I837"    pdfSource="UB04.pdf">
+<Transaction ControlNumber="&lt;%ScrapePDF(x:394,scanBelowY:777,width:100,line2LineGap:10) %&gt;"/>
+<ST>
+    <ST01>837</ST01>
+	<ST02>&lt;%ScrapePDF(x:394,scanBelowY:777,width:100,line2LineGap:10)%></ST02>
+</ST>
+<I837>
+	<LOOP2010AA>
+        <NM101>85</NM101> 
+        <NM102>2</NM102> <!--Organization (Hospital)-->
+        <NM103  NM103="&lt;%ScrapePDF(x:10,scanBelowY:760,width:150,line2LineGap:10) %&gt;" />
+    </LOOP2010AA>
+	<parties>
+			<buyer  name="&lt;%ScrapePDF(x:46,scanBelowY:652,width:50,line2LineGap:10) %&gt;">
+				<delivery date="&lt;%  ScrapePDF(x:427,scanBelowY:753,width:100,line2LineGap:10) %&gt;" />
+				<address map="&lt;%  Split(ScrapePDF(x:46,scanBelowY:634,width:50,line2LineGap:10), new string[] {&quot;street&quot;, &quot;city&quot;, &quot;postcode&quot;, &quot;country&quot;}	) %&gt;"/>
+				<contact map="&lt;% Split(ScrapePDF(x:46,scanBelowY:615,width:50,line2LineGap:10),new string[]{&quot;telephone&quot;,&quot;email&quot;},delimiter:'|') %&gt;"/>
+			</buyer>
+			<seller  name ="&lt;%ScrapePDF(x:299,scanBelowY:653,width:50,line2LineGap:10) %&gt; " >
+				<address map ="&lt;% Split(ScrapePDF(x:298,scanBelowY:634,width:50,line2LineGap:10),new string[]{&quot;street&quot;, &quot;city&quot;, &quot;postcode&quot;, &quot;country&quot;})    %&gt;" />
+				<contact map ="&lt;% Split(ScrapePDF(x:298,scanBelowY:615,width:50,line2LineGap:10), new string[]{&quot;telephone&quot;,&quot;email&quot;},delimiter:'|') %&gt;" />
+			</seller>
+		</parties>
+		<po1loop map="&lt;%  SplitLinesToColumns(ScrapePDF(x:39,scanBelowY:502,width:515,line2LineGap:30),new string[]{ &quot;description&quot;,&quot;partnumber&quot;,&quot;qty&quot;,&quot;unitPrice&quot;,&quot;lineTotal&quot;}) %&gt;" />
+	</I837>
+</pdfMap>

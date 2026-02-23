@@ -4,67 +4,56 @@ using System.Xml.Linq;
 using System.Xml.XPath;
 using iText.Kernel.XMP.Impl.XPath;
 using Microsoft.Web.WebView2.Core;
+using ScintillaNET;
 using SpatialPdfParser;
 namespace test {
 	public partial class Form1 : Form {
 		XmlMapProcessor xm = null;
+
+
 		ToolTip toolTip1 = new ToolTip {
 			AutoPopDelay = 10000,
 			InitialDelay = 300,
 			ReshowDelay = 100,
 			ShowAlways = true
 		};
+		string mapFullPath { get { return Path.Combine(Properties.Settings.Default.LastSelectedFolder, Properties.Settings.Default.LastSelectedFile); } }
+		string pdfFileName { get { XDocument xd = XDocument.Load(mapFullPath); return xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value ?? throw new Exception($"Could not extract path to Map defintion :({mapFullPath})"); } }
 
-
+		private void ShowXml(string xmlPath) {
+			ShowMapInput(File.ReadAllText(xmlPath));
+		}
 		public Form1() {
 			InitializeComponent();
-
-
-			statusComboBox.TextChanged += (s, e) =>
-		toolTip1.SetToolTip(statusComboBox, statusComboBox.Text);
-
-			statusComboBox.SelectedIndexChanged += (s, e) =>
-				toolTip1.SetToolTip(statusComboBox, statusComboBox.Text);
-
+			statusComboBox.TextChanged += (s, e) => toolTip1.SetToolTip(statusComboBox, statusComboBox.Text);
+			statusComboBox.SelectedIndexChanged += (s, e) => toolTip1.SetToolTip(statusComboBox, statusComboBox.Text);
 			statusComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
-
-
-
-			lblXmlTemplateFolder.Text = Properties.Settings.Default.LastSelectedFolder ?? "No folder selected";
+			lblXmlTemplateFolder.Text = Properties.Settings.Default.LastSelectedFolder ?? Directory.GetCurrentDirectory();
 			lblXmlTemplate.Text = Properties.Settings.Default.LastSelectedFile ?? "No file ????";
-
-			if (File.Exists(mapPath)) {
-				ShowMapInput(File.ReadAllText(mapPath));
+			if (File.Exists(mapFullPath)) {
+				ShowMapInput(File.ReadAllText(mapFullPath));
 			} else {
-				MessageBox.Show($"@Form1:*****Map file does not exist: {mapPath}");
+				MessageBox.Show($"@Form1:*****Map file does not exist: {mapFullPath}");
 				return;
 			}
-
-
-			string x = pdfPath;
-			showPdfIn(pdfPath);
+			string pdfFullPath = Path.Combine(Path.GetDirectoryName(mapFullPath)!, pdfFileName);
+			showPdfIn(pdfFullPath);
 			var assembly = Assembly.GetAssembly(typeof(SpatialPdfParser.XmlMapProcessor));
 			this.Text = $"Spatial PDF Parser Test App - v{assembly.FullName}";
 		}
-		private void btnXmlTemplateClick(object sender, EventArgs e) {
 
-
-
-		}
 		private void lblXmlTemplateFolder_Click(object sender, EventArgs e) {
 			using (FolderBrowserDialog dialog = new FolderBrowserDialog()) {
-				// Start from the last saved folder, or fall back to MyDocuments
-				dialog.SelectedPath = "D:\\REPOS\\apeiris\\BLAZOR\\PdfToXml\\PdfToXml.Api\\Uploads\\1ff7f31b61de45658b0eca05b87cefa5" ??
-									  Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+				dialog.ShowDialog();
+				var x = Properties.Settings.Default.LastSelectedFolder ?? Directory.GetCurrentDirectory();
 
-				if (dialog.ShowDialog() == DialogResult.OK) {
-					string selectedFolder = dialog.SelectedPath;
-					// Save the new folder into settings
-					Properties.Settings.Default.LastSelectedFolder = selectedFolder;
-					Properties.Settings.Default.Save();
-				}
+				string selectedFolder = dialog.SelectedPath;
+				// Save the new folder into settings
+				Properties.Settings.Default.LastSelectedFolder = selectedFolder;
+				Properties.Settings.Default.Save();
 			}
 		}
+
 		private void lblXmlTemplate_Click(object sender, EventArgs e) {
 			using (OpenFileDialog dialog = new OpenFileDialog()) {
 				dialog.Title = "Select a file";
@@ -94,6 +83,9 @@ namespace test {
             </html>");
 		}
 		private async void ShowMapInput(string content) {
+
+			if (wvXmlMapIn.IsHandleCreated) _ = wvXmlMapIn.Handle;
+
 			await wvXmlMapIn.EnsureCoreWebView2Async(null);
 			wvXmlMapIn.CoreWebView2.NavigateToString(htmlContent("Spatial Map Xml", System.Web.HttpUtility.HtmlEncode(content)));
 		}
@@ -130,39 +122,31 @@ namespace test {
 				this.Cursor = Cursors.Default;
 			}
 		}
-		string mapPath { get { return Path.Combine(Properties.Settings.Default.LastSelectedFolder, Properties.Settings.Default.LastSelectedFile); } }
-		string pdfPath { get { XDocument xd = XDocument.Load(mapPath); return xd.XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value ?? throw new Exception($"Could not extract path to Map defintion :({mapPath})"); } }
+
 		private async void btnParseClick(object sender, EventArgs e) {
 			Cursor.Current = Cursors.WaitCursor;
 			btnParse.Enabled = false;
-
 			try {
 				statusComboBox.Items.Add("Starting parsing...");
 				statusComboBox.SelectedIndex = statusComboBox.Items.Count - 1;
-
-				if (!File.Exists(mapPath)) {
+				if (!File.Exists(mapFullPath)) {
 					MessageBox.Show(
-						$"Map file does not exist: {mapPath}\nFolder={Properties.Settings.Default.LastSelectedFolder}");
+						$"Map file does not exist: {mapFullPath}\nFolder={Properties.Settings.Default.LastSelectedFolder}");
 					return;
 				}
-
 				xm = new XmlMapProcessor();
-
 				progressBar1.Minimum = 0;
 				progressBar1.Maximum = 100;
 				progressBar1.Value = 0;
-
-				var progress = new Progress<(int percent, string message,XmlMapProcessor.enmLevelReturns)>(p => {
+				var progress = new Progress<(int percent, string message, XmlMapProcessor.enmLevelReturns)>(p => {
 					progressBar1.Value = Math.Clamp(p.percent, 0, 100);
-
 					statusComboBox.Items.Add(p.message);
 					statusComboBox.SelectedIndex = statusComboBox.Items.Count - 1;
 				});
 
 				XElement xe = await xm.ProcessPdfAndMapAsync(
-					mapPath,
-					Path.GetDirectoryName(mapPath)!,	progress);
-
+					mapFullPath,
+					Path.GetDirectoryName(mapFullPath)!, progress);
 				ShowMapOutput(xe.ToString());
 			} catch (Exception ex) {
 				MessageBox.Show($"Error during parsing: {ex.Message}");
@@ -193,6 +177,143 @@ namespace test {
 			toolTip1.SetToolTip(statusComboBox, statusComboBox.Text);
 		}
 
-	
+		private async Task<Document> LoadFileAsync(ILoader loader, string path, CancellationToken cancellationToken) {
+			try {
+				using (var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, bufferSize: 4096, useAsync: true))
+				using (var reader = new StreamReader(file)) {
+					var count = 0;
+					var buffer = new char[4096];
+					while ((count = await reader.ReadAsync(buffer, 0, buffer.Length).ConfigureAwait(false)) > 0) {
+						// Check for cancellation
+						cancellationToken.ThrowIfCancellationRequested();
+
+						// Add the data to the document
+						if (!loader.AddData(buffer, count))
+							throw new IOException("The data could not be added to the loader.");
+					}
+
+					return loader.ConvertToDocument();
+				}
+			} catch {
+				loader.Release();
+				throw;
+			}
+		}
+		private void LoadXmlFileWithHighlighting(string xmlFilePath) {
+			if (!File.Exists(xmlFilePath)) {
+				MessageBox.Show("File not found: " + xmlFilePath);
+				return;
+			}
+
+			try {
+				// 1. Clear everything first to avoid stale state
+				scMapXml.ClearAll();
+				scMapXml.StyleClearAll();
+
+				// 2. Load text early
+				string content = File.ReadAllText(xmlFilePath);
+				scMapXml.Text = content;
+
+				// 3. Set lexer by string (Lexilla style)
+				scMapXml.LexerLanguage = "xml";  // or try "html" if "xml" fails – same lexer underneath
+
+				// 4. XML-specific lexer properties (important for activation in some setups)
+				scMapXml.SetProperty("lexer.xml.allow.asp", "0");     // Disable script mixing if not needed
+				scMapXml.SetProperty("fold", "1");
+				scMapXml.SetProperty("fold.html", "1");               // folding uses html prop even for XML
+				scMapXml.SetProperty("fold.comment", "1");
+				scMapXml.SetProperty("fold.preprocessor", "1");
+
+				scMapXml.Styles[Style.Xml.Default].ForeColor = Color.Black;
+				// 5. Reset and set base style
+				scMapXml.StyleResetDefault();
+				scMapXml.Styles[Style.Default].ForeColor = Color.Black;
+				scMapXml.Styles[Style.Default].BackColor = Color.White;  // or dark: Color.FromArgb(30,30,30)
+				scMapXml.Styles[Style.Default].Font = "Consolas";       // nicer font, optional
+				scMapXml.Styles[Style.Default].Size = 14;       // nicer font, optional
+
+				// 6. Apply colors using NUMERIC style IDs for XML/HTML lexer (standard in Scintilla 5+)
+				// Tag / element names
+				scMapXml.Styles[1].ForeColor = Color.Blue;
+				scMapXml.Styles[1].Bold = true;
+
+				// Unknown tag
+				scMapXml.Styles[2].ForeColor = Color.DarkRed;
+
+				// Attribute names
+				scMapXml.Styles[3].ForeColor = Color.Red;
+				scMapXml.Styles[3].Bold = true;
+
+				// Unknown attribute
+				scMapXml.Styles[4].ForeColor = Color.OrangeRed;
+
+				// Strings (both " and ')
+				scMapXml.Styles[5].ForeColor = Color.Blue;   // double-quoted
+				scMapXml.Styles[6].ForeColor = Color.Brown;   // single-quoted
+				scMapXml.Styles[6].Bold = true;
+
+
+				// Comments
+				scMapXml.Styles[7].ForeColor = Color.Green;
+
+				// Entities &amp;
+				scMapXml.Styles[8].ForeColor = Color.Purple;
+
+				// CDATA
+				scMapXml.Styles[9].ForeColor = Color.Gray;
+
+				// Processing instructions <? ?>
+				scMapXml.Styles[10].ForeColor = Color.DarkMagenta;
+
+				// Punctuation / tag ends
+				scMapXml.Styles[11].ForeColor = Color.Blue;
+
+				// 7. UI extras
+				scMapXml.CaretLineVisible = true;
+				scMapXml.CaretLineBackColor = Color.LightYellow;
+				scMapXml.Margins[0].Type = MarginType.Number;
+				scMapXml.Margins[0].Width = 40;
+				scMapXml.AutomaticFold = (AutomaticFold)(AutomaticFold.Show | AutomaticFold.Click | AutomaticFold.Change);
+
+				// 8. Force full lex + style refresh (critical step!)
+				scMapXml.Colorize(0, -1);
+
+				// Optional: If still nothing, try re-setting lexer after colourise
+				// scMapXml.LexerLanguage = "xml";
+				// scMapXml.Colourise(0, -1);
+			} catch (Exception ex) {
+				MessageBox.Show("Load failed: " + ex.Message + "\n" + ex.StackTrace);
+			}
+		}
+		private async void tabControl1_SelectedIndexChanged(object sender, EventArgs e) {
+			var t = (TabControl)sender;
+
+			switch (t.SelectedTab.Name.ToUpper()) {
+				case "EDITMAP":
+					LoadXmlFileWithHighlighting(mapFullPath);
+
+					break;
+
+			}
+		}
+
+		private void scMapXml_Click(object sender, EventArgs e) {
+
+		}
+
+		private void button1_Click(object sender, EventArgs e) {
+
+		}
+
+		private void SwitchToTab(int index) {
+			tabControl1.SelectedIndex=index;
+		}
+		private void btnSaveXml_Click(object sender, EventArgs e) {
+			System.IO.File.WriteAllText(mapFullPath, scMapXml.Text);
+			SwitchToTab(0);
+		    ShowXml(mapFullPath);
+				//MessageBox.Show("XML map saved successfully.");
+
+		}
 	}
 }

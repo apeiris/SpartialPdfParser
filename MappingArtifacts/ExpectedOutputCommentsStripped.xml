@@ -1,0 +1,522 @@
+﻿<?xml version="1.0"?>
+<Interchange segment-terminator="~" element-separator="*" sub-element-separator=":">
+	<ISA>
+		<ISA01>
+			00
+		</ISA01>
+		<ISA02> </ISA02>
+		<ISA03>
+			00
+		</ISA03>
+		<ISA04> </ISA04>
+		<ISA05>
+			0
+		</ISA05>1
+		<ISA06>9012345720000 </ISA06>
+		<ISA07>
+			01
+		</ISA07>
+		<ISA08>9088877320000 </ISA08>
+		<ISA09>020816</ISA09>
+		<ISA10>1144</ISA10>
+		<ISA11>
+			U
+		</ISA11>
+		<ISA12>00401</ISA12>
+		<ISA13>000000031</ISA13>
+		<ISA14>
+			1
+		</ISA14>
+		<ISA15>
+			T
+		</ISA15>
+		<ISA16>
+			<ISA1601 />
+			<ISA1602 />
+		</ISA16>
+	</ISA>
+	<FunctionGroup>
+		<GS>
+			<GS01>
+				HC
+			</GS01>
+			<GS02>901234572000</GS02>
+			<GS03>908887732000</GS03>
+			<GS04>20070816</GS04>
+			<GS05>1615</GS05>
+			<GS06>31</GS06>
+			<GS07>
+				X
+			</GS07>
+			<GS08>004010X096A1</GS08>
+		</GS>
+		<Transaction ControlNumber="987654">
+			<ST>
+				<ST01> 837</ST01>
+				<ST02>987654</ST02>
+			</ST>
+			<BHT>
+				<BHT01>0019</BHT01>
+				<BHT02>00</BHT02>
+				<BHT03>0123</BHT03>
+				<BHT04>19960918</BHT04>
+				<BHT05>0932</BHT05>
+				<BHT06>CH</BHT06>
+			</BHT>
+			<REF>
+				<REF01>87</REF01>
+				<REF02>004010X096</REF02>
+			</REF>
+			<Loop LoopId="1000B" Name="RECEIVER NAME">
+				<NM1>
+					<NM101>40</NM101>
+					<NM102>2</NM102>
+					<NM103>MEDICARE</NM103>
+					<NM104 />
+					<NM105 />
+					<NM106 />
+					<NM107 />
+					<NM108>46</NM108>
+					<NM109>00120</NM109>
+				</NM1>
+				<PER>
+					<PER01>IC</PER01>
+					<PER02>Upwork Joe</PER02>
+					<PER03>TE</PER03>
+					<PER04>9005555555</PER04>
+				</PER>
+			</Loop>
+			<Loop LoopId="1000A" Name="SUBMITTER NAME">
+				<NM1>
+					<NM101>41</NM101>
+					<NM102>2</NM102>
+					<NM103>Janes HOSPITAL</NM103>
+					<NM104 />
+					<NM105 />
+					<NM106 />
+					<NM107 />
+					<NM108>46</NM108>
+					<NM109>12345</NM109>
+				</NM1>
+			</Loop>
+			<HierarchicalLoop LoopId="2000A" LoopName="BILLING/PAY-TO PROVIDER HIERARCHICAL LEVEL" Id="1" ParentId="">
+				<HL>
+					<HL01>1</HL01>
+					<HL02 />
+					<HL03> 20 </HL03>
+					<HL04>1</HL04>
+				</HL>
+				<PRV>
+					<PRV01>BI</PRV01>
+					<PRV02>ZZ</PRV02>
+					<PRV03>203BA0200N</PRV03>
+				</PRV>
+				<Loop LoopId="2010AA" Name="BILLING PROVIDER NAME">
+					<NM1>
+						<NM101>85</NM101>
+						<NM102>2</NM102>
+						<NM103>Upwork HOSPITAL</NM103>
+						<NM104 />
+						<NM105 />
+						<NM106 />
+						<NM107 />
+						<NM108>XX</NM108>
+						<NM109>330127</NM109>
+					</NM1>
+					<PRV>
+						<PRV01>AT</PRV01>
+						<PRV02>ZZ</PRV02>
+						<PRV03>363LP0200N</PRV03>
+					</PRV>
+					<N3>
+						<N301>225 MAIN STREET BARKLEY BUILDING</N301>
+					</N3>
+					<N4>
+						<N401>Sterling</N401>
+						<N402>VA</N402>
+						<N403>17111</N403>
+					</N4>
+					<REF>
+						<REF01>G2</REF01>
+						<REF02>987654080</REF02>
+					</REF>
+					<REF>
+						<REF01>EI</REF01>
+						<REF02>123456789</REF02>
+					</REF>
+				</Loop>
+				<HierarchicalLoop LoopId="2000B" LoopName="SUBSCRIBER HIERARCHICAL LOOP" Id="2" ParentId="1">
+					<HL>
+						<HL01>2</HL01>
+						<HL02>1</HL02>
+						<HL03> 22</HL03>
+						<HL04>0</HL04>
+					</HL>
+					<SBR>
+						<SBR01>P</SBR01>
+						<SBR02>18</SBR02>
+						<SBR03 />
+						<SBR04 />
+						<SBR05 />
+						<SBR06 />
+						<SBR07 />
+						<SBR08 />
+						<SBR09>MB</SBR09>
+					</SBR>
+					<Loop LoopId="2010BA" Name="SUBSCRIBER NAME">
+						<NM1>
+							<NM101>IL</NM101>
+							<NM102>1</NM102>
+							<NM103>UPWORK</NM103>
+							<NM104>JOHN</NM104>
+							<NM105>T</NM105>
+							<NM106 />
+							<NM107 />
+							<NM108>MI</NM108>
+							<NM109>030005074A</NM109>
+						</NM1>
+						<N3>
+							<N301>125 CITY AVENUE</N301>
+						</N3>
+						<N4>
+							<N401>Sterling</N401>
+							<N402>VA</N402>
+							<N403>17111</N403>
+						</N4>
+						<DMG>
+							<DMG01>D8</DMG01>
+							<DMG02>19261111</DMG02>
+							<DMG03>M</DMG03>
+						</DMG>
+					</Loop>
+					<Loop LoopId="2010BB" Name="PAYER NAME">
+						<NM1>
+							<NM101>PR</NM101>
+							<NM102>2</NM102>
+							<NM103>MEDICARE B</NM103>
+							<NM104 />
+							<NM105 />
+							<NM106 />
+							<NM107 />
+							<NM108>PI</NM108>
+							<NM109>00435</NM109>
+						</NM1>
+					</Loop>
+					<Loop LoopId="2300" Name="CLAIM INFORMATION">
+						<CLM>
+							<CLM01>756048Q</CLM01>
+							<CLM02>89.93</CLM02>
+							<CLM03 />
+							<CLM04 />
+							<CLM05>
+								<CLM0501>14</CLM0501>
+								<CLM0502>A</CLM0502>
+								<CLM0503>1</CLM0503>
+							</CLM05>
+							<CLM06 />
+							<CLM07>Y</CLM07>
+							<CLM08>Y</CLM08>
+							<CLM09>Y</CLM09>
+						</CLM>
+						<DTP>
+							<DTP01>434</DTP01>
+							<DTP02>
+								D8
+							</DTP02>
+							<DTP03>19960911-19960912</DTP03>
+						</DTP>
+						<DTP>
+							<DTP01>
+								435
+							</DTP01>
+							<DTP02>
+								DT
+							</DTP02>
+							<DTP03>199609101402</DTP03>
+						</DTP>
+						<CL1>
+							<CL101>3</CL101>
+							<CL102>1</CL102>
+						</CL1>
+						<REF>
+							<REF01>
+								EA
+							</REF01>
+							<REF02>TEST MEDICAL RECORD NUMBER</REF02>
+						</REF>
+						<HI>
+							<HI01>
+								<HI0101>
+									BK
+								</HI0101>
+								<HI0102>366.9</HI0102>
+							</HI01>
+						</HI>
+						<HI>
+							<HI01>
+								<HI0101>
+									BF
+								</HI0101>
+								<HI0102>401.9</HI0102>
+							</HI01>
+							<HI02>
+								<HI0201>
+									BF
+								</HI0201>
+								<HI0202>794.31</HI0202>
+							</HI02>
+						</HI>
+						<HI>
+							<HI01>
+								<HI0101>
+									BQ
+								</HI0101>
+								<HI0102>15.3</HI0102>
+								<HI0103>
+									D8
+								</HI0103>
+								<HI0104>19960911</HI0104>
+							</HI01>
+						</HI>
+						<HI>
+							<HI01>
+								<HI0101>
+									BH
+								</HI0101>
+								<HI0102>A1</HI0102>
+								<HI0103>
+									D8
+								</HI0103>
+								<HI0104>19261111</HI0104>
+							</HI01>
+							<HI02>
+								<HI0201>
+									BH
+								</HI0201>
+								<HI0202>A2</HI0202>
+								<HI0203>
+									D8
+								</HI0203>
+								<HI0204>19911101</HI0204>
+							</HI02>
+							<HI03>
+								<HI0301>
+									BH
+								</HI0301>
+								<HI0302>B1</HI0302>
+								<HI0303>
+									D8
+								</HI0303>
+								<HI0304>19261111</HI0304>
+							</HI03>
+							<HI04>
+								<HI0401>
+									BH
+								</HI0401>
+								<HI0402>B2</HI0402>
+								<HI0403>
+									D8
+								</HI0403>
+								<HI0404>19870101</HI0404>
+							</HI04>
+						</HI>
+						<HI>
+							<HI01>
+								<HI0101>
+									BE
+								</HI0101>
+								<HI0102>A2</HI0102>
+								<HI0103 />
+								<HI0104 />
+								<HI0105>15.31</HI0105>
+							</HI01>
+						</HI>
+						<HI>
+							<HI01>
+								<HI0101>
+									BG
+								</HI0101>
+								<HI0102>09</HI0102>
+							</HI01>
+						</HI>
+						<Loop LoopId="2310A" Name="ATTENDING PHYSICIAN NAME">
+							<NM1>
+								<NM101>
+									71
+								</NM101>
+								<NM102>
+									1
+								</NM102>
+								<NM103>JONES</NM103>
+								<NM104>JOHN</NM104>
+								<NM105>J</NM105>
+								<NM106 />
+								<NM107 />
+								<NM108>
+									XX
+								</NM108>
+								<NM109>B99937</NM109>
+							</NM1>
+							<PRV>
+								<PRV01>
+									AT
+								</PRV01>
+								<PRV02>ZZ</PRV02>
+								<PRV03>363LP0200N</PRV03>
+							</PRV>
+						</Loop>
+						<Loop LoopId="2320" Name="OTHER SUBSCRIBER INFORMATION">
+							<SBR>
+								<SBR01>
+									S
+								</SBR01>
+								<SBR02>
+									01
+								</SBR02>
+								<SBR03>351630</SBR03>
+								<SBR04>STATE TEACHERS</SBR04>
+								<SBR05>
+									GP
+								</SBR05>
+								<SBR06 />
+								<SBR07 />
+								<SBR08 />
+								<SBR09>
+									CI
+								</SBR09>
+							</SBR>
+							<DMG>
+								<DMG01 />
+								<DMG02 />
+								<DMG03>
+									F
+								</DMG03>
+							</DMG>
+							<OI>
+								<OI01 />
+								<OI02 />
+								<OI03>Y</OI03>
+								<OI04 />
+								<OI05 />
+								<OI06>Y</OI06>
+							</OI>
+							<Loop LoopId="2330A" Name="OTHER SUBSCRIBER NAME">
+								<NM1>
+									<NM101>
+										IL
+									</NM101>
+									<NM102>
+										1
+									</NM102>
+									<NM103>DOE</NM103>
+									<NM104>JANE</NM104>
+									<NM105>S</NM105>
+									<NM106 />
+									<NM107 />
+									<NM108>
+										MI
+									</NM108>
+									<NM109>222004433</NM109>
+								</NM1>
+								<N3>
+									<N301>125 CITY AVENUE</N301>
+								</N3>
+								<N4>
+									<N401>CENTERVILLE</N401>
+									<N402>PA</N402>
+									<N403>17111</N403>
+								</N4>
+							</Loop>
+							<Loop LoopId="2330B" Name="OTHER SUBSCRIBER/PAYER NAME">
+								<NM1>
+									<NM101>
+										PR
+									</NM101>
+									<NM102>
+										2
+									</NM102>
+									<NM103>STATE TEACHERS</NM103>
+									<NM104 />
+									<NM105 />
+									<NM106 />
+									<NM107 />
+									<NM108>
+										PI
+									</NM108>
+									<NM109>1135</NM109>
+								</NM1>
+							</Loop>
+						</Loop>
+						<Loop LoopId="2400" Name="SERVICE LINE">
+							<LX>
+								<LX01>1</LX01>
+							</LX>
+							<SV2>
+								<SV201>305</SV201>
+								<SV202>
+									<SV20201>HC</SV20201>
+									<SV20202>85025</SV20202>
+								</SV202>
+								<SV203>13.39</SV203>
+								<SV204>UN</SV204>
+								<SV205>1</SV205>
+							</SV2>
+							<DTP>
+								<DTP01>
+									472
+								</DTP01>
+								<DTP02>
+									D8
+								</DTP02>
+								<DTP03>19960911</DTP03>
+							</DTP>
+						</Loop>
+						<Loop LoopId="2400" Name="SERVICE LINE">
+							<LX>
+								<LX01>2</LX01>
+							</LX>
+							<SV2>
+								<SV201>730</SV201>
+								<SV202>
+									<SV20201>HC</SV20201>
+									<SV20202>93005</SV20202>
+									<SV20203>AA</SV20203>
+									<SV20204>BB</SV20204>
+									<SV20205>CC</SV20205>
+									<SV20206>DD</SV20206>
+									<SV20207>Test Procedure</SV20207>
+								</SV202>
+								<SV203>76.54</SV203>
+								<SV204>UN</SV204>
+								<SV205>3</SV205>
+								<SV206 />
+								<SV207>11.15</SV207>
+							</SV2>
+							<DTP>
+								<DTP01>
+									472
+								</DTP01>
+								<DTP02>
+									D8
+								</DTP02>
+								<DTP03>19960911</DTP03>
+							</DTP>
+						</Loop>
+					</Loop>
+				</HierarchicalLoop>
+			</HierarchicalLoop>
+			<SE>
+				<SE01>45</SE01>
+				<SE02>987654</SE02>
+			</SE>
+		</Transaction>
+		<GE>
+			<GE01>1</GE01>
+			<GE02>31</GE02>
+		</GE>
+	</FunctionGroup>
+	<IEA>
+		<IEA01>1</IEA01>
+		<IEA02>000000031</IEA02>
+	</IEA>
+</Interchange>
