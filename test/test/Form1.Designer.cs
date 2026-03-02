@@ -35,10 +35,10 @@
 			tableLayoutPanel5 = new TableLayoutPanel();
 			wvXmlOut = new Microsoft.Web.WebView2.WinForms.WebView2();
 			tableLayoutPanel2 = new TableLayoutPanel();
+			cmbStatus = new ComboBox();
 			lblXmlTemplateFolder = new Label();
 			lblXmlTemplate = new Label();
 			label1 = new Label();
-			statusComboBox = new ComboBox();
 			tableLayoutPanel6 = new TableLayoutPanel();
 			chkShowFencing = new CheckBox();
 			button1 = new Button();
@@ -53,6 +53,15 @@
 			tableLayoutPanel4 = new TableLayoutPanel();
 			btnSaveXml = new Button();
 			wvXmlMapIn = new Microsoft.Web.WebView2.WinForms.WebView2();
+			TextBlocks = new TabPage();
+			tableLayoutPanel7 = new TableLayoutPanel();
+			tableLayoutPanel8 = new TableLayoutPanel();
+			btnGetTextBlocks = new Button();
+			dataGridView1 = new DataGridView();
+			comboBoxPages = new ComboBox();
+			panel1 = new Panel();
+			cmbScriptingMethods = new ComboBox();
+			label2 = new Label();
 			tableLayoutPanel1.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)splitContainer2).BeginInit();
 			splitContainer2.Panel1.SuspendLayout();
@@ -73,6 +82,11 @@
 			((System.ComponentModel.ISupportInitialize)wvPdfOut).BeginInit();
 			tableLayoutPanel4.SuspendLayout();
 			((System.ComponentModel.ISupportInitialize)wvXmlMapIn).BeginInit();
+			TextBlocks.SuspendLayout();
+			tableLayoutPanel7.SuspendLayout();
+			tableLayoutPanel8.SuspendLayout();
+			((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+			panel1.SuspendLayout();
 			SuspendLayout();
 			// 
 			// tableLayoutPanel1
@@ -83,16 +97,15 @@
 			tableLayoutPanel1.Controls.Add(splitContainer2, 0, 0);
 			tableLayoutPanel1.Controls.Add(tableLayoutPanel2, 0, 3);
 			tableLayoutPanel1.Controls.Add(tableLayoutPanel6, 0, 2);
-			tableLayoutPanel1.Dock = DockStyle.Fill;
-			tableLayoutPanel1.Location = new Point(3, 3);
+			tableLayoutPanel1.Location = new Point(3, 86);
 			tableLayoutPanel1.Name = "tableLayoutPanel1";
 			tableLayoutPanel1.RowCount = 4;
 			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 60.114502F));
 			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 39.885498F));
-			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 60F));
-			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 43F));
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 75F));
+			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 66F));
 			tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-			tableLayoutPanel1.Size = new Size(2330, 924);
+			tableLayoutPanel1.Size = new Size(2330, 841);
 			tableLayoutPanel1.TabIndex = 1;
 			// 
 			// splitContainer2
@@ -109,7 +122,7 @@
 			// 
 			splitContainer2.Panel2.Controls.Add(splitContainer1);
 			tableLayoutPanel1.SetRowSpan(splitContainer2, 2);
-			splitContainer2.Size = new Size(2308, 814);
+			splitContainer2.Size = new Size(2308, 693);
 			splitContainer2.SplitterDistance = 746;
 			splitContainer2.TabIndex = 3;
 			// 
@@ -121,7 +134,7 @@
 			wvPdfIn.Dock = DockStyle.Fill;
 			wvPdfIn.Location = new Point(0, 0);
 			wvPdfIn.Name = "wvPdfIn";
-			wvPdfIn.Size = new Size(746, 814);
+			wvPdfIn.Size = new Size(746, 693);
 			wvPdfIn.TabIndex = 1;
 			wvPdfIn.ZoomFactor = 1D;
 			// 
@@ -140,8 +153,8 @@
 			// 
 			splitContainer1.Panel2.Controls.Add(tableLayoutPanel5);
 			splitContainer1.Panel2.Controls.Add(wvXmlOut);
-			splitContainer1.Size = new Size(1558, 814);
-			splitContainer1.SplitterDistance = 419;
+			splitContainer1.Size = new Size(1558, 693);
+			splitContainer1.SplitterDistance = 356;
 			splitContainer1.TabIndex = 1;
 			splitContainer1.SplitterMoved += splitContainer1_SplitterMoved;
 			// 
@@ -155,7 +168,7 @@
 			scMapXml.Location = new Point(0, 0);
 			scMapXml.Name = "scMapXml";
 			scMapXml.ScrollWidth = 100;
-			scMapXml.Size = new Size(1558, 419);
+			scMapXml.Size = new Size(1558, 356);
 			scMapXml.TabIndex = 1;
 			scMapXml.Text = "scintilla1";
 			// 
@@ -180,7 +193,7 @@
 			wvXmlOut.Dock = DockStyle.Fill;
 			wvXmlOut.Location = new Point(0, 0);
 			wvXmlOut.Name = "wvXmlOut";
-			wvXmlOut.Size = new Size(1558, 391);
+			wvXmlOut.Size = new Size(1558, 333);
 			wvXmlOut.TabIndex = 2;
 			wvXmlOut.ZoomFactor = 1D;
 			// 
@@ -192,28 +205,37 @@
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 322F));
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 87F));
 			tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 1048F));
+			tableLayoutPanel2.Controls.Add(cmbStatus, 4, 0);
 			tableLayoutPanel2.Controls.Add(lblXmlTemplateFolder, 0, 0);
 			tableLayoutPanel2.Controls.Add(lblXmlTemplate, 1, 0);
 			tableLayoutPanel2.Controls.Add(label1, 2, 0);
-			tableLayoutPanel2.Controls.Add(statusComboBox, 4, 0);
 			tableLayoutPanel2.Dock = DockStyle.Fill;
-			tableLayoutPanel2.Location = new Point(3, 883);
+			tableLayoutPanel2.Location = new Point(3, 777);
 			tableLayoutPanel2.Name = "tableLayoutPanel2";
 			tableLayoutPanel2.RowCount = 1;
 			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
 			tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-			tableLayoutPanel2.Size = new Size(2308, 38);
+			tableLayoutPanel2.Size = new Size(2308, 61);
 			tableLayoutPanel2.TabIndex = 2;
+			// 
+			// cmbStatus
+			// 
+			cmbStatus.Dock = DockStyle.Fill;
+			cmbStatus.FormattingEnabled = true;
+			cmbStatus.Location = new Point(1262, 3);
+			cmbStatus.Name = "cmbStatus";
+			cmbStatus.Size = new Size(1043, 23);
+			cmbStatus.TabIndex = 6;
+			cmbStatus.SelectedIndexChanged += statusComboBox_SelectedIndexChanged;
 			// 
 			// lblXmlTemplateFolder
 			// 
-			lblXmlTemplateFolder.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
 			lblXmlTemplateFolder.AutoSize = true;
 			lblXmlTemplateFolder.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
 			lblXmlTemplateFolder.ForeColor = Color.FromArgb(192, 64, 0);
 			lblXmlTemplateFolder.Location = new Point(3, 0);
 			lblXmlTemplateFolder.Name = "lblXmlTemplateFolder";
-			lblXmlTemplateFolder.Size = new Size(477, 38);
+			lblXmlTemplateFolder.Size = new Size(158, 21);
 			lblXmlTemplateFolder.TabIndex = 3;
 			lblXmlTemplateFolder.Text = "Xml Template folder";
 			lblXmlTemplateFolder.TextAlign = ContentAlignment.MiddleLeft;
@@ -221,13 +243,12 @@
 			// 
 			// lblXmlTemplate
 			// 
-			lblXmlTemplate.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
 			lblXmlTemplate.AutoSize = true;
 			lblXmlTemplate.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
 			lblXmlTemplate.ForeColor = Color.FromArgb(192, 64, 0);
 			lblXmlTemplate.Location = new Point(486, 0);
 			lblXmlTemplate.Name = "lblXmlTemplate";
-			lblXmlTemplate.Size = new Size(51, 38);
+			lblXmlTemplate.Size = new Size(51, 21);
 			lblXmlTemplate.TabIndex = 2;
 			lblXmlTemplate.Text = "label1";
 			lblXmlTemplate.TextAlign = ContentAlignment.MiddleLeft;
@@ -235,24 +256,13 @@
 			// 
 			// label1
 			// 
-			label1.Anchor = AnchorStyles.Left;
 			label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-			label1.Location = new Point(853, 8);
+			label1.Location = new Point(853, 0);
 			label1.Name = "label1";
 			label1.Size = new Size(298, 22);
 			label1.TabIndex = 4;
 			label1.Text = "<- Click on the folder or file lable to change";
 			label1.TextAlign = ContentAlignment.MiddleCenter;
-			// 
-			// statusComboBox
-			// 
-			statusComboBox.Dock = DockStyle.Fill;
-			statusComboBox.FormattingEnabled = true;
-			statusComboBox.Location = new Point(1262, 3);
-			statusComboBox.Name = "statusComboBox";
-			statusComboBox.Size = new Size(1043, 23);
-			statusComboBox.TabIndex = 6;
-			statusComboBox.SelectedIndexChanged += statusComboBox_SelectedIndexChanged;
 			// 
 			// tableLayoutPanel6
 			// 
@@ -266,7 +276,7 @@
 			tableLayoutPanel6.Controls.Add(progressBar1, 0, 0);
 			tableLayoutPanel6.Controls.Add(btnParse, 1, 0);
 			tableLayoutPanel6.Controls.Add(chkParseOnSave, 3, 0);
-			tableLayoutPanel6.Location = new Point(3, 823);
+			tableLayoutPanel6.Location = new Point(3, 702);
 			tableLayoutPanel6.Name = "tableLayoutPanel6";
 			tableLayoutPanel6.RowCount = 2;
 			tableLayoutPanel6.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
@@ -329,11 +339,11 @@
 			// 
 			tabControl1.Controls.Add(Main);
 			tabControl1.Controls.Add(PdfFenced);
-			tabControl1.Dock = DockStyle.Fill;
-			tabControl1.Location = new Point(0, 0);
+			tabControl1.Controls.Add(TextBlocks);
+			tabControl1.Location = new Point(0, 36);
 			tabControl1.Name = "tabControl1";
 			tabControl1.SelectedIndex = 0;
-			tabControl1.Size = new Size(2344, 958);
+			tabControl1.Size = new Size(2344, 922);
 			tabControl1.TabIndex = 2;
 			tabControl1.SelectedIndexChanged += tabControl1_SelectedIndexChanged;
 			// 
@@ -343,7 +353,7 @@
 			Main.Location = new Point(4, 24);
 			Main.Name = "Main";
 			Main.Padding = new Padding(3);
-			Main.Size = new Size(2336, 930);
+			Main.Size = new Size(2336, 894);
 			Main.TabIndex = 0;
 			Main.Text = "Main";
 			Main.UseVisualStyleBackColor = true;
@@ -354,7 +364,7 @@
 			PdfFenced.Location = new Point(4, 24);
 			PdfFenced.Name = "PdfFenced";
 			PdfFenced.Padding = new Padding(3);
-			PdfFenced.Size = new Size(2336, 930);
+			PdfFenced.Size = new Size(2336, 894);
 			PdfFenced.TabIndex = 1;
 			PdfFenced.Text = "PDF Fenced";
 			PdfFenced.UseVisualStyleBackColor = true;
@@ -373,7 +383,7 @@
 			tableLayoutPanel3.RowCount = 2;
 			tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 66.99134F));
 			tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 33.00866F));
-			tableLayoutPanel3.Size = new Size(2330, 924);
+			tableLayoutPanel3.Size = new Size(2330, 888);
 			tableLayoutPanel3.TabIndex = 1;
 			// 
 			// wvPdfOut
@@ -384,7 +394,7 @@
 			wvPdfOut.Dock = DockStyle.Fill;
 			wvPdfOut.Location = new Point(3, 3);
 			wvPdfOut.Name = "wvPdfOut";
-			wvPdfOut.Size = new Size(1244, 613);
+			wvPdfOut.Size = new Size(1244, 588);
 			wvPdfOut.TabIndex = 3;
 			wvPdfOut.ZoomFactor = 1D;
 			// 
@@ -395,12 +405,12 @@
 			tableLayoutPanel4.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 21.6566F));
 			tableLayoutPanel4.Controls.Add(btnSaveXml, 0, 0);
 			tableLayoutPanel4.Dock = DockStyle.Fill;
-			tableLayoutPanel4.Location = new Point(3, 622);
+			tableLayoutPanel4.Location = new Point(3, 597);
 			tableLayoutPanel4.Name = "tableLayoutPanel4";
 			tableLayoutPanel4.RowCount = 2;
 			tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
 			tableLayoutPanel4.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
-			tableLayoutPanel4.Size = new Size(1244, 299);
+			tableLayoutPanel4.Size = new Size(1244, 288);
 			tableLayoutPanel4.TabIndex = 1;
 			// 
 			// btnSaveXml
@@ -420,15 +430,116 @@
 			wvXmlMapIn.DefaultBackgroundColor = Color.White;
 			wvXmlMapIn.Location = new Point(1253, 3);
 			wvXmlMapIn.Name = "wvXmlMapIn";
-			wvXmlMapIn.Size = new Size(627, 613);
+			wvXmlMapIn.Size = new Size(996, 588);
 			wvXmlMapIn.TabIndex = 2;
 			wvXmlMapIn.ZoomFactor = 1D;
+			// 
+			// TextBlocks
+			// 
+			TextBlocks.Controls.Add(tableLayoutPanel7);
+			TextBlocks.Location = new Point(4, 24);
+			TextBlocks.Name = "TextBlocks";
+			TextBlocks.Padding = new Padding(3);
+			TextBlocks.Size = new Size(2336, 894);
+			TextBlocks.TabIndex = 2;
+			TextBlocks.Text = "Text Blocks";
+			TextBlocks.UseVisualStyleBackColor = true;
+			// 
+			// tableLayoutPanel7
+			// 
+			tableLayoutPanel7.ColumnCount = 2;
+			tableLayoutPanel7.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 77.16738F));
+			tableLayoutPanel7.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22.8326187F));
+			tableLayoutPanel7.Controls.Add(tableLayoutPanel8, 0, 1);
+			tableLayoutPanel7.Controls.Add(comboBoxPages, 0, 0);
+			tableLayoutPanel7.Dock = DockStyle.Fill;
+			tableLayoutPanel7.Location = new Point(3, 3);
+			tableLayoutPanel7.Name = "tableLayoutPanel7";
+			tableLayoutPanel7.RowCount = 2;
+			tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 4.72972965F));
+			tableLayoutPanel7.RowStyles.Add(new RowStyle(SizeType.Percent, 95.27027F));
+			tableLayoutPanel7.Size = new Size(2330, 888);
+			tableLayoutPanel7.TabIndex = 0;
+			// 
+			// tableLayoutPanel8
+			// 
+			tableLayoutPanel8.ColumnCount = 2;
+			tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.198661F));
+			tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 92.80134F));
+			tableLayoutPanel8.Controls.Add(btnGetTextBlocks, 0, 1);
+			tableLayoutPanel8.Controls.Add(dataGridView1, 1, 0);
+			tableLayoutPanel8.Location = new Point(3, 45);
+			tableLayoutPanel8.Name = "tableLayoutPanel8";
+			tableLayoutPanel8.RowCount = 2;
+			tableLayoutPanel8.RowStyles.Add(new RowStyle(SizeType.Percent, 94.33962F));
+			tableLayoutPanel8.RowStyles.Add(new RowStyle(SizeType.Percent, 5.6603775F));
+			tableLayoutPanel8.Size = new Size(1792, 840);
+			tableLayoutPanel8.TabIndex = 0;
+			// 
+			// btnGetTextBlocks
+			// 
+			btnGetTextBlocks.Location = new Point(3, 795);
+			btnGetTextBlocks.Name = "btnGetTextBlocks";
+			btnGetTextBlocks.Size = new Size(123, 42);
+			btnGetTextBlocks.TabIndex = 0;
+			btnGetTextBlocks.Text = "Extract TextBlocks";
+			btnGetTextBlocks.UseVisualStyleBackColor = true;
+			btnGetTextBlocks.Click += btnGetTextBlocks_Click;
+			// 
+			// dataGridView1
+			// 
+			dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+			dataGridView1.Dock = DockStyle.Fill;
+			dataGridView1.Location = new Point(132, 3);
+			dataGridView1.Name = "dataGridView1";
+			dataGridView1.Size = new Size(1657, 786);
+			dataGridView1.TabIndex = 1;
+			// 
+			// comboBoxPages
+			// 
+			comboBoxPages.FormattingEnabled = true;
+			comboBoxPages.Location = new Point(3, 3);
+			comboBoxPages.Name = "comboBoxPages";
+			comboBoxPages.Size = new Size(664, 23);
+			comboBoxPages.TabIndex = 1;
+			comboBoxPages.SelectedIndexChanged += comboBoxPages_SelectedIndexChanged;
+			// 
+			// panel1
+			// 
+			panel1.Controls.Add(cmbScriptingMethods);
+			panel1.Controls.Add(label2);
+			panel1.Dock = DockStyle.Top;
+			panel1.Location = new Point(0, 0);
+			panel1.Name = "panel1";
+			panel1.Size = new Size(2344, 30);
+			panel1.TabIndex = 3;
+			// 
+			// cmbScriptingMethods
+			// 
+			cmbScriptingMethods.FormattingEnabled = true;
+			cmbScriptingMethods.Location = new Point(191, 4);
+			cmbScriptingMethods.Name = "cmbScriptingMethods";
+			cmbScriptingMethods.Size = new Size(2127, 23);
+			cmbScriptingMethods.TabIndex = 1;
+			// 
+			// label2
+			// 
+			label2.AutoSize = true;
+			label2.Dock = DockStyle.Top;
+			label2.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+			label2.ForeColor = Color.IndianRed;
+			label2.Location = new Point(0, 0);
+			label2.Name = "label2";
+			label2.Size = new Size(201, 25);
+			label2.TabIndex = 0;
+			label2.Text = "Scripting methods->:";
 			// 
 			// Form1
 			// 
 			AutoScaleDimensions = new SizeF(7F, 15F);
 			AutoScaleMode = AutoScaleMode.Font;
 			ClientSize = new Size(2344, 958);
+			Controls.Add(panel1);
 			Controls.Add(tabControl1);
 			Name = "Form1";
 			Text = "Form1";
@@ -455,6 +566,12 @@
 			((System.ComponentModel.ISupportInitialize)wvPdfOut).EndInit();
 			tableLayoutPanel4.ResumeLayout(false);
 			((System.ComponentModel.ISupportInitialize)wvXmlMapIn).EndInit();
+			TextBlocks.ResumeLayout(false);
+			tableLayoutPanel7.ResumeLayout(false);
+			tableLayoutPanel8.ResumeLayout(false);
+			((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+			panel1.ResumeLayout(false);
+			panel1.PerformLayout();
 			ResumeLayout(false);
 		}
 
@@ -469,7 +586,7 @@
 		private Button btnParse;
 		private SplitContainer splitContainer2;
 		private Microsoft.Web.WebView2.WinForms.WebView2 wvXmlOut;
-		private ComboBox statusComboBox;
+		private ComboBox cmbStatus;
 		private TabControl tabControl1;
 		private TabPage Main;
 		private TabPage PdfFenced;
@@ -485,5 +602,14 @@
 		private Microsoft.Web.WebView2.WinForms.WebView2 wvPdfOut;
 		private Microsoft.Web.WebView2.WinForms.WebView2 wvXmlMapIn;
 		private CheckBox chkShowFencing;
+		private Panel panel1;
+		private Label label2;
+		private ComboBox cmbScriptingMethods;
+		private TabPage TextBlocks;
+		private TableLayoutPanel tableLayoutPanel7;
+		private TableLayoutPanel tableLayoutPanel8;
+		private Button btnGetTextBlocks;
+		private DataGridView dataGridView1;
+		private ComboBox comboBoxPages;
 	}
 }

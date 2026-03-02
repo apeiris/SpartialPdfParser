@@ -4,10 +4,12 @@
 		<TargetFramework>net8.0</TargetFramework>
 
 		<PackageId>SpatialPdfParser</PackageId>
-		<Version>1.0.18</Version>
+		<Version>1.1.1</Version>
 		<Authors>Anthony Peiris</Authors>
 		<Company>Iris Systems, Canada</Company>
-		<Description>Copy content of PDF per XML-specified spatial locations</Description>
+		<Description>Copy content of PDF per XML-specified spatial locations
+							This release (1.1.0) adds scripts execution within Elements  				   
+		</Description>
 
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>

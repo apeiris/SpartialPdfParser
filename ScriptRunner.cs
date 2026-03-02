@@ -76,22 +76,39 @@ public sealed class Globals {
 				return $"{m.ReturnType.Name} {m.Name}({args})";
 			}).ToArray();
 	//----------If ommitFencing=true, the labeling of scraped area is ommited  
-	public ExtractedArea ScrapePDF(float x, float scanBelowY, float width, float line2LineGap, bool ommitFencing = false) {
+	public ExtractedArea ScrapePDF(float x, float scanBelowY, float width, float line2LineGap, bool ommitFencing = false, char[] trimChars = null) {
 		var strategy = new StopOnLargeGapStrategy(
 			x,
 			scanBelowY,
 			width,
 			line2LineGap);
+
 		var parser = new iText.Kernel.Pdf.Canvas.Parser.PdfCanvasProcessor(strategy);
+
 		try {
 			parser.ProcessPageContent(_pdfDoc.GetPage(1));
 		} catch (Exception ex) {
 			Log.Warn($"PDF extraction warning: {ex.Message}");
 		}
-		var area = new ExtractedArea("ScrapePDF", strategy.GetResultantText(), strategy.GetCollectedTextBounds());
-		if (_globals.TryGetValue("__extractedAreas", out var listObj) && listObj is List<ExtractedArea> list) { // 🔥 NEW: auto-register extractedAreas	
+
+		// 1. Get the raw text into a local variable
+		string textValue = strategy.GetResultantText() ?? string.Empty;
+
+		// 2. Perform the trim on the local variable
+		if (trimChars != null && trimChars.Length > 0) {
+			textValue = textValue.Trim(trimChars);
+		} else {
+			textValue = textValue.Trim(); // Standard whitespace trim
+		}
+
+		// 3. Create the area with the ALREADY TRIMMED text
+		var area = new ExtractedArea("ScrapePDF", textValue, strategy.GetCollectedTextBounds());
+
+		// 4. Register the area
+		if (_globals.TryGetValue("__extractedAreas", out var listObj) && listObj is List<ExtractedArea> list) {
 			if (!ommitFencing) list.Add(area);
 		}
+
 		return area;
 	}
 	//-----------------------------------------------
