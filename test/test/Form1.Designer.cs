@@ -40,6 +40,7 @@
 			lblXmlTemplate = new Label();
 			label1 = new Label();
 			tableLayoutPanel6 = new TableLayoutPanel();
+			chkConvertToJson = new CheckBox();
 			chkShowFencing = new CheckBox();
 			button1 = new Button();
 			progressBar1 = new ProgressBar();
@@ -266,11 +267,13 @@
 			// 
 			// tableLayoutPanel6
 			// 
-			tableLayoutPanel6.ColumnCount = 4;
+			tableLayoutPanel6.ColumnCount = 5;
 			tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 83.05085F));
 			tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 16.949152F));
 			tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 119F));
-			tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 839F));
+			tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 167F));
+			tableLayoutPanel6.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 692F));
+			tableLayoutPanel6.Controls.Add(chkConvertToJson, 4, 0);
 			tableLayoutPanel6.Controls.Add(chkShowFencing, 3, 1);
 			tableLayoutPanel6.Controls.Add(button1, 2, 0);
 			tableLayoutPanel6.Controls.Add(progressBar1, 0, 0);
@@ -284,10 +287,20 @@
 			tableLayoutPanel6.Size = new Size(1883, 54);
 			tableLayoutPanel6.TabIndex = 5;
 			// 
+			// chkConvertToJson
+			// 
+			chkConvertToJson.AutoSize = true;
+			chkConvertToJson.Location = new Point(1193, 3);
+			chkConvertToJson.Name = "chkConvertToJson";
+			chkConvertToJson.Size = new Size(107, 19);
+			chkConvertToJson.TabIndex = 9;
+			chkConvertToJson.Text = "Convert to json";
+			chkConvertToJson.UseVisualStyleBackColor = true;
+			// 
 			// chkShowFencing
 			// 
 			chkShowFencing.AutoSize = true;
-			chkShowFencing.Location = new Point(1046, 31);
+			chkShowFencing.Location = new Point(1026, 31);
 			chkShowFencing.Name = "chkShowFencing";
 			chkShowFencing.Size = new Size(158, 19);
 			chkShowFencing.TabIndex = 8;
@@ -297,7 +310,7 @@
 			// button1
 			// 
 			button1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-			button1.Location = new Point(927, 3);
+			button1.Location = new Point(907, 3);
 			button1.Name = "button1";
 			tableLayoutPanel6.SetRowSpan(button1, 2);
 			button1.Size = new Size(110, 35);
@@ -310,13 +323,13 @@
 			// 
 			progressBar1.Location = new Point(3, 3);
 			progressBar1.Name = "progressBar1";
-			progressBar1.Size = new Size(762, 19);
+			progressBar1.Size = new Size(745, 19);
 			progressBar1.TabIndex = 4;
 			// 
 			// btnParse
 			// 
 			btnParse.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-			btnParse.Location = new Point(771, 3);
+			btnParse.Location = new Point(754, 3);
 			btnParse.Name = "btnParse";
 			tableLayoutPanel6.SetRowSpan(btnParse, 2);
 			btnParse.Size = new Size(110, 35);
@@ -328,7 +341,7 @@
 			// chkParseOnSave
 			// 
 			chkParseOnSave.AutoSize = true;
-			chkParseOnSave.Location = new Point(1046, 3);
+			chkParseOnSave.Location = new Point(1026, 3);
 			chkParseOnSave.Name = "chkParseOnSave";
 			chkParseOnSave.Size = new Size(98, 19);
 			chkParseOnSave.TabIndex = 7;
@@ -611,5 +624,6 @@
 		private Button btnGetTextBlocks;
 		private DataGridView dataGridView1;
 		private ComboBox comboBoxPages;
+		private CheckBox chkConvertToJson;
 	}
 }

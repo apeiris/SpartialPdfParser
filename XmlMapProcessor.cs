@@ -1,20 +1,15 @@
 ﻿#define DEBUG_BREAK
-using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
-using System.Xml.XPath;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas.Parser;
 using iText.Kernel.Pdf.Canvas.Parser.Data;
 using iText.Kernel.Pdf.Canvas.Parser.Listener;
 using iText.Signatures;
-
 using Microsoft.CodeAnalysis;
-using static SpatialPdfParser.XmlMapProcessor;
 using fPath = System.IO.Path;
 namespace SpatialPdfParser;
-
 public class XmlMapProcessor {
 	public enum enmLevelReturns {
 		Info,
@@ -217,8 +212,6 @@ public class XmlMapProcessor {
 		var result = await ScriptRunner.RunAsync("Help", new Dictionary<string, object>(), pdfDoc);
 		return (string[])result!;
 	}
-
-
 	public static XDocument ToXml(
 		List<XmlMapProcessor.PdfTextBlock> blocks,
 		string? documentTitle = null,
@@ -230,25 +223,17 @@ public class XmlMapProcessor {
 				new XAttribute("Generated", DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss UTC")),
 				new XComment("No text blocks found")));
 		}
-
-		var sorted = blocks
-			.OrderBy(b => b.PageNumber)
-			.ThenByDescending(b => b.Y)
-			.ThenBy(b => b.X)
-			.ToList();
-
+		var sorted = blocks	.OrderBy(b => b.PageNumber).ThenByDescending(b => b.Y).ThenBy(b => b.X).ToList();
 		return new XDocument(
 			new XElement("PdfTextBlocks",
 				new XAttribute("TotalBlocks", sorted.Count),
 				new XAttribute("Generated", DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss UTC")),
 				documentTitle != null ? new XAttribute("Document", documentTitle) : null,
-
 				from block in sorted
 				group block by block.PageNumber into pageGroup
 				select new XElement("Page",
 					new XAttribute("Number", pageGroup.Key),
 					new XAttribute("BlockCount", pageGroup.Count()),
-
 					groupByLine
 						? GroupIntoLines(pageGroup, lineTolerance)
 						: pageGroup.Select(CreateBlockElement)
@@ -256,93 +241,44 @@ public class XmlMapProcessor {
 			)
 		);
 	}
-
-
-
-	
-	
-
-
-
 	private static IEnumerable<XElement> GroupIntoLines(
 	IEnumerable<XmlMapProcessor.PdfTextBlock> pageBlocks,
 	double tolerance = 10.0) // increased tolerance to 10 units
 {
-		// Step 1: Sort by descending Y (top → bottom) then by X (left → right)
 		var sorted = pageBlocks
 			.OrderByDescending(b => b.Y)
 			.ThenBy(b => b.X)
 			.ToList();
-
 		var currentLine = new List<XmlMapProcessor.PdfTextBlock>();
 		double? lineAvgY = null;
-
 		foreach (var block in sorted) {
 			if (!currentLine.Any()) {
-				// Start new line
 				currentLine.Add(block);
 				lineAvgY = block.Y;
 				continue;
 			}
-
-			// Check if this block belongs to the current line
-			// Use average Y of current line + tolerance
 			if (Math.Abs(block.Y - lineAvgY.Value) <= tolerance) {
 				currentLine.Add(block);
-
-				// Update average Y of the line
 				lineAvgY = currentLine.Average(b => b.Y);
 			} else {
-				// Finish current line and start new one
 				yield return CreateLineElement(currentLine);
 				currentLine.Clear();
 				currentLine.Add(block);
 				lineAvgY = block.Y;
 			}
 		}
-
-		// Last line
 		if (currentLine.Any()) {
 			yield return CreateLineElement(currentLine);
 		}
 	}
-
-	//private static XElement CreateLineElement(List<XmlMapProcessor.PdfTextBlock> lineBlocks) {
-	//	// Sort left-to-right within line
-	//	var sortedInLine = lineBlocks.OrderBy(b => b.X).ToList();
-
-	//	return new XElement("Line",
-	//		new XAttribute("ApproxY", lineBlocks.First().Y.ToString("F1")),
-	//		new XAttribute("BlockCount", lineBlocks.Count),
-
-	//		sortedInLine.Select(b => CreateBlockElement(b))
-	//	);
-	//}
-	//private static XElement CreateLineElement(List<XmlMapProcessor.PdfTextBlock> lineBlocks) {
-	//	// Sort left-to-right within the line
-	//	var sortedInLine = lineBlocks.OrderBy(b => b.X).ToList();
-
-	//	// Approximate Y for the line (average or median)
-	//	double approxY = sortedInLine.Average(b => b.Y);
-
-	//	return new XElement("Line",
-	//		new XAttribute("ApproxY", approxY.ToString("F1")),
-	//		new XAttribute("BlockCount", sortedInLine.Count),
-
-	//		sortedInLine.Select(b => CreateBlockElement(b))
-	//	);
-	//}
 	private static XElement CreateLineElement(List<XmlMapProcessor.PdfTextBlock> lineBlocks) {
 		var sortedInLine = lineBlocks.OrderBy(b => b.X).ToList();
 		double approxY = sortedInLine.Average(b => b.Y);
-
 		var fullLineText = string.Join(" ", sortedInLine.Select(b => b.Text.Trim()));
-
 		return new XElement("Line",
 			new XAttribute("ApproxY", approxY.ToString("F1")),
 			new XAttribute("BlockCount", sortedInLine.Count),
 			new XElement("FullText", fullLineText),
-
 			sortedInLine.Select(b => CreateBlockElement(b))
 		);
 	}
@@ -358,7 +294,6 @@ public class XmlMapProcessor {
 		);
 	}
 	public class CustomTextListener : ITextExtractionStrategy {
-
 		public List<PdfTextBlock> Chunks { get; } = new();
 		public ICollection<EventType> GetSupportedEvents() {
 			// We only care about text rendering events for extraction
@@ -381,11 +316,9 @@ public class XmlMapProcessor {
 				FontSize = renderInfo.GetFontSize()
 			});
 		}
-
 		public string GetResultantText() => string.Join("", Chunks.Select(c => c.Text));
 		public List<PdfTextBlock> TextBlocks { get; } = new List<PdfTextBlock>();
 	}
-
 	internal static class XmlNormalization {
 		public static void Normalize(XDocument doc) {
 			foreach (var attr in doc.Descendants().Attributes())
