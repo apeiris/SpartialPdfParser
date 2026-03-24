@@ -23,14 +23,19 @@ namespace test {
 			cmbStatus.TextChanged += (s, e) => toolTip1.SetToolTip(cmbStatus, cmbStatus.Text);
 			cmbStatus.SelectedIndexChanged += (s, e) => toolTip1.SetToolTip(cmbStatus, cmbStatus.Text);
 			cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
-			lblXmlTemplateFolder.Text = Properties.Settings.Default.LastSelectedFolder ?? Directory.GetCurrentDirectory();
-			lblXmlTemplate.Text = Properties.Settings.Default.LastSelectedFile ?? "No file ????";
-			if (File.Exists(MapFullPath)) {
-				ShowMapInput(File.ReadAllText(MapFullPath));
-			} else {
-				MessageBox.Show($"@Form1:*****Map file does not exist: {MapFullPath}");
-				return;
-			}
+
+
+			//if (MapFileManager.HasValidFile) {
+			//	string xml = MapFileManager.ReadXmlContent();
+			//	if (!string.IsNullOrEmpty(xml)) {
+			//		ShowMapInput(xml);
+			//		lblXmlTemplate.Text = MapFileManager.LastFile;
+			//	}
+			//} else {
+			//	lblXmlTemplate.Text = "No file selected";
+			//	// Optional: MessageBox.Show("Last map file not found:\n" + MapFileManager.FullPath);
+			//}
+
 			var assembly = Assembly.GetAssembly(typeof(SpatialPdfParser.XmlMapProcessor));
 			this.Text = $"Spatial PDF Parser Test App - v{assembly.FullName}";
 			_xm = new XmlMapProcessor();
@@ -38,19 +43,24 @@ namespace test {
 			dataGridView1.AllowUserToAddRows = false;
 			dataGridView1.AllowUserToDeleteRows = false;
 			dataGridView1.ReadOnly = true;
-			dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+			dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
 		}
 		private async void Form1_Load1(object? sender, EventArgs e) {
 			var methods = await _xm.GetScriptHelpAsync(null);
 			cmbScriptingMethods.Items.AddRange(methods);
 			cmbScriptingMethods.SelectedIndex = 0;
+			lblXmlTemplate.Text =Properties.Settings.Default.LastSelectedFile ?? "Select XML template";
+			lblXmlTemplateFolder.Text = Properties.Settings.Default.LastSelectedFolder ?? "Select XML template folder";
+
 			LoadXmlFileWithHighlighting(MapFullPath);
+		
 		}
 		private void lblXmlTemplateFolder_Click(object sender, EventArgs e) {
 			using (FolderBrowserDialog dialog = new FolderBrowserDialog()) {
 				dialog.ShowDialog();
 				var x = Properties.Settings.Default.LastSelectedFolder ?? Directory.GetCurrentDirectory();
 				string selectedFolder = dialog.SelectedPath;
+				lblXmlTemplateFolder.Text = selectedFolder;
 				Properties.Settings.Default.LastSelectedFolder = selectedFolder;
 				Properties.Settings.Default.Save();
 			}
@@ -389,31 +399,12 @@ namespace test {
 				MessageBox.Show($"Error loading XML:\n{ex.Message}");
 			}
 		}
-
 		private async void btnGetTextBlocks_Click(object sender, EventArgs e) {
-			var textBlocks = new List<XmlMapProcessor.PdfTextBlock>();
-			string pdfFullfileName = Path.Combine(Path.GetDirectoryName(MapFullPath)!, PdfFileName());
-			using var reader = new iText.Kernel.Pdf.PdfReader(pdfFullfileName);
-			using var pdfDoc = new iText.Kernel.Pdf.PdfDocument(reader);
-			int totalPages = pdfDoc.GetNumberOfPages();
-			for (int pageNum = 1; pageNum <= totalPages; pageNum++) {
-				var page = pdfDoc.GetPage(pageNum);
-				var listener = new XmlMapProcessor.CustomTextListener();
-				iText.Kernel.Pdf.Canvas.Parser.PdfTextExtractor.GetTextFromPage(page, listener);
-				foreach (var chunk in listener.Chunks) {
-					textBlocks.Add(new XmlMapProcessor.PdfTextBlock {
-						Text = chunk.Text,
-						X = chunk.X,
-						Y = chunk.Y,
-						Width = chunk.Width,
-						Height = chunk.Height,
-						PageNumber = pageNum,
-						FontName = chunk.FontName ?? "unknown",
-						FontSize = chunk.FontSize
-					});
-				}
-			}
-			XDocument xDoc = XmlMapProcessor.ToXml(textBlocks, groupByLine: true, lineTolerance: 10);
+			string pdf = PdfFileName();
+			
+			var textBlocks = XmlMapProcessor.ExtractTextBlocksFromPdf(Path.Combine(Properties.Settings.Default.LastSelectedFolder,pdf));
+
+			XDocument xDoc = XmlMapProcessor.TextBlocksToXml(textBlocks, groupByLine: true, lineTolerance: 10);
 			var lines = xDoc.Descendants("Line").Select(l => (double)l.Attribute("ApproxY")).Distinct().OrderBy(y => y).ToList();
 			comboBoxPages.Items.Clear();
 			comboBoxPages.Items.AddRange(lines.Select(y => (object)y).ToArray());
@@ -455,5 +446,8 @@ namespace test {
 			JsonNode? jsonNode = ConvertElementToJsonNode(xdoc.Root);
 			return jsonNode?.ToJsonString(options) ?? "{}";
 		}
+
 	}
+
+
 }

@@ -5,6 +5,7 @@ using iText.Kernel.Font;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas;
 using NLog;
+using static SpatialPdfParser.XmlMapProcessor;
 using Rectangle = iText.Kernel.Geom.Rectangle;
 
 public enum LabelLocation {
@@ -17,6 +18,7 @@ public enum LabelLocation {
 }
 public class Render {
 	private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
+
 	public static void DrawBorder(PdfDocument document, Rectangle rectangle, int pageNumber = 1) {
 		if (rectangle == null) return;
 		//if(rectangle!=null)
@@ -27,9 +29,43 @@ public class Render {
 			.Rectangle(rectangle.GetX(), rectangle.GetY(), rectangle.GetWidth(), rectangle.GetHeight())
 			.Stroke();
 	}
-	
 
-	private static PdfFont GetBoldFontForAnnotation() {
+    public byte[] DrawBordersOnBytes(byte[] sourceBytes, List<PdfTextBlock> blocks)
+    {
+        using var inputStream = new MemoryStream(sourceBytes);
+        using var outputStream = new MemoryStream();
+
+        // 1. Initialize iText objects
+        using (var reader = new PdfReader(inputStream))
+        using (var writer = new PdfWriter(outputStream))
+        using (var pdfDoc = new PdfDocument(reader, writer))
+        {
+            // 2. Loop through your text blocks and call your DrawBorder method
+            foreach (var block in blocks)
+            {
+                var rect = new iText.Kernel.Geom.Rectangle(
+					
+					(float)block.X,
+                    (float)block.Y,
+                    (float)block.Width,
+                    (float)block.Height);
+
+                // Calling your existing static method
+                Render.DrawBorder(pdfDoc, rect, block.PageNumber);
+
+                // Optional: Add the labels too!
+                Render.DrawCornerLabel(pdfDoc, rect,
+                    LabelLocation.BOTTOM_LEFT_and_TOP_RIGHT_NODECIMAL,
+                    block.PageNumber);
+            }
+
+            // pdfDoc.Close() is called automatically by 'using', 
+            // which flushes all drawings to the outputStream.
+        }
+
+        return outputStream.ToArray();
+    }
+    private static PdfFont GetBoldFontForAnnotation() {
 		return PdfFontFactory.CreateFont(
 			StandardFonts.HELVETICA_BOLD,
 			PdfEncodings.WINANSI,

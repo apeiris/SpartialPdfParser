@@ -2,6 +2,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using System.Xml.XPath;
 using iText.Kernel.Pdf;
 using iText.Kernel.Pdf.Canvas.Parser;
 using iText.Kernel.Pdf.Canvas.Parser.Data;
@@ -69,6 +70,33 @@ public class XmlMapProcessor {
 		Report(100, "Processing complete", enmLevelReturns.Info);
 		return working.Root!;
 	}
+
+	public static List<XmlMapProcessor.PdfTextBlock> ExtractTextBlocksFromPdf(string absolutePdfPath) {
+		var textBlocks = new List<XmlMapProcessor.PdfTextBlock>();
+		//string pdfFullFileName = Path.Combine(Path.GetDirectoryName(mapPath)!, XDocument.Load(mapPath).XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value!);
+		using var pdfDoc = new iText.Kernel.Pdf.PdfDocument(new iText.Kernel.Pdf.PdfReader(absolutePdfPath));
+		int totalPages = pdfDoc.GetNumberOfPages();
+		for (int pageNum = 1; pageNum <= totalPages; pageNum++) {
+			var page = pdfDoc.GetPage(pageNum);
+			var listener = new XmlMapProcessor.CustomTextListener();
+			iText.Kernel.Pdf.Canvas.Parser.PdfTextExtractor.GetTextFromPage(page, listener);
+			foreach (var chunk in listener.Chunks) {
+				textBlocks.Add(new XmlMapProcessor.PdfTextBlock {
+					Text = chunk.Text,
+					X = chunk.X,
+					Y = chunk.Y,
+					Width = chunk.Width,
+					Height = chunk.Height,
+					PageNumber = pageNum,
+					FontName = chunk.FontName ?? "unknown",
+					FontSize = chunk.FontSize
+				});
+			}
+		}
+		return textBlocks;
+	}
+
+
 	private async Task ProcessElementAsync(XElement element, Dictionary<string, object> scriptGlobals, PdfDocument pdfDoc, IProgress<(int, string, enmLevelReturns)>? progress) {
 		scriptGlobals["__currentElement"] = element;
 
@@ -212,11 +240,7 @@ public class XmlMapProcessor {
 		var result = await ScriptRunner.RunAsync("Help", new Dictionary<string, object>(), pdfDoc);
 		return (string[])result!;
 	}
-	public static XDocument ToXml(
-		List<XmlMapProcessor.PdfTextBlock> blocks,
-		string? documentTitle = null,
-		bool groupByLine = true,
-		double lineTolerance = 10.0) {
+	public static XDocument TextBlocksToXml(List<XmlMapProcessor.PdfTextBlock> blocks,string? documentTitle = null,	bool groupByLine = true,	double lineTolerance = 10.0) {
 		if (blocks == null || !blocks.Any()) {
 			return new XDocument(new XElement("PdfTextBlocks",
 				new XAttribute("TotalBlocks", 0),
