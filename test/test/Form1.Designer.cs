@@ -59,8 +59,11 @@
             TextBlocks = new TabPage();
             tableLayoutPanel7 = new TableLayoutPanel();
             tableLayoutPanel8 = new TableLayoutPanel();
-            btnGetTextBlocks = new Button();
             dataGridView1 = new DataGridView();
+            tableLayoutPanel10 = new TableLayoutPanel();
+            btnDrawBorders = new Button();
+            btnGetTextBlocks = new Button();
+            chkShowLables = new CheckBox();
             comboBoxPages = new ComboBox();
             panel1 = new Panel();
             cmbScriptingMethods = new ComboBox();
@@ -90,6 +93,7 @@
             tableLayoutPanel7.SuspendLayout();
             tableLayoutPanel8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            tableLayoutPanel10.SuspendLayout();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -496,11 +500,12 @@
             // 
             // tableLayoutPanel8
             // 
-            tableLayoutPanel8.ColumnCount = 2;
+            tableLayoutPanel8.ColumnCount = 3;
             tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.198661F));
             tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 92.80134F));
-            tableLayoutPanel8.Controls.Add(btnGetTextBlocks, 0, 1);
-            tableLayoutPanel8.Controls.Add(dataGridView1, 1, 0);
+            tableLayoutPanel8.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 1105F));
+            tableLayoutPanel8.Controls.Add(dataGridView1, 0, 0);
+            tableLayoutPanel8.Controls.Add(tableLayoutPanel10, 2, 0);
             tableLayoutPanel8.Location = new Point(3, 45);
             tableLayoutPanel8.Name = "tableLayoutPanel8";
             tableLayoutPanel8.RowCount = 2;
@@ -509,26 +514,64 @@
             tableLayoutPanel8.Size = new Size(1792, 840);
             tableLayoutPanel8.TabIndex = 0;
             // 
-            // btnGetTextBlocks
-            // 
-            btnGetTextBlocks.Location = new Point(3, 795);
-            btnGetTextBlocks.Name = "btnGetTextBlocks";
-            btnGetTextBlocks.Size = new Size(123, 42);
-            btnGetTextBlocks.TabIndex = 0;
-            btnGetTextBlocks.Text = "Extract TextBlocks";
-            btnGetTextBlocks.UseVisualStyleBackColor = true;
-            btnGetTextBlocks.Click += btnGetTextBlocks_Click;
-            // 
             // dataGridView1
             // 
             dataGridView1.AllowUserToDeleteRows = false;
             dataGridView1.AllowUserToOrderColumns = true;
             dataGridView1.AllowUserToResizeRows = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.ColumnHeader;
-            dataGridView1.Location = new Point(132, 3);
+            tableLayoutPanel8.SetColumnSpan(dataGridView1, 2);
+            dataGridView1.Location = new Point(3, 3);
             dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(1125, 786);
+            dataGridView1.Size = new Size(680, 786);
             dataGridView1.TabIndex = 1;
+            // 
+            // tableLayoutPanel10
+            // 
+            tableLayoutPanel10.ColumnCount = 2;
+            tableLayoutPanel10.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 72F));
+            tableLayoutPanel10.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 28F));
+            tableLayoutPanel10.Controls.Add(btnDrawBorders, 0, 2);
+            tableLayoutPanel10.Controls.Add(btnGetTextBlocks, 0, 0);
+            tableLayoutPanel10.Controls.Add(chkShowLables, 0, 1);
+            tableLayoutPanel10.Location = new Point(689, 3);
+            tableLayoutPanel10.Name = "tableLayoutPanel10";
+            tableLayoutPanel10.RowCount = 3;
+            tableLayoutPanel10.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel10.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+            tableLayoutPanel10.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+            tableLayoutPanel10.Size = new Size(200, 126);
+            tableLayoutPanel10.TabIndex = 3;
+            // 
+            // btnDrawBorders
+            // 
+            btnDrawBorders.Location = new Point(3, 85);
+            btnDrawBorders.Name = "btnDrawBorders";
+            btnDrawBorders.Size = new Size(94, 38);
+            btnDrawBorders.TabIndex = 2;
+            btnDrawBorders.Text = "Draw Borders";
+            btnDrawBorders.UseVisualStyleBackColor = true;
+            btnDrawBorders.Click += btnDrawBorders_Click;
+            // 
+            // btnGetTextBlocks
+            // 
+            btnGetTextBlocks.Location = new Point(3, 3);
+            btnGetTextBlocks.Name = "btnGetTextBlocks";
+            btnGetTextBlocks.Size = new Size(94, 38);
+            btnGetTextBlocks.TabIndex = 0;
+            btnGetTextBlocks.Text = "Extract TextBlocks";
+            btnGetTextBlocks.UseVisualStyleBackColor = true;
+            btnGetTextBlocks.Click += btnGetTextBlocks_Click;
+            // 
+            // chkShowLables
+            // 
+            chkShowLables.AutoSize = true;
+            chkShowLables.Location = new Point(3, 47);
+            chkShowLables.Name = "chkShowLables";
+            chkShowLables.Size = new Size(91, 19);
+            chkShowLables.TabIndex = 3;
+            chkShowLables.Text = "Show Labels";
+            chkShowLables.UseVisualStyleBackColor = true;
             // 
             // comboBoxPages
             // 
@@ -606,6 +649,8 @@
             tableLayoutPanel7.ResumeLayout(false);
             tableLayoutPanel8.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            tableLayoutPanel10.ResumeLayout(false);
+            tableLayoutPanel10.PerformLayout();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ResumeLayout(false);
@@ -649,5 +694,8 @@
 		private ComboBox comboBoxPages;
 		private CheckBox chkConvertToJson;
 		private TableLayoutPanel tableLayoutPanel9;
-	}
+        private Button btnDrawBorders;
+        private TableLayoutPanel tableLayoutPanel10;
+        private CheckBox chkShowLables;
+    }
 }

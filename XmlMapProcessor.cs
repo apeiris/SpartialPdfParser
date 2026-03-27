@@ -70,7 +70,7 @@ public class XmlMapProcessor {
 		Report(100, "Processing complete", enmLevelReturns.Info);
 		return working.Root!;
 	}
-
+    /*
 	public static List<XmlMapProcessor.PdfTextBlock> ExtractTextBlocksFromPdf(string absolutePdfPath) {
 		var textBlocks = new List<XmlMapProcessor.PdfTextBlock>();
 		//string pdfFullFileName = Path.Combine(Path.GetDirectoryName(mapPath)!, XDocument.Load(mapPath).XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value!);
@@ -95,11 +95,48 @@ public class XmlMapProcessor {
 		}
 		return textBlocks;
 	}
+	*/
+    public static List<XmlMapProcessor.PdfTextBlock> ExtractTextBlocksFromPdf(string absolutePdfPath)
+    {
+        var textBlocks = new List<XmlMapProcessor.PdfTextBlock>();
 
+        using var pdfReader = new iText.Kernel.Pdf.PdfReader(absolutePdfPath);
+        using var pdfDoc = new iText.Kernel.Pdf.PdfDocument(pdfReader);
 
-	private async Task ProcessElementAsync(XElement element, Dictionary<string, object> scriptGlobals, PdfDocument pdfDoc, IProgress<(int, string, enmLevelReturns)>? progress) {
+        int totalPages = pdfDoc.GetNumberOfPages();
+        for (int pageNum = 1; pageNum <= totalPages; pageNum++)
+        {
+            var page = pdfDoc.GetPage(pageNum);
+            var listener = new XmlMapProcessor.CustomTextListener();
+
+            // 1. Initialize the Processor with your listener
+            iText.Kernel.Pdf.Canvas.Parser.PdfCanvasProcessor processor =
+                new iText.Kernel.Pdf.Canvas.Parser.PdfCanvasProcessor(listener);
+
+            // 2. Process the page content manually
+            processor.ProcessPageContent(page);
+
+            foreach (var chunk in listener.Chunks)
+            {
+                textBlocks.Add(new XmlMapProcessor.PdfTextBlock
+                {
+                    Text = chunk.Text,
+                    X = chunk.X,
+                    Y = chunk.Y,
+                    Width = chunk.Width,
+                    // Fix: If Height is 0, use FontSize as a fallback for your "Draw Borders" logic
+                    Height = chunk.Height > 0 ? chunk.Height : chunk.FontSize,
+                    PageNumber = pageNum,
+                    FontName = chunk.FontName ?? "unknown",
+                    FontSize = chunk.FontSize
+                });
+            }
+        }
+        return textBlocks;
+    }
+
+    private async Task ProcessElementAsync(XElement element, Dictionary<string, object> scriptGlobals, PdfDocument pdfDoc, IProgress<(int, string, enmLevelReturns)>? progress) {
 		scriptGlobals["__currentElement"] = element;
-
 		//
 		// ---------------------------------------------------------
 		// 1. PROCESS ATTRIBUTES
@@ -135,7 +172,6 @@ public class XmlMapProcessor {
 					break;
 			}
 		}
-
 		//
 		// ---------------------------------------------------------
 		// 2. PROCESS TEXT + CDATA

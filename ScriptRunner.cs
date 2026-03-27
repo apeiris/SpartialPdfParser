@@ -83,10 +83,13 @@ public sealed class Globals {
 			width,
 			line2LineGap);
 
+
+
 		var parser = new iText.Kernel.Pdf.Canvas.Parser.PdfCanvasProcessor(strategy);
 
 		try {
 			parser.ProcessPageContent(_pdfDoc.GetPage(1));
+	
 		} catch (Exception ex) {
 			Log.Warn($"PDF extraction warning: {ex.Message}");
 		}
@@ -171,34 +174,7 @@ public sealed class Globals {
 
 
 
-	//public XElement SplitToElements(ExtractedArea area, IEnumerable<string> newSiblings, char valueDelimiter = '\t') {
-	//	if (area == null)
-	//		throw new ArgumentNullException(nameof(area));
-
-	//	if (!_globals.TryGetValue("__currentElement", out var elObj) ||
-	//		elObj is not XElement element)
-	//		throw new InvalidOperationException("SplitToElements requires __currentElement to be set.");
-	//	try {
-	//		var values = area.Value?
-	//			.Split(valueDelimiter, StringSplitOptions.RemoveEmptyEntries)
-	//			.Select(v => v.Trim())
-	//			.ToList()
-	//			?? new List<string>();
-
-	//		element.RemoveNodes();
-
-	//		foreach (var (name, index) in newSiblings.Select((n, i) => (n, i))) {
-	//			string value = index < values.Count ? values[index] : "";
-	//			element.Add(new XElement(name, value));
-	//		}
-
-
-	//	} catch (Exception ex) {
-	//		Console.WriteLine($"Exception:{ex.Message}");
-	//		Debugger.Break();
-	//	}return element;
-	//}	
-
+	
 
 	public XElement SplitToElements(	ExtractedArea area,IEnumerable<string> newSiblings,	char valueDelimiter = '\t') {
 		if (area == null)
