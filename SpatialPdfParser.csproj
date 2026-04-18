@@ -4,7 +4,7 @@
 		<TargetFramework>net8.0</TargetFramework>
 
 		<PackageId>SpatialPdfParser</PackageId>
-		<Version>1.1.7</Version>
+		<Version>1.1.8</Version>
 		<Authors>Anthony Peiris</Authors>
 		<Company>Iris Systems, Canada</Company>
 		<Description>Method to extract all text areas to suppliment spatial locations

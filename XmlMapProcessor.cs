@@ -51,12 +51,8 @@ public class XmlMapProcessor {
 		// Work on a replica so original stays untouched
 		XDocument working = new XDocument(sourceDoc);
 		Report(10, "Processing XML tree", enmLevelReturns.Info);
-		await ProcessElementAsync(
-			working.Root!,
-			scriptGlobals,
-			pdfDoc,
-			progress
-		);
+		await ProcessElementAsync(working.Root!,scriptGlobals,pdfDoc,progress);
+		
 		Report(85, "Rendering extracted areas", enmLevelReturns.Info);
 		foreach (var area in extractedAreas) {
 			Render.DrawBorder(pdfDoc, area.Bounds);
@@ -137,11 +133,10 @@ public class XmlMapProcessor {
 
     private async Task ProcessElementAsync(XElement element, Dictionary<string, object> scriptGlobals, PdfDocument pdfDoc, IProgress<(int, string, enmLevelReturns)>? progress) {
 		scriptGlobals["__currentElement"] = element;
-		//
-		// ---------------------------------------------------------
-		// 1. PROCESS ATTRIBUTES
-		// ---------------------------------------------------------
-		//
+		
+
+
+
 		foreach (var attr in element.Attributes().ToList()) {
 			string raw = attr.Value;
 
@@ -150,10 +145,7 @@ public class XmlMapProcessor {
 			if (!raw.Contains("<%") || !raw.Contains("%>"))
 				continue;
 
-			string script = raw
-				.Replace("<%", "")
-				.Replace("%>", "")
-				.Trim();
+			string script = raw.Replace("<%", "").Replace("%>", "").Trim();
 
 			object? result = await ScriptRunner.RunAsync(script, scriptGlobals, pdfDoc);
 
@@ -178,46 +170,30 @@ public class XmlMapProcessor {
 		// ---------------------------------------------------------
 		//
 		foreach (var node in element.Nodes().ToList()) {
-			if (node is XText textNode) {
-				var result = await ProcessMixedContentAsyncReturnObject(
-					textNode.Value,
-					scriptGlobals,
-					pdfDoc);
+            switch (node)
+            {
+                case XText textNode:
+                    var result = await ProcessMixedContentAsyncReturnObject(textNode.Value, scriptGlobals, pdfDoc);
 
-				switch (result) {
-					case XElement xe:
-						textNode.ReplaceWith(xe);
-						return;
+                    switch (result)
+                    {
+                        case XElement xe:
+                            textNode.ReplaceWith(xe);
+                            break;
 
-					case ExtractedArea area:
-						textNode.ReplaceWith(new XText(area.Value ?? ""));
-						break;
+                        case ExtractedArea area:
+                            var content = area.Value ?? "";
+                            textNode.ReplaceWith(node is XCData ? new XCData(content) : new XText(content));
+                            break;
 
-					default:
-						textNode.ReplaceWith(new XText(result?.ToString() ?? ""));
-						break;
-				}
-			} else if (node is XCData cdataNode) {
-				var result = await ProcessMixedContentAsyncReturnObject(
-					cdataNode.Value,
-					scriptGlobals,
-					pdfDoc);
-
-				switch (result) {
-					case XElement xe:
-						cdataNode.ReplaceWith(xe);
-						return;
-
-					case ExtractedArea area:
-						cdataNode.ReplaceWith(new XCData(area.Value ?? ""));
-						break;
-
-					default:
-						cdataNode.ReplaceWith(new XCData(result?.ToString() ?? ""));
-						break;
-				}
-			}
-		}
+                        default:
+                            var stringContent = result?.ToString() ?? "";
+                            textNode.ReplaceWith(node is XCData ? new XCData(stringContent) : new XText(stringContent));
+                            break;
+                    }
+                    break;
+            }
+        }
 
 		//
 		// ---------------------------------------------------------
@@ -228,49 +204,49 @@ public class XmlMapProcessor {
 			await ProcessElementAsync(child, scriptGlobals, pdfDoc, progress);
 	}
 	private async Task<object?> ProcessMixedContentAsyncReturnObject(string input, Dictionary<string, object> globals, PdfDocument pdfDoc) {
-		if (string.IsNullOrEmpty(input))
-			return input;
 
-		input = input.Replace("&lt;%", "<%").Replace("%&gt;", "%>");
+        if (string.IsNullOrEmpty(input)) return input;
 
-		var parts = Regex.Split(
-			input,
-			@"(<%[\s\S]*?%>)",
-			RegexOptions.Singleline);
+        // This regex identifies a pair that DOES NOT contain another starting tag inside it.
+        // This is the "Innermost" tag pattern.
+        var innermostRegex = new Regex(@"<%(?<content>(?:(?!<%).)*?)%>", RegexOptions.Compiled | RegexOptions.Singleline);
 
-		var sb = new StringBuilder();
+        string result = input;
 
-		foreach (var part in parts) {
-			if (string.IsNullOrEmpty(part))
-				continue;
+        // Continue as long as there is at least one opening tag
+        while (result.Contains("<%"))
+        {
+            var matches = innermostRegex.Matches(result);
 
-			bool isScript = part.StartsWith("<%") && part.EndsWith("%>");
+            // If we have tags but no "innermost" (unlikely with valid syntax), break to avoid infinite loop
+            if (matches.Count == 0) break;
 
-			if (!isScript) {
-				sb.Append(part);
-				continue;
-			}
+            // Process matches from right to left to maintain string indices during replacement
+            foreach (Match match in matches.Cast<Match>().OrderByDescending(m => m.Index))
+            {
+                string codeSnippet = match.Groups["content"].Value;
 
-			var script = part.Substring(2, part.Length - 4).Trim();
+                try
+                {
+                    // Run the Roslyn script
+                    var evaluated = await ScriptRunner.RunAsync(codeSnippet, globals, pdfDoc);
+                    string replacement = evaluated?.ToString() ?? string.Empty;
 
-			var result = await ScriptRunner.RunAsync(script, globals, pdfDoc);
+                    // Replace the specific match coordinates
+                    result = result.Remove(match.Index, match.Length).Insert(match.Index, replacement);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, $"Error evaluating script snippet: {codeSnippet}");
+                    // Optionally replace with error text or leave the tag to indicate failure
+                    result = result.Remove(match.Index, match.Length).Insert(match.Index, "[Error]");
+                }
+            }
+        }
 
-			switch (result) {
-				case XElement xe:
-					return xe;
-
-				case ExtractedArea area:
-					sb.Append(area.Value ?? "");
-					break;
-
-				default:
-					sb.Append(result?.ToString() ?? "");
-					break;
-			}
-		}
-
-		return sb.ToString();
-	}
+        return result;
+    }
+	
 	public async Task<string[]> GetScriptHelpAsync(iText.Kernel.Pdf.PdfDocument pdfDoc) {
 		// Run a tiny script that just returns the Help property
 		var result = await ScriptRunner.RunAsync("Help", new Dictionary<string, object>(), pdfDoc);

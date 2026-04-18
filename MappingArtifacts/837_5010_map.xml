@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<pdfMap client="Jones Hospital" document="UB04-CMS-1450" rootName="I837"  pdfSource="InstitutionalClaim5010.txt.pdf">
+<pdfMap client="Jones Hospital" document="UB04-CMS-1450" rootName="I837"  pdfSource="UB04.pdf">
 	<Transaction ControlNumber="&lt;%ScrapePDF(x:394,scanBelowY:777,width:100,line2LineGap:10,true) %&gt;"/>
 	<ST>
 		<ST01>837</ST01>
 		<ST02>&lt;%ScrapePDF(x:394,scanBelowY:777,width:50,line2LineGap:10,true)%></ST02>
+        <ST03>005010X223</ST03>
 	</ST>
+        <BHT>
+           <BHT01>0019</BHT01>
+           <BHT02>00</BHT02>
+           <BHT03>&lt;%GetNextSequence("&lt;%XPath("//ST/ST03/text()")%>",padLength:10,padChar:'0')%></BHT03>
+        </BHT>
 	<I837>
 		<Loop Name="SUBMITTER NAME" LooId="1000A">
 			<NM1>

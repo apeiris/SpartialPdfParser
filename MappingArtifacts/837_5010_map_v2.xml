@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<pdfMap client="Jones Hospital" document="UB04-CMS-1450" rootName="I837"  pdfSource="InstitutionalClaim5010.txt.pdf">
+	<Transaction ControlNumber="&lt;%ScrapePDF(x:394,scanBelowY:777,width:100,line2LineGap:10,true) %&gt;"/>
+	<ST>
+		<ST01>837</ST01>
+		<ST02>&lt;%ScrapePDF(x:394,scanBelowY:777,width:50,line2LineGap:10,true)%></ST02>
+	</ST>
+	<I837>
+		<Loop Name="SUBMITTER NAME" LooId="1000A">
+			<NM1>
+				<!-- 41 = Submitter -->
+				<NM101>41</NM101>
+				<NM102>2</NM102>
+				<NM103>&lt;%ScrapePDF(x:16,scanBelowY:777,width:88,line2LineGap:10,true)%></NM103>
+				<NM104/>
+				<NM105/>
+				<NM106/>
+				<NM107/>
+				<NM108>
+					46 <!-- < ETIN  -->
+				</NM108>
+				<NM109>
+					12342323<!--PARTNERID-->
+				</NM109>
+			</NM1>
+			<PER>
+				<PER01>IC</PER01>
+				<!-- IC = Information Contact -->
+				<PER02>&lt;% ScrapePDF(x:388,scanBelowY:81,width:50,line2LineGap:10,ommitFencing:true,trimChars:new char[]{'\r','\n'})%> &lt;%ScrapePDF(x:520,scanBelowY:81,width:50,line2LineGap:10,false) %></PER02>
+				<PER03>TE</PER03>
+				<PER04>&lt;%ScrapePDF(x:16,scanBelowY:741,width:73,line2LineGap:10,true) %></PER04>
+			</PER>
+		</Loop>
+		<Loop Name="Receiver Name" LoopId="1000B">
+			<NM1>
+				<NM101>
+					40<!--Receiver-->
+				</NM101>
+				<NM102>
+					2<!-- Non person , electronic -->
+				</NM102>
+				<NM103>MEDICARE</NM103>
+				<NM104/>
+				<NM105/>
+				<NM106/>
+				<NM107/>
+				<NM108>
+					46<!--Eletronic Transmitt Identification Number (EDTIN)-->
+				</NM108>
+				<NM109>001231213</NM109>
+			</NM1>
+		</Loop>
+		<HierarchicalLoop Name="Billing Provider Hirearchical level" LoopId="2000A" ParentId="" Id="1">
+			<HL>
+				<HL01>
+					1<!--Hierarchical Id-->
+				</HL01>
+				<HL02/>
+				<HL03>
+					20<!--Info. Source-->
+				</HL03>
+				<HL04>
+					1<!--Additional Subordinate HL Data Segment in This Hierarchical Structure.-->
+				</HL04>
+			</HL>
+			<PRV>
+				<!--Provider Code-->
+				<PRV01>
+					BI<!-- Billing -->
+				</PRV01>
+				<PRV02>
+					PXC <!--Health Care Provider Taxonomy code-->
+				</PRV02>
+				<PRV03>&lt;%ScrapePDF(x:214,scanBelowY:69,width:70,line2LineGap:10,false)%></PRV03>
+			</PRV>
+			<Loop Name="BILLING PROVIDER" LoopId="2010AA">
+				<NM1>
+					<NM101>
+						85<!--BILLING PROVIDER -->
+					</NM101>
+					<NM102>
+						2<!--NONE PERSON ENTRY-->
+					</NM102>
+					<NM103>&lt;%ScrapePDF(x:16,scanBelowY:777,width:88,line2LineGap:10,ommitFencing:true)%></NM103>
+					<NM104/>
+					<NM105/>
+					<NM106/>
+					<NM107/>
+					<NM108>
+						XX<!--Centers for Medicare and Medicaid Services National Provider Identifier -->
+					</NM108>
+					<NM109>&lt;%ScrapePDF(x:514,scanBelowY:297,width:88,line2LineGap:10,true)%></NM109>
+				</NM1>
+				<N3>
+					<!--Addresss information-->
+					<N301>&lt;%ScrapePDF(x:16,scanBelowY:765,width:150,line2LineGap:10,true)%></N301>
+				</N3>
+				<N4>
+					<!--CITY NAME-->
+					<N401>&lt;%ScrapePDF(x:016,scanBelowY:753,width:76,line2LineGap:10,ommitFencing:true,trimChars:new char[]{',','\t','\r','\n'})%></N401>
+					<N402>&lt;%ScrapePDF(x:092,scanBelowY:753,width:16,line2LineGap:10,ommitFencing:true,trimChars:new char[]{',','\t','\r','\n'})%></N402>
+					<N403>&lt;%ScrapePDF(x:108,scanBelowY:753,width:16,line2LineGap:10,ommitFencing:true,trimChars:new char[]{',','\t','\r','\n'})%></N403>
+				</N4>
+                <REF>
+                    <!--Reference Id-->
+                    <REF01>EI</REF01>    
+                    <REF02>&lt;%ScrapePDF(x:376,scanBelowY:741,width:60,line2LineGap:10,ommitFencing:true)%></REF02>
+                </REF>
+			</Loop>
+            <HierarchicalLoop Name="Subsricber Hierarchical Level" LoopId="2000B">
+                <HL><!--Hierarchical Id -->
+                    <HL01>2</HL01>
+                    <!-- Paretn id -->
+                    <HL02>1</HL02>
+                    <!--H level code-->
+                    <HL03>22</HL03>
+                    <!--NO MORE SUBORDINATE HL SEGMENTSS-->
+                    <HL04>0</HL04>
+                </HL>
+                <SBR><!--Payer responsibility sequence code-->
+                    <SBR01>P</SBR01>
+                    <SBR02>18<!-- Self--></SBR02>
+                    <SBR03/>
+                    <SBR04/>
+                    <SBR05/>
+                    <SBR06/>
+                    <SBR07/>
+                    <SBR08/>
+                    <SBR09>MB<!--MEDICARE B--></SBR09>
+                </SBR>
+                <Loop Name="Subsricber name" LoopId="2010BA">
+                    <NM1>
+                        <NM101>IL<!--insured or Subscriber--></NM101>
+                        <NM102>1<!-- PERSON--></NM102>
+                        <!--Name last or the organization name -->
+                        <NM103>&lt;%ScrapePDF(x:16,scanBelowY:718,width:16,line2LineGap:10,ommitFencing:true,trimChars:new char[]{',','\t','\r','\n'})%></NM103>
+                        <NM104>&lt;%ScrapePDF(x:52,scanBelowY:718,width:30,line2LineGap:10,ommitFencing:true,trimChars:new char[]{',','\t','\r','\n'})%></NM104>
+                        <!-- Middle initial -->
+                        <NM105>&lt;%ScrapePDF(x:82,scanBelowY:718,width:10,line2LineGap:10,ommitFencing:true,trimChars:new char[]{'.','\t','\r','\n'})%></NM105>
+                        <NM106/>
+                        <NM107/>
+                        <NM108>MI</NM108>
+                        <NM109>&lt;%ScrapePDF(x:94,scanBelowY:729,width:65,line2LineGap:10,ommitFencing:true)%></NM109>
+                    </NM1>
+                    <N3>
+                        <N301>&lt;%ScrapePDF(x:16,scanBelowY:633,width:80,line2LineGap:10,ommitFencing:true)%></N301>
+                    </N3>
+                    <N4>
+                        <N401>&lt;%ScrapePDF(x:16,scanBelowY:621,width:80,line2LineGap:10,ommitFencing:true,trimChars:new char[]{',','\t','\r','\n'})%></N401>
+                        <N402>&lt;%ScrapePDF(x:95,scanBelowY:621,width:10,line2LineGap:10,ommitFencing:true,trimChars:new char[]{',','\t','\r','\n'})%></N402>
+                        <N403>&lt;%ScrapePDF(x:112,scanBelowY:621,width:35,line2LineGap:10,ommitFencing:true)%></N403>
+                    </N4>    
+                    <DMG><!--D8=CCYYMMDD -->
+                        <DMG01>D8</DMG01>
+                        <DMG02></DMG02>
+                    </DMG>
+                </Loop>
+                <test>
+                    <t1>&lt;%ScrapePDF(x:16,scanBelowY:574,width:588,line2LineGap:15,ommitFencing:false)%></t1>
+                </test>
+            </HierarchicalLoop>
+		</HierarchicalLoop>
+	</I837>
+</pdfMap>
