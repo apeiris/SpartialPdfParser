@@ -304,6 +304,19 @@ public sealed class Globals
     }
 
 
+    public string GetDateTime(string format = "yyyy-MM-dd HH:mm:ss")
+    {
+        try
+        {
+            return DateTime.Now.ToString(format);
+        }
+        catch (FormatException ex)
+        {
+            Log.Error($"Invalid date format specifier: {format}. Error: {ex.Message}");
+            return DateTime.Now.ToString(); // Fallback to default system format
+        }
+    }
+
     // ---------- TEST ----------
     public int Test() => 1;
 }

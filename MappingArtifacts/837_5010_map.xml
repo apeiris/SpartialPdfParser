@@ -1,62 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<pdfMap client="Jones Hospital" document="UB04-CMS-1450" rootName="I837"  pdfSource="UB04.pdf">
-	<Transaction ControlNumber="&lt;%ScrapePDF(x:394,scanBelowY:777,width:100,line2LineGap:10,true) %&gt;"/>
-	<ST>
-		<ST01>837</ST01>
-		<ST02>&lt;%ScrapePDF(x:394,scanBelowY:777,width:50,line2LineGap:10,true)%></ST02>
-        <ST03>005010X223</ST03>
-	</ST>
-        <BHT>
-           <BHT01>0019</BHT01>
-           <BHT02>00</BHT02>
-           <BHT03>&lt;%GetNextSequence("&lt;%XPath("//ST/ST03/text()")%>",padLength:10,padChar:'0')%></BHT03>
-        </BHT>
-	<I837>
-		<Loop Name="SUBMITTER NAME" LooId="1000A">
-			<NM1>
-				<!-- 41 = Submitter -->
-				<NM101>41</NM101>
-				<NM102>2</NM102>
-				<NM103>&lt;%ScrapePDF(x:16,scanBelowY:777,width:88,line2LineGap:10,true)%></NM103>
-				<NM104/>
-				<NM105/>
-				<NM106/>
-				<NM107/>
-				<NM108>
-					46 <!-- < ETIN  -->
-				</NM108>
-				<NM109>
-					12342323<!--PARTNERID-->
-				</NM109>
-			</NM1>
-			<PER>
-				<PER01>IC</PER01>
-				<!-- IC = Information Contact -->
-				<PER02>&lt;% ScrapePDF(x:388,scanBelowY:81,width:50,line2LineGap:10,ommitFencing:true,trimChars:new char[]{'\r','\n'})%> &lt;%ScrapePDF(x:520,scanBelowY:81,width:50,line2LineGap:10,false) %></PER02>
-				<PER03>TE</PER03>
-				<PER04>&lt;%ScrapePDF(x:16,scanBelowY:741,width:73,line2LineGap:10,true) %></PER04>
-			</PER>
-		</Loop>
-		<Loop Name="Receiver Name" LoopId="1000B">
-			<NM1>
-				<NM101>
-					40<!--Receiver-->
-				</NM101>
-				<NM102>
-					2<!-- Non person , electronic -->
-				</NM102>
-				<NM103>MEDICARE</NM103>
-				<NM104/>
-				<NM105/>
-				<NM106/>
-				<NM107/>
-				<NM108>
-					46<!--Eletronic Transmitt Identification Number (EDTIN)-->
-				</NM108>
-				<NM109>001231213</NM109>
-			</NM1>
-		</Loop>
-		<HierarchicalLoop Name="Billing Provider Hirearchical level" LoopId="2000A" ParentId="" Id="1">
+<!--     1         2         3         4         5         6         7         8         9         1         1         2         3         4         5         6         7          -->
+<!--56789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890 -->
+<pdfMap client="Jones Hospital" sourceDocument="UB04-CMS-1450" pdfSource="UB04.pdf">
+    <TransactionSet ID="837" ControlNumber="&lt;%ScrapePDF(x:394,scanBelowY:777,width:100,line2LineGap:10,ommitFencing:false) %&gt;" ImplementationGuide="005010X223">
+        <BHT BHT01="0019" BHT02= "00" BHT03="&lt;%GetNextSequence(&lt;%XPath(&quot;//TransactionSet/@ImplementationGuide&quot;)%>,padLength:10,padChar:'*')%>" BHT04="&lt;%GetDateTime(format:&quot;yyyyMMdd&quot;)%>" BHT05="&lt;%GetDateTime(format:&quot;HHmm&quot;)%>" BHT06="CH" /> 
+		<Loop1000A>
+            <NM1 NM101="41" NM102="2" NM103="&lt;%ScrapePDF(x:16,scanBelowY:777,width:88,line2LineGap:10,true)%>" NM108="46" NM109="&lt;%ScrapePDF(x:16,scanBelowY:741,width:73,line2LineGap:10,true) %>" />
+            <PER PER01="IC" PER02 ="&lt;%ScrapePDF(x:388,scanBelowY:81,width:50,line2LineGap:10,ommitFencing:true,trimChars:new char[]{'\r','\n'});%> &lt;%ScrapePDF(x:520,scanBelowY:81,width:50,line2LineGap:10,false) %>" PER03="TE" PER04="&lt;%ScrapePDF(x:16,scanBelowY:741,width:73,line2LineGap:10,true) %>"/> 
+ 	    </Loop1000A>
+        <Loop1000B>
+			<NM1 NM101="40" NM102="2" NM103="MEDICARE" NM108="46" NM109="001231213"/>
+		</Loop1000B>
+        <Loop2000A>
 			<HL>
 				<HL01>
 					1<!--Hierarchical Id-->
@@ -79,7 +34,8 @@
 				</PRV02>
 				<PRV03>&lt;%ScrapePDF(x:214,scanBelowY:69,width:70,line2LineGap:10,false)%></PRV03>
 			</PRV>
-			<Loop Name="BILLING PROVIDER" LoopId="2010AA">
+            </Loop2000A>
+	<Loop Name="BILLING PROVIDER" LoopId="2010AA">
 				<NM1>
 					<NM101>
 						85<!--BILLING PROVIDER -->
@@ -165,6 +121,7 @@
                     <t1>&lt;%ScrapePDF(x:16,scanBelowY:574,width:588,line2LineGap:15,ommitFencing:false)%></t1>
                 </test>
             </HierarchicalLoop>
-		</HierarchicalLoop>
-	</I837>
+	
+       
+	</TransactionSet>
 </pdfMap>

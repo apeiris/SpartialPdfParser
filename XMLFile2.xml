@@ -1,0 +1,1441 @@
+﻿<?xml version="1.0"?>
+<Interchange sub-element-separator=":" element-separator="*" segment-terminator="~">
+	<ISA>
+		<!--Author Information Qualifier-->
+		<ISA01>
+			00<!--No Authorization Information Present-->
+		</ISA01>
+		<!--Author Information-->
+		<ISA02> </ISA02>
+		<!--Security Information Qualifer-->
+		<ISA03>
+			01<!--Password-->
+		</ISA03>
+		<!--Security Information-->
+		<ISA04>SECRET </ISA04>
+		<!--Interchange ID Qualifier-->
+		<ISA05>
+			ZZ<!--Mutually Defined-->
+		</ISA05>
+		<!--Interchange Sender ID-->
+		<ISA06>SUBMITTERS.ID </ISA06>
+		<!--Interchange ID Qualifier-->
+		<ISA07>
+			ZZ<!--Mutually Defined-->
+		</ISA07>
+		<!--Interchange Receiver ID-->
+		<ISA08>RECEIVERS.ID </ISA08>
+		<!--Interchange Date-->
+		<ISA09>030101</ISA09>
+		<!--Interchange Time-->
+		<ISA10>1253</ISA10>
+		<!--Inter Control Standards Identifier-->
+		<ISA11>^</ISA11>
+		<!--Inter Control Version Number-->
+		<ISA12>00501</ISA12>
+		<!--Inter Control Number-->
+		<ISA13>000000905</ISA13>
+		<!--Acknowlegment Requested-->
+		<ISA14>
+			1<!--Interchange Acknowledgment Requested-->
+		</ISA14>
+		<!--Usage Indicator-->
+		<ISA15>
+			T<!--Test Data-->
+		</ISA15>
+		<!--Component Element Separator-->
+		<ISA16>
+			<ISA1601/>
+			<ISA1602/>
+		</ISA16>
+	</ISA>
+	<FunctionGroup>
+		<GS>
+			<!--Functional Identifier Code-->
+			<GS01>
+				HC<!--Health Care Claim (837)-->
+			</GS01>
+			<!--Application Sender's Code-->
+			<GS02>SENDER CODE</GS02>
+			<!--Application Receiver's Code-->
+			<GS03>RECEIVER CODE</GS03>
+			<!--Date-->
+			<GS04>19991231</GS04>
+			<!--Time-->
+			<GS05>0802</GS05>
+			<!--Group Control Number-->
+			<GS06>1</GS06>
+			<!--Responsible Agency Code-->
+			<GS07>
+				X	<!--Accredited Standards Committee X12-->
+			</GS07>
+			<!--Version / Release / Industry Identifier Code-->
+			<GS08>005010X222</GS08>
+		</GS>
+		<Transaction ControlNumber="987654">
+			<ST>
+				<!--Transaction Set Identifier Code-->
+				<ST01>
+					837<!--Health Care Claim-->
+				</ST01>
+				<!--Transaction Set Control Number-->
+				<ST02>987654</ST02>
+				<!--Implementation Convention Reference-->
+				<ST03>005010X223</ST03>
+			</ST>
+			<BHT>
+				<!--Hierarchical Structure Code-->
+				<BHT01>
+					0019	<!--Information Source, Subscriber, Dependent-->
+				</BHT01>
+				<!--Transaction Set Purpose Code-->
+				<BHT02>
+					00<!--Original-->
+				</BHT02>
+				<!--Reference Identification-->
+				<BHT03>0123</BHT03>
+				<!--Date-->
+				<BHT04>19960918</BHT04>
+				<!--Time-->
+				<BHT05>0932</BHT05>
+				<!--Transaction Type Code-->
+				<BHT06>
+					CH<!--Chargeable-->
+				</BHT06>
+			</BHT>
+			<Loop Name="SUBMITTER NAME" LoopId="1000A">
+				<NM1>
+					<!--Entity Identifier Code-->
+					<NM101>
+						41<!--Submitter-->
+					</NM101>
+					<!--Entity Type Qualifier-->
+					<NM102>
+						2<!--Non-Person Entity-->
+					</NM102>
+					<!--Name Last or Organization Name-->
+					<NM103>JONES HOSPITAL</NM103>
+					<NM104/>
+					<NM105/>
+					<NM106/>
+					<NM107/>
+					<!--Identification Code Qualifier-->
+					<NM108>
+						46<!--Electronic Transmitter Identification Number (ETIN)-->
+					</NM108>
+					<!--Identification Code-->
+					<NM109>12345</NM109>
+				</NM1>
+				<PER>
+					<!--Contact Function Code-->
+					<PER01>
+						IC<!--Information Contact-->
+					</PER01>
+					<!--Name-->
+					<PER02>JANE DOE</PER02>
+					<!--Communication Number Qualifier-->
+					<PER03>
+						TE<!--Telephone-->
+					</PER03>
+					<!--Communication Number-->
+					<PER04>9005555555</PER04>
+				</PER>
+			</Loop>
+			<Loop Name="RECEIVER NAME" LoopId="1000B">
+				<NM1>
+					<!--Entity Identifier Code-->
+					<NM101>
+						40<!--Receiver-->
+					</NM101>
+					<!--Entity Type Qualifier-->
+					<NM102>
+						2<!--Non-Person Entity-->
+					</NM102>
+					<!--Name Last or Organization Name-->
+					<NM103>MEDICARE</NM103>
+					<NM104/>
+					<NM105/>
+					<NM106/>
+					<NM107/>
+					<!--Identification Code Qualifier-->
+					<NM108>
+						46<!--Electronic Transmitter Identification Number (ETIN)-->
+					</NM108>
+					<!--Identification Code-->
+					<NM109>00120</NM109>
+				</NM1>
+			</Loop>
+			<HierarchicalLoop LoopId="2000A" ParentId="" Id="1" LoopName="BILLING PROVIDER HIERARCHICAL LEVEL">
+				<HL>
+					<!--Hierarchical ID Number-->
+					<HL01>1</HL01>
+					<HL02/>
+					<!--Hierarchical Level Code-->
+					<HL03>
+						20<!--Information Source-->
+					</HL03>
+					<!--Hierarchical Child Code-->
+					<HL04>
+						1<!--Additional Subordinate HL Data Segment in This Hierarchical Structure.-->
+					</HL04>
+				</HL>
+				<PRV>
+					<!--Provider Code-->
+					<PRV01>
+						BI<!--Billing-->
+					</PRV01>
+					<!--Reference Identification Qualifier-->
+					<PRV02>
+						PXC<!--Health Care Provider Taxonomy Code-->
+					</PRV02>
+					<!--Reference Identification-->
+					<PRV03>203BA0200N</PRV03>
+				</PRV>
+				<Loop Name="BILLING PROVIDER NAME" LoopId="2010AA">
+					<NM1>
+						<!--Entity Identifier Code-->
+						<NM101>
+							85<!--Billing Provider-->
+						</NM101>
+						<!--Entity Type Qualifier-->
+						<NM102>
+							2<!--Non-Person Entity-->
+						</NM102>
+
+						<!--Name Last or Organization Name-->
+						<NM103>JONES HOSPITAL</NM103>
+						<NM104/>
+						<NM105/>
+						<NM106/>
+						<NM107/>
+						<!--Identification Code Qualifier-->
+						<NM108>
+							XX<!--Centers for Medicare and Medicaid Services National Provider Identifier-->
+						</NM108>
+						</NM108>
+						<!--Identification Code-->
+						<NM109>9876540809</NM109>
+					</NM1>
+					<N3>
+						<!--Address Information-->
+						<N301>225 MAIN STREET BARKLEY BUILDING</N301>
+					</N3>
+					<N4>
+						<!--City Name-->
+						<N401>CENTERVILLE</N401>
+						<!--State or Province Code-->
+						<N402>PA</N402>
+						<!--Postal Code-->
+						<N403>17111</N403>
+					</N4>
+					<REF>
+						<!--Reference Identification Qualifier-->
+						<REF01>
+							EI<!--Employer's Identification Number-->
+						</REF01>
+						<!--Reference Identification-->
+						<REF02>567891234</REF02>
+					</REF>
+				</Loop>
+				<HierarchicalLoop LoopId="2000B" ParentId="1" Id="2" LoopName="SUBSCRIBER HIERARCHICAL LEVEL">
+					<HL>
+						<!--Hierarchical ID Number-->
+						<HL01>2</HL01>
+						<!--Hierarchical Parent ID Number-->
+						<HL02>1</HL02>
+						<!--Hierarchical Level Code-->
+						<HL03>
+							22
+							<!--Subscriber-->
+						</HL03>
+						<!--Hierarchical Child Code-->
+						<HL04>
+							0
+							<!--No Subordinate HL Segment in This Hierarchical Structure.-->
+						</HL04>
+					</HL>
+					<SBR>
+						<!--Payer Responsibility Sequence Number Code-->
+						<SBR01>
+							P
+							<!--Primary-->
+						</SBR01>
+						<!--Individual Relationship Code-->
+						<SBR02>
+							18
+							<!--Self-->
+						</SBR02>
+						<SBR03/>
+						<SBR04/>
+						<SBR05/>
+						<SBR06/>
+						<SBR07/>
+						<SBR08/>
+						<!--Claim Filing Indicator Code-->
+						<SBR09>
+							MB
+							<!--Medicare Part B-->
+						</SBR09>
+					</SBR>
+					<Loop Name="SUBSCRIBER NAME" LoopId="2010BA">
+						<NM1>
+							<!--Entity Identifier Code-->
+							<NM101>
+								IL
+								<!--Insured or Subscriber-->
+							</NM101>
+							<!--Entity Type Qualifier-->
+							<NM102>
+								1
+								<!--Person-->
+							</NM102>
+							<!--Name Last or Organization Name-->
+							<NM103>DOE</NM103>
+							<!--Name First-->
+							<NM104>JOHN</NM104>
+							<!--Name Middle-->
+							<NM105>T</NM105>
+							<NM106/>
+							<NM107/>
+							<!--Identification Code Qualifier-->
+							<NM108>
+								MI
+								<!--Member Identification Number-->
+							</NM108>
+							<!--Identification Code-->
+							<NM109>030005074A</NM109>
+						</NM1>
+						<N3>
+							<!--Address Information-->
+							<N301>125 CITY AVENUE</N301>
+						</N3>
+						<N4>
+							<!--City Name-->
+							<N401>CENTERVILLE</N401>
+							<!--State or Province Code-->
+							<N402>PA</N402>
+							<!--Postal Code-->
+							<N403>17111</N403>
+						</N4>
+						<DMG>
+							<!--Date Time Period Format Qualifier-->
+							<DMG01>
+								D8
+								<!--Date Expressed in Format CCYYMMDD-->
+							</DMG01>
+							<!--Date Time Period-->
+							<DMG02>19261111</DMG02>
+							<!--Gender Code-->
+							<DMG03>
+								M
+								<!--Male-->
+							</DMG03>
+						</DMG>
+					</Loop>
+					<Loop Name="PAYER NAME" LoopId="2010BB">
+						<NM1>
+							<!--Entity Identifier Code-->
+							<NM101>
+								PR
+								<!--Payer-->
+							</NM101>
+							<!--Entity Type Qualifier-->
+							<NM102>
+								2
+								<!--Non-Person Entity-->
+							</NM102>
+							<!--Name Last or Organization Name-->
+							<NM103>MEDICARE B</NM103>
+							<NM104/>
+							<NM105/>
+							<NM106/>
+							<NM107/>
+							<!--Identification Code Qualifier-->
+							<NM108>
+								PI
+								<!--Payor Identification-->
+							</NM108>
+							<!--Identification Code-->
+							<NM109>00435</NM109>
+						</NM1>
+						<REF>
+							<!--Reference Identification Qualifier-->
+							<REF01>
+								G2
+								<!--Provider Commercial Number-->
+							</REF01>
+							<!--Reference Identification-->
+							<REF02>330127</REF02>
+						</REF>
+					</Loop>
+					<Loop Name="CLAIM INFORMATION" LoopId="2300">
+						<CLM>
+							<!--Claim Submitter's Identifier-->
+							<CLM01>756048Q</CLM01>
+							<!--Monetary Amount-->
+							<CLM02>89.93</CLM02>
+							<CLM03/>
+							<CLM04/>
+							<!--Health Care Service Location Information-->
+							<CLM05>
+								<CLM0501>14</CLM0501>
+								<CLM0502>A</CLM0502>
+								<CLM0503>1</CLM0503>
+							</CLM05>
+							<!--Yes/No Condition or Response Code-->
+							<CLM06>
+								Y
+								<!--Yes-->
+							</CLM06>
+							<!--Provider Accept Assignment Code-->
+							<CLM07>
+								A
+								<!--Assigned-->
+							</CLM07>
+							<!--Yes/No Condition or Response Code-->
+							<CLM08>
+								Y
+								<!--Yes-->
+							</CLM08>
+							<!--Release of Information Code-->
+							<CLM09>
+								Y
+								<!--Yes, Provider has a Signed Statement Permitting Release of Medical Billing Data Related to a Claim-->
+							</CLM09>
+						</CLM>
+						<PWK>
+							<!--Report Type Code-->
+							<PWK01>
+								OZ
+								<!--Support Data for Claim-->
+							</PWK01>
+							<!--Report Transmission Code-->
+							<PWK02>BM<!--By Mail--></PWK02>
+							<PWK03/>
+							<PWK04/>
+							<!--Identification Code Qualifier-->
+							<PWK05>
+								AC
+								<!--Attachment Control Number-->
+							</PWK05>
+							<!--Identification Code-->
+							<PWK06>DMN0012</PWK06>
+						</PWK>
+						<REF>
+							<!--Reference Identification Qualifier-->
+							<REF01>
+								EA
+								<!--Medical Record Identification Number-->
+							</REF01>
+							<!--Reference Identification-->
+							<REF02>TEST MEDICAL RECORD NUMBER</REF02>
+						</REF>
+						<REF>
+							<!--Reference Identification Qualifier-->
+							<REF01>
+								D9
+								<!--Claim Number-->
+							</REF01>
+							<!--Reference Identification-->
+							<REF02>DLN12345</REF02>
+						</REF>
+						<DTP>
+							<!--Date/Time Qualifier-->
+							<DTP01>
+								434
+								<!--Statement-->
+							</DTP01>
+							<!--Date Time Period Format Qualifier-->
+							<DTP02>
+								D8
+								<!--Date Expressed in Format CCYYMMDD-->
+							</DTP02>
+							<!--Date Time Period-->
+							<DTP03>19960911</DTP03>
+						</DTP>
+						<DTP>
+							<!--Date/Time Qualifier-->
+							<DTP01>
+								435
+								<!--Admission-->
+							</DTP01>
+							<!--Date Time Period Format Qualifier-->
+							<DTP02>
+								DT
+								<!--Date and Time Expressed in Format CCYYMMDDHHMM-->
+							</DTP02>
+							<!--Date Time Period-->
+							<DTP03>199609111402</DTP03>
+						</DTP>
+						<DTP>
+							<!--Date/Time Qualifier-->
+							<DTP01>
+								096
+								<!--Discharge-->
+							</DTP01>
+							<!--Date Time Period Format Qualifier-->
+							<DTP02>
+								TM
+								<!--Time Expressed in Format HHMM-->
+							</DTP02>
+							<!--Date Time Period-->
+							<DTP03>1134</DTP03>
+						</DTP>
+						<CL1>
+							<!--Admission Type Code-->
+							<CL101>3</CL101>
+							<CL102/>
+							<!--Patient Status Code-->
+							<CL103>01</CL103>
+						</CL1>
+						<HI>
+							<!--Health Care Code Information-->
+							<HI01>
+								<HI0101>DR</HI0101>
+								<HI0102>123</HI0102>
+							</HI01>
+						</HI>
+						<HI>
+							<!--Health Care Code Information-->
+							<HI01>
+								<HI0101>BK</HI0101>
+								<HI0102>3669</HI0102>
+							</HI01>
+						</HI>
+						<HI>
+							<!--Health Care Code Information-->
+							<HI01>
+								<HI0101>BF</HI0101>
+								<HI0102>4019</HI0102>
+							</HI01>
+							<!--Health Care Code Information-->
+							<HI02>
+								<HI0201>BF</HI0201>
+								<HI0202>79431</HI0202>
+							</HI02>
+						</HI>
+						<HI>
+							<!--Health Care Code Information-->
+							<HI01>
+								<HI0101>BI</HI0101>
+								<HI0102>A1</HI0102>
+								<HI0103>RD8</HI0103>
+								<HI0104>19261111-19271231</HI0104>
+							</HI01>
+							<!--Health Care Code Information-->
+							<HI02>
+								<HI0201>BI</HI0201>
+								<HI0202>A1</HI0202>
+								<HI0203>RD8</HI0203>
+								<HI0204>19261111-19271231</HI0204>
+							</HI02>
+							<!--Health Care Code Information-->
+							<HI03>
+								<HI0301>BI</HI0301>
+								<HI0302>A1</HI0302>
+								<HI0303>RD8</HI0303>
+								<HI0304>19261111-19271231</HI0304>
+							</HI03>
+							<!--Health Care Code Information-->
+							<HI04>
+								<HI0401>BI</HI0401>
+								<HI0402>A1</HI0402>
+								<HI0403>RD8</HI0403>
+								<HI0404>19261111-19271231</HI0404>
+							</HI04>
+						</HI>
+						<HI>
+							<!--Health Care Code Information-->
+							<HI01>
+								<HI0101>BH</HI0101>
+								<HI0102>A1</HI0102>
+								<HI0103>D8</HI0103>
+								<HI0104>19261111</HI0104>
+							</HI01>
+							<!--Health Care Code Information-->
+							<HI02>
+								<HI0201>BH</HI0201>
+								<HI0202>A2</HI0202>
+								<HI0203>D8</HI0203>
+								<HI0204>19911101</HI0204>
+							</HI02>
+							<!--Health Care Code Information-->
+							<HI03>
+								<HI0301>BH</HI0301>
+								<HI0302>B1</HI0302>
+								<HI0303>D8</HI0303>
+								<HI0304>19261111</HI0304>
+							</HI03>
+							<!--Health Care Code Information-->
+							<HI04>
+								<HI0401>BH</HI0401>
+								<HI0402>B2</HI0402>
+								<HI0403>D8</HI0403>
+								<HI0404>19870101</HI0404>
+							</HI04>
+							<!--Health Care Code Information-->
+							<HI05>
+								<HI0501>BH</HI0501>
+								<HI0502>C1</HI0502>
+								<HI0503>D8</HI0503>
+								<HI0504>19261111</HI0504>
+							</HI05>
+							<!--Health Care Code Information-->
+							<HI06>
+								<HI0601>BH</HI0601>
+								<HI0602>C2</HI0602>
+								<HI0603>D8</HI0603>
+								<HI0604>19911101</HI0604>
+							</HI06>
+							<!--Health Care Code Information-->
+							<HI07>
+								<HI0701>BH</HI0701>
+								<HI0702>D1</HI0702>
+								<HI0703>D8</HI0703>
+								<HI0704>19261111</HI0704>
+							</HI07>
+							<!--Health Care Code Information-->
+							<HI08>
+								<HI0801>BH</HI0801>
+								<HI0802>D2</HI0802>
+								<HI0803>D8</HI0803>
+								<HI0804>19870101</HI0804>
+							</HI08>
+						</HI>
+						<HI>
+							<!--Health Care Code Information-->
+							<HI01>
+								<HI0101>BE</HI0101>
+								<HI0102>A2</HI0102>
+								<HI0103/>
+								<HI0104/>
+								<HI0105>15.31</HI0105>
+							</HI01>
+							<!--Health Care Code Information-->
+							<HI02>
+								<HI0201>BE</HI0201>
+								<HI0202>B2</HI0202>
+								<HI0203/>
+								<HI0204/>
+								<HI0205>16.31</HI0205>
+							</HI02>
+							<!--Health Care Code Information-->
+							<HI03>
+								<HI0301>BE</HI0301>
+								<HI0302>C2</HI0302>
+								<HI0303/>
+								<HI0304/>
+								<HI0305>17.31</HI0305>
+							</HI03>
+							<!--Health Care Code Information-->
+							<HI04>
+								<HI0401>BE</HI0401>
+								<HI0402>D2</HI0402>
+								<HI0403/>
+								<HI0404/>
+								<HI0405>18.31</HI0405>
+							</HI04>
+							<!--Health Care Code Information-->
+							<HI05>
+								<HI0501>BE</HI0501>
+								<HI0502>E2</HI0502>
+								<HI0503/>
+								<HI0504/>
+								<HI0505>19.31</HI0505>
+							</HI05>
+							<!--Health Care Code Information-->
+							<HI06>
+								<HI0601>BE</HI0601>
+								<HI0602>F2</HI0602>
+								<HI0603/>
+								<HI0604/>
+								<HI0605>20.31</HI0605>
+							</HI06>
+							<!--Health Care Code Information-->
+							<HI07>
+								<HI0701>BE</HI0701>
+								<HI0702>G2</HI0702>
+								<HI0703/>
+								<HI0704/>
+								<HI0705>21.31</HI0705>
+							</HI07>
+							<!--Health Care Code Information-->
+							<HI08>
+								<HI0801>BE</HI0801>
+								<HI0802>H2</HI0802>
+								<HI0803/>
+								<HI0804/>
+								<HI0805>22.31</HI0805>
+							</HI08>
+							<!--Health Care Code Information-->
+							<HI09>
+								<HI0901>BE</HI0901>
+								<HI0902>I2</HI0902>
+								<HI0903/>
+								<HI0904/>
+								<HI0905>23.31</HI0905>
+							</HI09>
+							<!--Health Care Code Information-->
+							<HI10>
+								<HI1001>BE</HI1001>
+								<HI1002>J2</HI1002>
+								<HI1003/>
+								<HI1004/>
+								<HI1005>24.31</HI1005>
+							</HI10>
+							<!--Health Care Code Information-->
+							<HI11>
+								<HI1101>BE</HI1101>
+								<HI1102>K2</HI1102>
+								<HI1103/>
+								<HI1104/>
+								<HI1105>25.31</HI1105>
+							</HI11>
+							<!--Health Care Code Information-->
+							<HI12>
+								<HI1201>BE</HI1201>
+								<HI1202>L2</HI1202>
+								<HI1203/>
+								<HI1204/>
+								<HI1205>26.31</HI1205>
+							</HI12>
+						</HI>
+						<HI>
+							<!--Health Care Code Information-->
+							<HI01>
+								<HI0101>BE</HI0101>
+								<HI0102>M2</HI0102>
+								<HI0103/>
+								<HI0104/>
+								<HI0105>27.31</HI0105>
+							</HI01>
+							<!--Health Care Code Information-->
+							<HI02>
+								<HI0201>BE</HI0201>
+								<HI0202>N2</HI0202>
+								<HI0203/>
+								<HI0204/>
+								<HI0205>28.31</HI0205>
+							</HI02>
+						</HI>
+						<HI>
+							<!--Health Care Code Information-->
+							<HI01>
+								<HI0101>BG</HI0101>
+								<HI0102>01</HI0102>
+							</HI01>
+							<!--Health Care Code Information-->
+							<HI02>
+								<HI0201>BG</HI0201>
+								<HI0202>02</HI0202>
+							</HI02>
+							<!--Health Care Code Information-->
+							<HI03>
+								<HI0301>BG</HI0301>
+								<HI0302>03</HI0302>
+							</HI03>
+							<!--Health Care Code Information-->
+							<HI04>
+								<HI0401>BG</HI0401>
+								<HI0402>04</HI0402>
+							</HI04>
+							<!--Health Care Code Information-->
+							<HI05>
+								<HI0501>BG</HI0501>
+								<HI0502>05</HI0502>
+							</HI05>
+							<!--Health Care Code Information-->
+							<HI06>
+								<HI0601>BG</HI0601>
+								<HI0602>06</HI0602>
+							</HI06>
+							<!--Health Care Code Information-->
+							<HI07>
+								<HI0701>BG</HI0701>
+								<HI0702>07</HI0702>
+							</HI07>
+							<!--Health Care Code Information-->
+							<HI08>
+								<HI0801>BG</HI0801>
+								<HI0802>08</HI0802>
+							</HI08>
+							<!--Health Care Code Information-->
+							<HI09>
+								<HI0901>BG</HI0901>
+								<HI0902>09</HI0902>
+							</HI09>
+							<!--Health Care Code Information-->
+							<HI10>
+								<HI1001>BG</HI1001>
+								<HI1002>10</HI1002>
+							</HI10>
+							<!--Health Care Code Information-->
+							<HI11>
+								<HI1101>BG</HI1101>
+								<HI1102>11</HI1102>
+							</HI11>
+							<!--Health Care Code Information-->
+							<HI12>
+								<HI1201>BG</HI1201>
+								<HI1202>12</HI1202>
+							</HI12>
+						</HI>
+						<HI>
+							<!--Health Care Code Information-->
+							<HI01>
+								<HI0101>BG</HI0101>
+								<HI0102>13</HI0102>
+							</HI01>
+							<!--Health Care Code Information-->
+							<HI02>
+								<HI0201>BG</HI0201>
+								<HI0202>14</HI0202>
+							</HI02>
+						</HI>
+						<HI>
+							<!--Health Care Code Information-->
+							<HI01>
+								<HI0101>BBR</HI0101>
+								<HI0102>0B110F5</HI0102>
+								<HI0103>D8</HI0103>
+								<HI0104>20050321</HI0104>
+							</HI01>
+						</HI>
+						<HI>
+							<!--Health Care Code Information-->
+							<HI01>
+								<HI0101>BBQ</HI0101>
+								<HI0102>02139Y3</HI0102>
+								<HI0103>D8</HI0103>
+								<HI0104>20050321</HI0104>
+							</HI01>
+							<!--Health Care Code Information-->
+							<HI02>
+								<HI0201>BBQ</HI0201>
+								<HI0202>4A025N8</HI0202>
+								<HI0203>D8</HI0203>
+								<HI0204>20050310</HI0204>
+							</HI02>
+						</HI>
+						<Loop Name="ATTENDING PHYSICIAN NAME" LoopId="2310A">
+							<NM1>
+								<!--Entity Identifier Code-->
+								<NM101>
+									71
+									<!--Attending Physician-->
+								</NM101>
+								<!--Entity Type Qualifier-->
+								<NM102>
+									1
+									<!--Person-->
+								</NM102>
+								<!--Name Last or Organization Name-->
+								<NM103>JONES</NM103>
+								<!--Name First-->
+								<NM104>JOHN</NM104>
+								<!--Name Middle-->
+								<NM105>J</NM105>
+							</NM1>
+							<REF>
+								<!--Reference Identification Qualifier-->
+								<REF01>
+									1G
+									<!--Provider UPIN Number-->
+								</REF01>
+								<!--Reference Identification-->
+								<REF02>B99937A</REF02>
+							</REF>
+						</Loop>
+						<Loop Name="OPERATING PHYSICIAN NAME" LoopId="2310B">
+							<NM1>
+								<!--Entity Identifier Code-->
+								<NM101>
+									72
+									<!--Operating Physician-->
+								</NM101>
+								<!--Entity Type Qualifier-->
+								<NM102>
+									1
+									<!--Person-->
+								</NM102>
+								<!--Name Last or Organization Name-->
+								<NM103>JONES</NM103>
+								<!--Name First-->
+								<NM104>JANE</NM104>
+								<!--Name Middle-->
+								<NM105>J</NM105>
+							</NM1>
+							<REF>
+								<!--Reference Identification Qualifier-->
+								<REF01>
+									1G
+									<!--Provider UPIN Number-->
+								</REF01>
+								<!--Reference Identification-->
+								<REF02>B99937B</REF02>
+							</REF>
+						</Loop>
+						<Loop Name="OTHER OPERATING PHYSICIAN NAME" LoopId="2310C">
+							<NM1>
+								<!--Entity Identifier Code-->
+								<NM101>ZZ<!--Mutually Defined--></NM101>
+								<!--Entity Type Qualifier-->
+								<NM102>1<!--Person--></NM102>
+								<!--Name Last or Organization Name-->
+								<NM103>JONES</NM103>
+								<!--Name First-->
+								<NM104>JOE</NM104>
+								<!--Name Middle-->
+								<NM105>J</NM105>
+							</NM1>
+							<REF><!--Reference Identification Qualifier-->
+								<REF01>1G<!--Provider UPIN Number--></REF01>
+								<!--Reference Identification-->
+								<REF02>B99937B</REF02>
+							</REF>
+						</Loop>
+						<Loop Name="OTHER SUBSCRIBER INFORMATION" LoopId="2320">
+							<SBR>
+								<!--Payer Responsibility Sequence Number Code-->
+								<SBR01>S<!--Secondary--></SBR01>
+								<!--Individual Relationship Code-->
+								<SBR02>01<!--Spouse-->
+								</SBR02>
+								<!--Reference Identification-->
+								<SBR03>351630</SBR03>
+								<!--Name-->
+								<SBR04>STATE TEACHERS</SBR04>
+								<SBR05/>
+								<SBR06/>
+								<SBR07/>
+								<SBR08/>
+								<!--Claim Filing Indicator Code-->
+								<SBR09>
+									CI
+									<!--Commercial Insurance Co.-->
+								</SBR09>
+							</SBR>
+							<CAS>
+								<!--Claim Adjustment Group Code-->
+								<CAS01>
+									PR
+									<!--Patient Responsibility-->
+								</CAS01>
+								<!--Claim Adjustment Reason Code-->
+								<CAS02>1</CAS02>
+								<!--Monetary Amount-->
+								<CAS03>7.93</CAS03>
+							</CAS>
+							<CAS>
+								<!--Claim Adjustment Group Code-->
+								<CAS01>
+									OA
+									<!--Other adjustments-->
+								</CAS01>
+								<!--Claim Adjustment Reason Code-->
+								<CAS02>93</CAS02>
+								<!--Monetary Amount-->
+								<CAS03>15.06</CAS03>
+								<CAS04/>
+								<!--Claim Adjustment Reason Code-->
+								<CAS05>93</CAS05>
+								<!--Monetary Amount-->
+								<CAS06>15.06</CAS06>
+								<!--Quantity-->
+								<CAS07>2.2</CAS07>
+							</CAS>
+							<AMT>
+								<!--Amount Qualifier Code-->
+								<AMT01>
+									D
+									<!--Payor Amount Paid-->
+								</AMT01>
+								<!--Monetary Amount-->
+								<AMT02>10.5</AMT02>
+							</AMT>
+							<DMG>
+								<!--Date Time Period Format Qualifier-->
+								<DMG01>
+									D8
+									<!--Date Expressed in Format CCYYMMDD-->
+								</DMG01>
+								<!--Date Time Period-->
+								<DMG02>19271211</DMG02>
+								<!--Gender Code-->
+								<DMG03>
+									F
+									<!--Female-->
+								</DMG03>
+							</DMG>
+							<OI>
+								<OI01/>
+								<OI02/>
+								<!--Yes/No Condition or Response Code-->
+								<OI03>
+									Y
+									<!--Yes-->
+								</OI03>
+								<OI04/>
+								<OI05/>
+								<!--Release of Information Code-->
+								<OI06>
+									Y
+									<!--Yes, Provider has a Signed Statement Permitting Release of Medical Billing Data Related to a Claim-->
+								</OI06>
+							</OI>
+							<Loop Name="OTHER SUBSCRIBER NAME" LoopId="2330A">
+								<NM1>
+									<!--Entity Identifier Code-->
+									<NM101>
+										IL
+										<!--Insured or Subscriber-->
+									</NM101>
+									<!--Entity Type Qualifier-->
+									<NM102>
+										1
+										<!--Person-->
+									</NM102>
+									<!--Name Last or Organization Name-->
+									<NM103>DOE</NM103>
+									<!--Name First-->
+									<NM104>JANE</NM104>
+									<!--Name Middle-->
+									<NM105>S</NM105>
+									<NM106/>
+									<NM107/>
+									<!--Identification Code Qualifier-->
+									<NM108>
+										MI
+										<!--Member Identification Number-->
+									</NM108>
+									<!--Identification Code-->
+									<NM109>222004433</NM109>
+								</NM1>
+								<N3>
+									<!--Address Information-->
+									<N301>125 CITY AVENUE</N301>
+								</N3>
+								<N4>
+									<!--City Name-->
+									<N401>CENTERVILLE</N401>
+									<!--State or Province Code-->
+									<N402>PA</N402>
+									<!--Postal Code-->
+									<N403>17111</N403>
+								</N4>
+							</Loop>
+							<Loop Name="OTHER PAYER NAME" LoopId="2330B">
+								<NM1>
+									<!--Entity Identifier Code-->
+									<NM101>
+										PR
+										<!--Payer-->
+									</NM101>
+									<!--Entity Type Qualifier-->
+									<NM102>
+										2
+										<!--Non-Person Entity-->
+									</NM102>
+									<!--Name Last or Organization Name-->
+									<NM103>STATE TEACHERS</NM103>
+									<NM104/>
+									<NM105/>
+									<NM106/>
+									<NM107/>
+									<!--Identification Code Qualifier-->
+									<NM108>
+										PI
+										<!--Payor Identification-->
+									</NM108>
+									<!--Identification Code-->
+									<NM109>1135</NM109>
+								</NM1>
+							</Loop>
+						</Loop>
+						<Loop Name="ATTENDING PHYSICIAN NAME" LoopId="2310A">
+							<NM1>
+								<!--Entity Identifier Code-->
+								<NM101>
+									71
+									<!--Attending Physician-->
+								</NM101>
+								<!--Entity Type Qualifier-->
+								<NM102>
+									2
+									<!--Non-Person Entity-->
+								</NM102>
+								<!--Name Last or Organization Name-->
+								<NM103>OTHER ATTENDING PHYSICIAN</NM103>
+							</NM1>
+						</Loop>
+						<Loop Name="OTHER SUBSCRIBER INFORMATION" LoopId="2320">
+							<SBR>
+								<!--Payer Responsibility Sequence Number Code-->
+								<SBR01>
+									S
+									<!--Secondary-->
+								</SBR01>
+								<!--Individual Relationship Code-->
+								<SBR02>
+									01
+									<!--Spouse-->
+								</SBR02>
+								<!--Reference Identification-->
+								<SBR03>351630</SBR03>
+								<!--Name-->
+								<SBR04>STATE TEACHERS</SBR04>
+								<SBR05/>
+								<SBR06/>
+								<SBR07/>
+								<SBR08/>
+								<!--Claim Filing Indicator Code-->
+								<SBR09>
+									CI
+									<!--Commercial Insurance Co.-->
+								</SBR09>
+							</SBR>
+							<DMG>
+								<!--Date Time Period Format Qualifier-->
+								<DMG01>
+									D8
+									<!--Date Expressed in Format CCYYMMDD-->
+								</DMG01>
+								<!--Date Time Period-->
+								<DMG02>19271211</DMG02>
+								<!--Gender Code-->
+								<DMG03>
+									F
+									<!--Female-->
+								</DMG03>
+							</DMG>
+							<OI>
+								<OI01/>
+								<OI02/>
+								<!--Yes/No Condition or Response Code-->
+								<OI03>
+									Y
+									<!--Yes-->
+								</OI03>
+								<OI04/>
+								<OI05/>
+								<!--Release of Information Code-->
+								<OI06>
+									Y
+									<!--Yes, Provider has a Signed Statement Permitting Release of Medical Billing Data Related to a Claim-->
+								</OI06>
+							</OI>
+							<Loop Name="OTHER SUBSCRIBER NAME" LoopId="2330A">
+								<NM1>
+									<!--Entity Identifier Code-->
+									<NM101>
+										IL
+										<!--Insured or Subscriber-->
+									</NM101>
+									<!--Entity Type Qualifier-->
+									<NM102>
+										1
+										<!--Person-->
+									</NM102>
+									<!--Name Last or Organization Name-->
+									<NM103>DOE</NM103>
+									<!--Name First-->
+									<NM104>JANE</NM104>
+									<!--Name Middle-->
+									<NM105>S</NM105>
+									<NM106/>
+									<NM107/>
+									<!--Identification Code Qualifier-->
+									<NM108>
+										MI
+										<!--Member Identification Number-->
+									</NM108>
+									<!--Identification Code-->
+									<NM109>222004433</NM109>
+								</NM1>
+								<N3>
+									<!--Address Information-->
+									<N301>125 CITY AVENUE</N301>
+								</N3>
+								<N4>
+									<!--City Name-->
+									<N401>CENTERVILLE</N401>
+									<!--State or Province Code-->
+									<N402>PA</N402>
+									<!--Postal Code-->
+									<N403>17111</N403>
+								</N4>
+							</Loop>
+							<Loop Name="OTHER PAYER NAME" LoopId="2330B">
+								<NM1>
+									<!--Entity Identifier Code-->
+									<NM101>
+										PR
+										<!--Payer-->
+									</NM101>
+									<!--Entity Type Qualifier-->
+									<NM102>
+										2
+										<!--Non-Person Entity-->
+									</NM102>
+									<!--Name Last or Organization Name-->
+									<NM103>STATE TEACHERS</NM103>
+									<NM104/>
+									<NM105/>
+									<NM106/>
+									<NM107/>
+									<!--Identification Code Qualifier-->
+									<NM108>
+										PI
+										<!--Payor Identification-->
+									</NM108>
+									<!--Identification Code-->
+									<NM109>1135</NM109>
+								</NM1>
+							</Loop>
+						</Loop>
+						<Loop Name="SERVICE LINE NUMBER" LoopId="2400">
+							<LX>
+								<!--Assigned Number-->
+								<LX01>1</LX01>
+							</LX>
+							<SV2>
+								<!--Product/Service ID-->
+								<SV201>0305</SV201>
+								<!--Composite Medical Procedure Identifier-->
+								<SV202>
+									<SV20201>HC</SV20201>
+									<SV20202>85025</SV20202>
+								</SV202>
+								<!--Monetary Amount-->
+								<SV203>13.39</SV203>
+								<!--Unit or Basis for Measurement Code-->
+								<SV204>
+									UN
+									<!--Unit-->
+								</SV204>
+								<!--Quantity-->
+								<SV205>1</SV205>
+							</SV2>
+							<PWK>
+								<!--Report Type Code-->
+								<PWK01>
+									OZ
+									<!--Support Data for Claim-->
+								</PWK01>
+								<!--Report Transmission Code-->
+								<PWK02>
+									BM
+									<!--By Mail-->
+								</PWK02>
+								<PWK03/>
+								<PWK04/>
+								<!--Identification Code Qualifier-->
+								<PWK05>
+									AC
+									<!--Attachment Control Number-->
+								</PWK05>
+								<!--Identification Code-->
+								<PWK06>DMN0012</PWK06>
+							</PWK>
+							<DTP>
+								<!--Date/Time Qualifier-->
+								<DTP01>
+									472
+									<!--Service-->
+								</DTP01>
+								<!--Date Time Period Format Qualifier-->
+								<DTP02>
+									D8
+									<!--Date Expressed in Format CCYYMMDD-->
+								</DTP02>
+								<!--Date Time Period-->
+								<DTP03>19960911</DTP03>
+							</DTP>
+							<Loop Name="DRUG IDENTIFICATION" LoopId="2410">
+								<LIN>
+									<LIN01/>
+									<!--Product/Service ID Qualifier-->
+									<LIN02>
+										N4
+										<!--National Drug Code in 5-4-2 Format-->
+									</LIN02>
+									<!--Product/Service ID-->
+									<LIN03>01234567891</LIN03>
+								</LIN>
+								<CTP>
+									<CTP01/>
+									<CTP02/>
+									<CTP03/>
+									<!--Quantity-->
+									<CTP04>2</CTP04>
+									<!--Composite Unit of Measure-->
+									<CTP05>UN</CTP05>
+								</CTP>
+							</Loop>
+						</Loop>
+						<Loop Name="SERVICE LINE NUMBER" LoopId="2400">
+							<LX>
+								<!--Assigned Number-->
+								<LX01>2</LX01>
+							</LX>
+							<SV2>
+								<!--Product/Service ID-->
+								<SV201>0730</SV201>
+								<!--Composite Medical Procedure Identifier-->
+								<SV202>
+									<SV20201>HC</SV20201>
+									<SV20202>93005</SV20202>
+									<SV20203>AA</SV20203>
+									<SV20204>BB</SV20204>
+									<SV20205>CC</SV20205>
+									<SV20206>DD</SV20206>
+									<SV20207>Test Procedure</SV20207>
+								</SV202>
+								<!--Monetary Amount-->
+								<SV203>76.54</SV203>
+								<!--Unit or Basis for Measurement Code-->
+								<SV204>
+									UN
+									<!--Unit-->
+								</SV204>
+								<!--Quantity-->
+								<SV205>3</SV205>
+								<SV206/>
+								<!--Monetary Amount-->
+								<SV207>11.15</SV207>
+							</SV2>
+							<DTP>
+								<!--Date/Time Qualifier-->
+								<DTP01>
+									472
+									<!--Service-->
+								</DTP01>
+								<!--Date Time Period Format Qualifier-->
+								<DTP02>
+									D8
+									<!--Date Expressed in Format CCYYMMDD-->
+								</DTP02>
+								<!--Date Time Period-->
+								<DTP03>19960911</DTP03>
+							</DTP>
+							<Loop Name="LINE ADJUDICATION INFORMATION" LoopId="2430">
+								<SVD>
+									<!--Identification Code-->
+									<SVD01>43</SVD01>
+									<!--Monetary Amount-->
+									<SVD02>55</SVD02>
+									<!--Composite Medical Procedure Identifier-->
+									<SVD03>
+										<SVD0301>HC</SVD0301>
+										<SVD0302>84550</SVD0302>
+									</SVD03>
+									<SVD04/>
+									<!--Quantity-->
+									<SVD05>3</SVD05>
+								</SVD>
+								<CAS>
+									<!--Claim Adjustment Group Code-->
+									<CAS01>
+										PR
+										<!--Patient Responsibility-->
+									</CAS01>
+									<!--Claim Adjustment Reason Code-->
+									<CAS02>1</CAS02>
+									<!--Monetary Amount-->
+									<CAS03>7.93</CAS03>
+								</CAS>
+								<CAS>
+									<!--Claim Adjustment Group Code-->
+									<CAS01>
+										OA
+										<!--Other adjustments-->
+									</CAS01>
+									<!--Claim Adjustment Reason Code-->
+									<CAS02>93</CAS02>
+									<!--Monetary Amount-->
+									<CAS03>15.06</CAS03>
+									<CAS04/>
+									<!--Claim Adjustment Reason Code-->
+									<CAS05>93</CAS05>
+									<!--Monetary Amount-->
+									<CAS06>15.06</CAS06>
+									<!--Quantity-->
+									<CAS07>2.2</CAS07>
+								</CAS>
+							</Loop>
+							<NTE>
+								<!--Note Reference Code-->
+								<NTE01>
+									TPO
+									<!--Third Party Organization Notes-->
+								</NTE01>
+								<!--Description-->
+								<NTE02>state regulation 123 was applied during the pricing of thisclaim</NTE02>
+							</NTE>
+							<Loop Name="OPERATING PHYSICIAN NAME" LoopId="2420A">
+								<NM1>
+									<!--Entity Identifier Code-->
+									<NM101>
+										72<!--Operating Physician-->
+									</NM101>
+									<!--Entity Type Qualifier-->
+									<NM102>
+										1
+										<!--Person-->
+									</NM102>
+									<!--Name Last or Organization Name-->
+									<NM103>JONES</NM103>
+									<!--Name First-->
+									<NM104>JOHN</NM104>
+									<!--Name Middle-->
+									<NM105>J</NM105>
+									<NM106/>
+									<NM107/>
+									<!--Identification Code Qualifier-->
+									<NM108>
+										XX
+										<!--Centers for Medicare and Medicaid Services National Provider Identifier-->
+									</NM108>
+									<!--Identification Code-->
+									<NM109>B99937</NM109>
+								</NM1>
+								<PRV>
+									<!--Provider Code-->
+									<PRV01>
+										AT
+										<!--Attending-->
+									</PRV01>
+									<!--Reference Identification Qualifier-->
+									<PRV02>
+										ZZ
+										<!--Mutually Defined-->
+									</PRV02>
+									<!--Reference Identification-->
+									<PRV03>363LP0200N</PRV03>
+								</PRV>
+							</Loop>
+						</Loop>
+					</Loop>
+				</HierarchicalLoop>
+			</HierarchicalLoop>
+			<SE>
+				<!--Number of Included Segments-->
+				<SE01>43</SE01>
+				<!--Transaction Set Control Number-->
+				<SE02>987654</SE02>
+			</SE>
+		</Transaction>
+		<GE>
+			<!--Number of Transaction Sets Included-->
+			<GE01>1</GE01>
+			<!--Group Control Number-->
+			<GE02>1</GE02>
+		</GE>
+	</FunctionGroup>
+	<IEA>
+		<!--Number of Included Functional Groups-->
+		<IEA01>1</IEA01>
+		<!--Interchange Control Number-->
+		<IEA02>000000905</IEA02>
+	</IEA>
+</Interchange>
