@@ -26,69 +26,77 @@ public class StopOnLargeGapStrategy : ITextExtractionStrategy {
 		_gapThreshold = gapThreshold;
 	}
 
-	public void EventOccurred(IEventData data, EventType type) {
-		if (stopped) return;
-		if (type == EventType.RENDER_TEXT) {
-			TextRenderInfo tri = (TextRenderInfo)data;
-			var ascent = tri.GetAscentLine();
-			var descent = tri.GetDescentLine();
-			LineSegment baseline = tri.GetBaseline();   // Capture everything WHILE graphics state is still alive
-			Vector baselineStart = baseline.GetStartPoint();
-			float curX = baselineStart.Get(Vector.I1);
-			float curY = baselineStart.Get(Vector.I2);
+    // Inside StopOnLargeGapStrategy.cs
 
-			if (!started) {// 1. Wait until we hit the starting region
-				if (curX >= _startX && curY <= _startY)
-					started = true;
-				else
-					return;
-			}
-			if (lastBaselineY > 0) {// 2. Detect large vertical gap → stop forever
-				float gap = lastBaselineY - curY;
-				if (gap > _gapThreshold) {
-					stopped = true;
-					return;
-				}
-			}
+    private StringBuilder currentWordBuffer = new StringBuilder();
+    private float lastCurX = -1f;
+    private float lastCurY = -1f;
+    private float charWidthTolerance = 25.0f; // Adjust based on font size/spacing
 
-			bool inXlimits = curX >= _startX && curX <= _startX + _width;// 3. Keep only text inside the horizontal scan band
-		
-			if (inXlimits) {// PRE-CAPTURE bounds and baseline Y here (safe zone)
-				float left = descent.GetStartPoint().Get(0);
-				float right = ascent.GetEndPoint().Get(0);
-				float top = ascent.GetStartPoint().Get(1);
-				float bottom = descent.GetEndPoint().Get(1);
-				Rectangle bounds = new Rectangle(
-					left,
-					bottom,
-					right - left,
-					top - bottom
-				);
-			
-				float baselineY = curY;      // already calculated
-			    string lineEnd = lastBaselineY != baselineY ? "\r\n" : "";
-				
-				TextChunk tc =	new TextChunk(
-												text: tri.GetText()+'\t' ,
-												startPoint: baselineStart,
-												baselineY: baselineY,
-												bounds: bounds,
-												textRenderMode: tri.GetTextRenderMode()
-											 );
-				Logger.Debug($"lastbline={lastBaselineY}: baselineY={baselineY}:{tc.Text} :lineEnd={lineEnd}");
-				lastBaselineY = curY;
-				chunks.Add(tc);
-			}
-		}
-	}
+    public void EventOccurred(IEventData data, EventType type) {
+        if (stopped) return;
+        if (type == EventType.RENDER_TEXT) {
+            TextRenderInfo tri = (TextRenderInfo)data;
+            string text = tri.GetText();
+            if (string.IsNullOrEmpty(text)) return;
 
-	
+            var baseline = tri.GetBaseline();
+            Vector baselineStart = baseline.GetStartPoint();
+            float curX = baselineStart.Get(Vector.I1);
+            float curY = baselineStart.Get(Vector.I2);
 
-	// NEW METHOD – 100% safe, no graphics state needed
+            if (!started) {
+                if (curX >= _startX && curY <= _startY)
+                    started = true;
+                else
+                    return;
+            }
+
+            if (lastBaselineY > 0) {
+                float gap = lastBaselineY - curY;
+                if (gap > _gapThreshold) {
+                    stopped = true;
+                    return;
+                }
+            }
+
+            bool inXlimits = curX >= _startX && curX <= _startX + _width;
+            if (inXlimits) {
+                // If Y changed or there's a large horizontal gap, flush the previous word/chunk
+                if (Math.Abs(curY - lastCurY) > 2f || (lastCurX > 0 && (curX - lastCurX) > charWidthTolerance)) {
+                    FlushCurrentChunk(baselineStart, lastCurY);
+                }
+
+                currentWordBuffer.Append(text);
+                lastCurX = baseline.GetEndPoint().Get(0);
+                lastCurY = curY;
+                lastBaselineY = curY;
+            }
+        }
+    }
+
+    private void FlushCurrentChunk(Vector startPoint, float baselineY) {
+        if (currentWordBuffer.Length > 0) {
+            string accumulatedText = currentWordBuffer.ToString();
+            Rectangle bounds = new Rectangle(lastCurX - 10, baselineY, 10, 10); // approximate bounds or calculate precisely
+
+            TextChunk tc = new TextChunk(
+                text: accumulatedText,
+                startPoint: startPoint,
+                baselineY: baselineY,
+                bounds: bounds,
+                textRenderMode: 0
+            );
+            chunks.Add(tc);
+            currentWordBuffer.Clear();
+        }
+    }
+
+    // NEW METHOD – 100% safe, no graphics state needed
 
 
 
-	public string GetResultantText() {
+    public string GetResultantText() {
 		if (chunks.Count == 0) return "";
 
 		StringBuilder sb = new StringBuilder();

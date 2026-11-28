@@ -66,32 +66,7 @@ public class XmlMapProcessor {
 		Report(100, "Processing complete", enmLevelReturns.Info);
 		return working.Root!;
 	}
-    /*
-	public static List<XmlMapProcessor.PdfTextBlock> ExtractTextBlocksFromPdf(string absolutePdfPath) {
-		var textBlocks = new List<XmlMapProcessor.PdfTextBlock>();
-		//string pdfFullFileName = Path.Combine(Path.GetDirectoryName(mapPath)!, XDocument.Load(mapPath).XPathSelectElement("//pdfMap")?.Attribute("pdfSource")?.Value!);
-		using var pdfDoc = new iText.Kernel.Pdf.PdfDocument(new iText.Kernel.Pdf.PdfReader(absolutePdfPath));
-		int totalPages = pdfDoc.GetNumberOfPages();
-		for (int pageNum = 1; pageNum <= totalPages; pageNum++) {
-			var page = pdfDoc.GetPage(pageNum);
-			var listener = new XmlMapProcessor.CustomTextListener();
-			iText.Kernel.Pdf.Canvas.Parser.PdfTextExtractor.GetTextFromPage(page, listener);
-			foreach (var chunk in listener.Chunks) {
-				textBlocks.Add(new XmlMapProcessor.PdfTextBlock {
-					Text = chunk.Text,
-					X = chunk.X,
-					Y = chunk.Y,
-					Width = chunk.Width,
-					Height = chunk.Height,
-					PageNumber = pageNum,
-					FontName = chunk.FontName ?? "unknown",
-					FontSize = chunk.FontSize
-				});
-			}
-		}
-		return textBlocks;
-	}
-	*/
+
     public static List<XmlMapProcessor.PdfTextBlock> ExtractTextBlocksFromPdf(string absolutePdfPath)
     {
         var textBlocks = new List<XmlMapProcessor.PdfTextBlock>();

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+METHOD:PUBLISH
+PRODID:-//Microsoft Corporation//Outlook 11.0 MIMEDIR//EN
+BEGIN:VEVENT
+UID:1952456af3204721368
+DTSTAMP:20261110T134647Z
+DTSTART:20261110T190000Z
+DTEND:20261110T200000Z
+SUMMARY:[Webinar] Exploring next-gen 3D sensing with VL53L9CX: use cases and applications
+LOCATION:Online
+DESCRIPTION:We are looking forward to your attendance to ST’s 1-hour webinar on Exploring next-gen 3D sensing with VL53L9CX: use cases and applications\, taking place on Tuesday\, November 10\, 2026 at 2:00 pm EDT.\n\nJoin the webinar here: https://event.on24.com/interface/registration/autoreg/index.html?eventid=5537457&sessionid=1&key=F0397CFBFBB349ECA874924381B0782C&email=mapeiris@hotmail.com\n\nMore details: https://content.st.com/next-gen-3d-sensing-vl53l9cx.html\n\nBest regards\, \nSTMicroelectronics
+BEGIN:VALARM
+TRIGGER:-PT900S
+ACTION:DISPLAY
+DESCRIPTION:We are looking forward to your attendance to ST’s 1-hour webinar on Exploring next-gen 3D sensing with VL53L9CX: use cases and applications\, taking place on Tuesday\, November 10\, 2026 at 2:00 pm EDT.\n\nJoin the webinar here: https://event.on24.com/interface/registration/autoreg/index.html?eventid=5537457&sessionid=1&key=F0397CFBFBB349ECA874924381B0782C&email=mapeiris@hotmail.com\n\nMore details: https://content.st.com/next-gen-3d-sensing-vl53l9cx.html\n\nBest regards\, \nSTMicroelectronics
+END:VALARM
+END:VEVENT
+END:VCALENDAR

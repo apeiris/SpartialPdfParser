@@ -26,8 +26,7 @@
         ///  Required method for Designer support - do not modify
         ///  the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent()
-        {
+        private void InitializeComponent() {
             tableLayoutPanel1 = new TableLayoutPanel();
             splitContainer2 = new SplitContainer();
             wvPdfIn = new Microsoft.Web.WebView2.WinForms.WebView2();

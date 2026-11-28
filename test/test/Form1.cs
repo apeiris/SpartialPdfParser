@@ -272,7 +272,7 @@ namespace test
                 scMapXml.StyleClearAll();
                 string content = File.ReadAllText(xmlFilePath);
                 scMapXml.Text = content;
-                scMapXml.LexerLanguage = "xml";  // or try "html" if "xml" fails – same lexer underneath
+                //scMapXml.LexerLanguage = "xml";  // or try "html" if "xml" fails – same lexer underneath
                 scMapXml.SetProperty("lexer.xml.allow.asp", "0");     // Disable script mixing if not needed
                 scMapXml.SetProperty("fold", "1");
                 scMapXml.SetProperty("fold.html", "1");               // folding uses html prop even for XML
